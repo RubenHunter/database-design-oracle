@@ -23,7 +23,6 @@ S1:
 3 ONF S1
 --
 
-- **Game_id**
  - regiment_id
  - regiment_name
  - regiment_role
