@@ -17,10 +17,10 @@
     </index>
    </folder>
   </table>
-  <table id="TAB3" populated="true" UUID="4f7ceadf-8208-42fd-bded-fea1a5f74d70" name="X/A: Army" objectType="TABLE" physicalName="army" >
+  <table id="TAB3" populated="true" UUID="4f7ceadf-8208-42fd-bded-fea1a5f74d70" name="X/A: Regiment" objectType="TABLE" physicalName="regiment" >
    <remarks></remarks>
    <folder id="FOLTAB31" populated="true" name="Columns" physicalName="Columns" type="1">
-    <index id="IDX4" populated="true" UUID="b325dc28-2357-4e13-87f0-d1ca1625246a" clustered="false" name="army_id" physicalName="army_id" primaryKeyIndex="true" unique="false" >
+    <index id="IDX4" populated="true" UUID="b325dc28-2357-4e13-87f0-d1ca1625246a" clustered="false" name="regiment_id" physicalName="army_id" primaryKeyIndex="true" unique="false" >
     </index>
    </folder>
   </table>
@@ -59,10 +59,10 @@
     </index>
    </folder>
   </table>
-  <table id="TAB15" populated="true" UUID="2903b72e-fd44-4270-a49a-d2b3232965c9" name="A: Army" objectType="TABLE" physicalName="army" >
+  <table id="TAB15" populated="true" UUID="2903b72e-fd44-4270-a49a-d2b3232965c9" name="A: Regiment" objectType="TABLE" physicalName="regiment" >
    <remarks></remarks>
    <folder id="FOLTAB151" populated="true" name="Columns" physicalName="Columns" type="1">
-    <index id="IDX16" populated="true" UUID="f0442896-a329-48ed-9ca4-6d356eaa9fb9" clustered="false" name="army_id" physicalName="army_id" primaryKeyIndex="true" unique="false" >
+    <index id="IDX16" populated="true" UUID="f0442896-a329-48ed-9ca4-6d356eaa9fb9" clustered="false" name="regiment_id" physicalName="army_id" primaryKeyIndex="true" unique="false" >
     </index>
    </folder>
   </table>
@@ -88,12 +88,12 @@
  <create-kettle-job-settings filePath="" jobName="" schemaName="" kettleJoinType="0" savingToFile="true" />
  <play-pen zoom="1.0" viewportX="0" viewportY="0" relationship-style="rectilinear" names-displayLogicalNames="true" showPrimaryTag="true" showForeignTag="true" showAlternateTag="true" columnVisibility="ALL" relationshipLabelVisibility="true">
   <table-pane table-ref="TAB1" x="808" y="331" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB3" x="712" y="403" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB3" x="567" y="332" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
   <table-pane table-ref="TAB5" x="666" y="329" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
   <table-pane table-ref="TAB7" x="747" y="260" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB9" x="720" y="474" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB11" x="698" y="545" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB13" x="562" y="545" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB9" x="585" y="403" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB11" x="563" y="474" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB13" x="427" y="474" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
   <table-pane table-ref="TAB15" x="584" y="260" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
   <table-link relationship-ref="REL18" pkConnection="0.4827586206896552" fkConnection="0.4782608695652174" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
   <table-link relationship-ref="REL20" pkConnection="0.43478260869565216" fkConnection="0.5081967213114754" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
