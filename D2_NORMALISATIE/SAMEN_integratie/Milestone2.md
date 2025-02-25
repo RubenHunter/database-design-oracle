@@ -43,7 +43,7 @@ Stap 3: Domeinen - constraints
 
 Tijd
 ---
-- S1: Game_session: De gamesession start_date en end_date houdt de historiek bij.
+- S1: Battle_history houdt alle voorgaande battles bij met hun regiment_id en battle_id en battle_date
 - S2: Unit has a birth date. All deployements of said unit are after the birth date.
 
 
