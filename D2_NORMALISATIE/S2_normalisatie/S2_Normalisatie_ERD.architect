@@ -118,22 +118,22 @@
     </index>
    </folder>
   </table>
-  <table id="TAB32" populated="true" UUID="afab7096-3d96-4a9d-bcb2-8a13ae81ca27" name="Regiment" objectType="TABLE" physicalName="Regiment" >
+  <table id="TAB32" populated="true" UUID="afab7096-3d96-4a9d-bcb2-8a13ae81ca27" name="A/X: Regiment" objectType="TABLE" physicalName="A/X: Regiment" >
    <remarks></remarks>
    <folder id="FOLTAB321" populated="true" name="Columns" physicalName="Columns" type="1">
-    <column id="COL33" populated="true" UUID="58d0312e-6e70-4811-aed7-08ade75e1aee" autoIncrement="false" autoIncrementSequenceName="Regiment_regiment_id _seq" defaultValue="" name="regiment_id " nullable="0" physicalName="regiment_id " precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+    <column id="COL33" populated="true" UUID="58d0312e-6e70-4811-aed7-08ade75e1aee" autoIncrement="false" autoIncrementSequenceName="A/X: Regiment_regiment_id _seq" defaultValue="" name="regiment_id " nullable="0" physicalName="regiment_id " precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
-    <column id="COL34" populated="true" UUID="d3319cc6-ee65-4614-8b6c-7e8b5cbe265d" autoIncrement="false" autoIncrementSequenceName="Regiment_regiment_name_seq" defaultValue="" name="regiment_name" nullable="0" physicalName="regiment_name" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL34" populated="true" UUID="d3319cc6-ee65-4614-8b6c-7e8b5cbe265d" autoIncrement="false" autoIncrementSequenceName="A/X: Regiment_regiment_name_seq" defaultValue="" name="regiment_name" nullable="0" physicalName="regiment_name" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
-    <column id="COL35" populated="true" UUID="050aeb7b-52dc-406f-ade7-b4af180677bc" autoIncrement="false" autoIncrementSequenceName="Regiment_regiment_role_seq" defaultValue="" name="regiment_role" nullable="0" physicalName="regiment_role" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL35" populated="true" UUID="050aeb7b-52dc-406f-ade7-b4af180677bc" autoIncrement="false" autoIncrementSequenceName="A/X: Regiment_regiment_role_seq" defaultValue="" name="regiment_role" nullable="0" physicalName="regiment_role" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
-    <column id="COL36" populated="true" UUID="0dc03f68-5d51-4e0a-bb7e-724c99f31b87" autoIncrement="false" autoIncrementSequenceName="Regiment_commander_seq" defaultValue="" name="commander" nullable="0" physicalName="commander" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL36" populated="true" UUID="0dc03f68-5d51-4e0a-bb7e-724c99f31b87" autoIncrement="false" autoIncrementSequenceName="A/X: Regiment_commander_seq" defaultValue="" name="commander" nullable="0" physicalName="commander" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
-    <column id="COL37" populated="true" UUID="7f4f00ed-45fb-4dee-8002-a132071b179a" autoIncrement="false" autoIncrementSequenceName="Regiment_established_date_seq" defaultValue="" name="established_date" nullable="0" physicalName="established_date" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+    <column id="COL37" populated="true" UUID="7f4f00ed-45fb-4dee-8002-a132071b179a" autoIncrement="false" autoIncrementSequenceName="A/X: Regiment_established_date_seq" defaultValue="" name="established_date" nullable="0" physicalName="established_date" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
      <remarks></remarks>
     </column>
     </folder>
@@ -164,12 +164,12 @@
  <create-kettle-job-settings filePath="" jobName="" schemaName="" kettleJoinType="0" savingToFile="true" />
  <play-pen zoom="1.6817928305074288" viewportX="0" viewportY="0" relationship-style="rectilinear" names-displayLogicalNames="true" showPrimaryTag="true" showForeignTag="true" showAlternateTag="true" columnVisibility="ALL" relationshipLabelVisibility="true">
   <table-pane table-ref="TAB1" x="353" y="373" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB13" x="53" y="366" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB23" x="283" y="205" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB32" x="292" y="50" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB13" x="62" y="372" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB23" x="352" y="201" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB32" x="347" y="54" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
   <table-link relationship-ref="REL40" pkConnection="0.5813953488372093" fkConnection="0.46808510638297873" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="33"/>
-  <table-link relationship-ref="REL42" pkConnection="0.2702702702702703" fkConnection="0.64" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
-  <table-link relationship-ref="REL44" pkConnection="0.6790697674418604" fkConnection="0.42272727272727273" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
+  <table-link relationship-ref="REL42" pkConnection="0.4523809523809524" fkConnection="0.4298642533936652" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
+  <table-link relationship-ref="REL44" pkConnection="0.44549763033175355" fkConnection="0.42272727272727273" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
  </play-pen>
  <critic-manager>
   <critic-grouping platformType="Generic" enabled="true">
