@@ -36,9 +36,8 @@ Stap 3: Domeinen - constraints
 
 
     S2
-- Deployment: start_date must be after Unit_birth_date
+- Unit: Unit_birth_date must be before deployment start_date
 - Deployment: deployment_outcome must be empty if end_date is empty (ongoing deployment)
-- Unit: unit_equipment should make sense considering the units role
 
 
 Tijd

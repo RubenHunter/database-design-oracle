@@ -150,16 +150,19 @@
     </index>
    </folder>
   </table>
-  <table id="TAB41" populated="true" UUID="e67c5335-7831-4398-8174-65fc193ceb68" name="Regiment_Battle" objectType="TABLE" physicalName="Regiment_Battle" >
+  <table id="TAB41" populated="true" UUID="e67c5335-7831-4398-8174-65fc193ceb68" name="battle_history" objectType="TABLE" physicalName="battle_history" >
    <remarks></remarks>
    <folder id="FOLTAB411" populated="true" name="Columns" physicalName="Columns" type="1">
-    <column id="COL42" populated="true" UUID="80518b58-219b-4f24-9b89-e13089fd65d7" autoIncrement="false" autoIncrementSequenceName="Battle_battle_id_seq" defaultValue="" name="battle_id" nullable="0" physicalName="battle_id" precision="0" primaryKeySeq="0" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+    <column id="COL42" populated="true" UUID="80518b58-219b-4f24-9b89-e13089fd65d7" autoIncrement="false" autoIncrementSequenceName="battle_history_battle_id_seq" defaultValue="" name="battle_id" nullable="0" physicalName="battle_id" precision="0" primaryKeySeq="0" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
-    <column id="COL43" populated="true" UUID="8e1c2b9b-f58c-4aa9-b82a-c0cecb1c6fff" autoIncrement="false" autoIncrementSequenceName="Regiment_regiment_id _seq" defaultValue="" name="regiment_id " nullable="0" physicalName="regiment_id " precision="0" primaryKeySeq="1" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+    <column id="COL43" populated="true" UUID="8e1c2b9b-f58c-4aa9-b82a-c0cecb1c6fff" autoIncrement="false" autoIncrementSequenceName="battle_history_regiment_id _seq" defaultValue="" name="regiment_id " nullable="0" physicalName="regiment_id " precision="0" primaryKeySeq="1" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
-    <column id="COL44" populated="true" UUID="8813174f-354c-4a80-8943-e6015fb7bad6" autoIncrement="false" autoIncrementSequenceName="Battle_battle_date_seq" defaultValue="" name="battle_date" nullable="0" physicalName="battle_date" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL44" populated="true" UUID="1f9e73a1-b90d-485e-93f4-7a9b57acc45c" autoIncrement="false" autoIncrementSequenceName="Region_region_id_seq" defaultValue="" name="region_id" nullable="0" physicalName="region_id" precision="0" primaryKeySeq="2" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL45" populated="true" UUID="8813174f-354c-4a80-8943-e6015fb7bad6" autoIncrement="false" autoIncrementSequenceName="battle_history_battle_date_seq" defaultValue="" name="battle_date" nullable="0" physicalName="battle_date" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
     </folder>
@@ -168,208 +171,179 @@
     <folder id="FOLTAB412" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
     </folder>
     <folder id="FOLTAB414" populated="true" name="Indices" physicalName="Indices" type="4">
-    <index id="IDX45" populated="true" UUID="feeb418b-144c-447b-bb96-3ff6fb9bc233" clustered="false" name="regiment_id" physicalName="regiment_id" primaryKeyIndex="true" unique="false" >
-     <index-column id="IDC46" populated="true" UUID="fd26e99e-b5fb-4562-8aac-ade60806c2d6" ascendingOrDescending="UNSPECIFIED" column-ref="COL42" name="battle_id" physicalName="battle_id" />
-     <index-column id="IDC47" populated="true" UUID="f24b3bfa-dc98-4c3d-9c5e-91479a20521f" ascendingOrDescending="UNSPECIFIED" column-ref="COL43" name="regiment_id " physicalName="regiment_id " />
+    <index id="IDX46" populated="true" UUID="feeb418b-144c-447b-bb96-3ff6fb9bc233" clustered="false" name="regiment_id" physicalName="regiment_id" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC47" populated="true" UUID="fd26e99e-b5fb-4562-8aac-ade60806c2d6" ascendingOrDescending="UNSPECIFIED" column-ref="COL42" name="battle_id" physicalName="battle_id" />
+     <index-column id="IDC48" populated="true" UUID="f24b3bfa-dc98-4c3d-9c5e-91479a20521f" ascendingOrDescending="UNSPECIFIED" column-ref="COL43" name="regiment_id " physicalName="regiment_id " />
+     <index-column id="IDC49" populated="true" UUID="e7100f0c-3b17-4965-aa38-c2affc44a48c" ascendingOrDescending="UNSPECIFIED" column-ref="COL44" name="region_id" physicalName="region_id" />
     </index>
    </folder>
   </table>
-  <table id="TAB48" populated="true" UUID="e5a02476-a116-4a43-bba9-77290a71d172" name="Kingdom" objectType="TABLE" physicalName="Kingdom" >
+  <table id="TAB50" populated="true" UUID="e5a02476-a116-4a43-bba9-77290a71d172" name="Kingdom" objectType="TABLE" physicalName="Kingdom" >
    <remarks></remarks>
-   <folder id="FOLTAB481" populated="true" name="Columns" physicalName="Columns" type="1">
-    <column id="COL49" populated="true" UUID="419aeb81-6661-4046-abeb-33cc190414bd" autoIncrement="false" autoIncrementSequenceName="Kingdom_kingdom_id_seq" defaultValue="" name="kingdom_id" nullable="0" physicalName="kingdom_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+   <folder id="FOLTAB501" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL51" populated="true" UUID="419aeb81-6661-4046-abeb-33cc190414bd" autoIncrement="false" autoIncrementSequenceName="Kingdom_kingdom_id_seq" defaultValue="" name="kingdom_id" nullable="0" physicalName="kingdom_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
-    <column id="COL50" populated="true" UUID="f76624fa-950f-42dc-94b2-b45fb7bae7ac" autoIncrement="false" autoIncrementSequenceName="Kingdom_kingdom_name_seq" defaultValue="" name="kingdom_name" nullable="0" physicalName="kingdom_name" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL52" populated="true" UUID="f76624fa-950f-42dc-94b2-b45fb7bae7ac" autoIncrement="false" autoIncrementSequenceName="Kingdom_kingdom_name_seq" defaultValue="" name="kingdom_name" nullable="0" physicalName="kingdom_name" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
-    <column id="COL51" populated="true" UUID="3e0b849d-8f46-417f-97c9-9c4bb3ba956f" autoIncrement="false" autoIncrementSequenceName="Kingdom_ruler_seq" defaultValue="" name="ruler" nullable="0" physicalName="ruler" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL53" populated="true" UUID="3e0b849d-8f46-417f-97c9-9c4bb3ba956f" autoIncrement="false" autoIncrementSequenceName="Kingdom_ruler_seq" defaultValue="" name="ruler" nullable="0" physicalName="ruler" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
-    <column id="COL52" populated="true" UUID="58fe7ef3-8092-4da4-be17-491c9b5aee4d" autoIncrement="false" autoIncrementSequenceName="Kingdom_capital_city_seq" defaultValue="" name="capital_city" nullable="0" physicalName="capital_city" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL54" populated="true" UUID="58fe7ef3-8092-4da4-be17-491c9b5aee4d" autoIncrement="false" autoIncrementSequenceName="Kingdom_capital_city_seq" defaultValue="" name="capital_city" nullable="0" physicalName="capital_city" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
-    <column id="COL53" populated="true" UUID="ba84a52d-d5f8-4b29-884f-c9d3062628e0" autoIncrement="false" autoIncrementSequenceName="Kingdom_established_year_seq" defaultValue="" name="established_year" nullable="0" physicalName="established_year" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+    <column id="COL55" populated="true" UUID="ba84a52d-d5f8-4b29-884f-c9d3062628e0" autoIncrement="false" autoIncrementSequenceName="Kingdom_established_year_seq" defaultValue="" name="established_year" nullable="0" physicalName="established_year" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
      <remarks></remarks>
     </column>
     </folder>
-    <folder id="FOLTAB483" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    <folder id="FOLTAB503" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
     </folder>
-    <folder id="FOLTAB482" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    <folder id="FOLTAB502" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
     </folder>
-    <folder id="FOLTAB484" populated="true" name="Indices" physicalName="Indices" type="4">
-    <index id="IDX54" populated="true" UUID="5e923619-f023-4a00-9632-743934950527" clustered="false" name="kingdom_id" physicalName="kingdom_id" primaryKeyIndex="true" unique="false" >
-     <index-column id="IDC55" populated="true" UUID="2d76eda2-06e2-4aca-bcf4-aa2e2ab5979e" ascendingOrDescending="UNSPECIFIED" column-ref="COL49" name="kingdom_id" physicalName="kingdom_id" />
+    <folder id="FOLTAB504" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX56" populated="true" UUID="5e923619-f023-4a00-9632-743934950527" clustered="false" name="kingdom_id" physicalName="kingdom_id" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC57" populated="true" UUID="2d76eda2-06e2-4aca-bcf4-aa2e2ab5979e" ascendingOrDescending="UNSPECIFIED" column-ref="COL51" name="kingdom_id" physicalName="kingdom_id" />
     </index>
    </folder>
   </table>
-  <table id="TAB56" populated="true" UUID="f0b94bda-a70a-4c48-bc27-a6eff7a936a6" name="Region" objectType="TABLE" physicalName="Region" >
+  <table id="TAB58" populated="true" UUID="f0b94bda-a70a-4c48-bc27-a6eff7a936a6" name="Region" objectType="TABLE" physicalName="Region" >
    <remarks></remarks>
-   <folder id="FOLTAB561" populated="true" name="Columns" physicalName="Columns" type="1">
-    <column id="COL57" populated="true" UUID="81c9160f-2628-462f-b242-379f05c3395c" autoIncrement="false" autoIncrementSequenceName="Region_region_id_seq" defaultValue="" name="region_id" nullable="0" physicalName="region_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+   <folder id="FOLTAB581" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL59" populated="true" UUID="81c9160f-2628-462f-b242-379f05c3395c" autoIncrement="false" autoIncrementSequenceName="Region_region_id_seq" defaultValue="" name="region_id" nullable="0" physicalName="region_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
-    <column id="COL58" populated="true" UUID="96ceb65c-1200-48bf-84c3-7c02bf89b638" autoIncrement="false" autoIncrementSequenceName="Region_region_name_seq" defaultValue="" name="region_name" nullable="0" physicalName="region_name" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL60" populated="true" UUID="96ceb65c-1200-48bf-84c3-7c02bf89b638" autoIncrement="false" autoIncrementSequenceName="Region_region_name_seq" defaultValue="" name="region_name" nullable="0" physicalName="region_name" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
-    <column id="COL59" populated="true" UUID="a73f0124-15f2-4b7e-9e0f-16df97cd453a" autoIncrement="false" autoIncrementSequenceName="Region_population_seq" defaultValue="" name="population" nullable="0" physicalName="population" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL61" populated="true" UUID="a73f0124-15f2-4b7e-9e0f-16df97cd453a" autoIncrement="false" autoIncrementSequenceName="Region_population_seq" defaultValue="" name="population" nullable="0" physicalName="population" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
-    <column id="COL60" populated="true" UUID="dda5520f-94b7-49d1-a4af-03f20d27e971" autoIncrement="false" autoIncrementSequenceName="Region_landscape_type_seq" defaultValue="" name="landscape_type" nullable="0" physicalName="landscape_type" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL62" populated="true" UUID="dda5520f-94b7-49d1-a4af-03f20d27e971" autoIncrement="false" autoIncrementSequenceName="Region_landscape_type_seq" defaultValue="" name="landscape_type" nullable="0" physicalName="landscape_type" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
-    <column id="COL61" populated="true" UUID="fba4791e-0d87-429e-8407-0c38e5512656" autoIncrement="false" autoIncrementSequenceName="Kingdom_kingdom_id_seq" defaultValue="" name="kingdom_id" nullable="0" physicalName="kingdom_id" precision="0" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+    <column id="COL63" populated="true" UUID="fba4791e-0d87-429e-8407-0c38e5512656" autoIncrement="false" autoIncrementSequenceName="Kingdom_kingdom_id_seq" defaultValue="" name="kingdom_id" nullable="0" physicalName="kingdom_id" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
     </folder>
-    <folder id="FOLTAB563" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    <folder id="FOLTAB583" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
     </folder>
-    <folder id="FOLTAB562" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    <folder id="FOLTAB582" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
     </folder>
-    <folder id="FOLTAB564" populated="true" name="Indices" physicalName="Indices" type="4">
-    <index id="IDX62" populated="true" UUID="d492af76-ba57-4d46-a91d-caaf15e7ce0d" clustered="false" name="region_id" physicalName="region_id" primaryKeyIndex="true" unique="false" >
-     <index-column id="IDC63" populated="true" UUID="f8c690ec-289e-440a-81da-7926db3f20c1" ascendingOrDescending="UNSPECIFIED" column-ref="COL57" name="region_id" physicalName="region_id" />
+    <folder id="FOLTAB584" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX64" populated="true" UUID="d492af76-ba57-4d46-a91d-caaf15e7ce0d" clustered="false" name="region_id" physicalName="region_id" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC65" populated="true" UUID="f8c690ec-289e-440a-81da-7926db3f20c1" ascendingOrDescending="UNSPECIFIED" column-ref="COL59" name="region_id" physicalName="region_id" />
     </index>
    </folder>
   </table>
-  <table id="TAB64" populated="true" UUID="72808821-58c5-4219-b2b3-e1c69a375b64" name="Battle_Region" objectType="TABLE" physicalName="Battle_Region" >
+  <table id="TAB66" populated="true" UUID="0b7e8353-529a-42f5-b310-74b66090a57b" name="Battle" objectType="TABLE" physicalName="Battle" >
    <remarks></remarks>
-   <folder id="FOLTAB641" populated="true" name="Columns" physicalName="Columns" type="1">
-    <column id="COL65" populated="true" UUID="12cb100c-829e-4dd3-94e5-b3eea360d140" autoIncrement="false" autoIncrementSequenceName="Battle_battle_id_seq" defaultValue="" name="battle_id" nullable="0" physicalName="battle_id" precision="0" primaryKeySeq="0" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+   <folder id="FOLTAB661" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL67" populated="true" UUID="cacb2b38-a1fe-4661-95b1-ac0b3f4d865a" autoIncrement="false" autoIncrementSequenceName="Battle_battle_id_seq" defaultValue="" name="battle_id" nullable="0" physicalName="battle_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
-    <column id="COL66" populated="true" UUID="7b48dc39-47dc-4153-bcfe-3a00310b6cf4" autoIncrement="false" autoIncrementSequenceName="Region_region_id_seq" defaultValue="" name="region_id" nullable="0" physicalName="region_id" precision="0" primaryKeySeq="1" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+    <column id="COL68" populated="true" UUID="d6c327dd-4139-43ba-8151-913871880c2a" autoIncrement="false" autoIncrementSequenceName="Battle_battle_name_seq" defaultValue="" name="battle_name" nullable="0" physicalName="battle_name" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL69" populated="true" UUID="b9a8fded-8a30-4ee2-bca4-3944f39633fb" autoIncrement="false" autoIncrementSequenceName="Battle_battle_result_seq" defaultValue="" name="battle_result" nullable="0" physicalName="battle_result" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL70" populated="true" UUID="152dc95e-480e-470f-ba60-fc6ffb32710f" autoIncrement="false" autoIncrementSequenceName="Battle_battle_casualties_seq" defaultValue="" name="battle_casualties" nullable="0" physicalName="battle_casualties" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL71" populated="true" UUID="c1a53447-7634-4494-94e1-72c5c3ba3c8a" autoIncrement="false" autoIncrementSequenceName="location_location_id_seq" defaultValue="" name="location_id" nullable="0" physicalName="location_id" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
     </folder>
-    <folder id="FOLTAB643" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    <folder id="FOLTAB663" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
     </folder>
-    <folder id="FOLTAB642" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    <folder id="FOLTAB662" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
     </folder>
-    <folder id="FOLTAB644" populated="true" name="Indices" physicalName="Indices" type="4">
-    <index id="IDX67" populated="true" UUID="7de1507a-0e23-4f9d-ab0a-ea6b72a4b4da" clustered="false" name="battle_id" physicalName="battle_id" primaryKeyIndex="true" unique="false" >
-     <index-column id="IDC68" populated="true" UUID="7b3e8615-a115-484e-8448-facbcaf22fb5" ascendingOrDescending="UNSPECIFIED" column-ref="COL65" name="battle_id" physicalName="battle_id" />
-     <index-column id="IDC69" populated="true" UUID="8301f45e-1eb4-4252-a452-f0da5fcdea47" ascendingOrDescending="UNSPECIFIED" column-ref="COL66" name="region_id" physicalName="region_id" />
+    <folder id="FOLTAB664" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX72" populated="true" UUID="9157e39f-cc27-4459-b277-02afb010ebde" clustered="false" name="battle_id" physicalName="battle_id" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC73" populated="true" UUID="1a956eeb-e79f-40b8-9230-8c50e43b6ee8" ascendingOrDescending="UNSPECIFIED" column-ref="COL67" name="battle_id" physicalName="battle_id" />
     </index>
    </folder>
   </table>
-  <table id="TAB70" populated="true" UUID="0b7e8353-529a-42f5-b310-74b66090a57b" name="Battle" objectType="TABLE" physicalName="Battle" >
+  <table id="TAB74" populated="true" UUID="70dafce4-fc04-4351-b2ed-cab0855de1bd" name="location" objectType="TABLE" physicalName="location" >
    <remarks></remarks>
-   <folder id="FOLTAB701" populated="true" name="Columns" physicalName="Columns" type="1">
-    <column id="COL71" populated="true" UUID="cacb2b38-a1fe-4661-95b1-ac0b3f4d865a" autoIncrement="false" autoIncrementSequenceName="Battle_battle_id_seq" defaultValue="" name="battle_id" nullable="0" physicalName="battle_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+   <folder id="FOLTAB741" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL75" populated="true" UUID="87102845-c86f-492c-8026-e90323036bd3" autoIncrement="false" autoIncrementSequenceName="location_location_id_seq" defaultValue="" name="location_id" nullable="0" physicalName="location_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
-    <column id="COL72" populated="true" UUID="d6c327dd-4139-43ba-8151-913871880c2a" autoIncrement="false" autoIncrementSequenceName="Battle_battle_name_seq" defaultValue="" name="battle_name" nullable="0" physicalName="battle_name" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+    <column id="COL76" populated="true" UUID="105f6640-932b-4ecf-90c1-603589212c71" autoIncrement="false" autoIncrementSequenceName="Region_region_id_seq" defaultValue="" name="region_id" nullable="0" physicalName="region_id" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
      <remarks></remarks>
     </column>
-    <column id="COL73" populated="true" UUID="b9a8fded-8a30-4ee2-bca4-3944f39633fb" autoIncrement="false" autoIncrementSequenceName="Battle_battle_result_seq" defaultValue="" name="battle_result" nullable="0" physicalName="battle_result" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
-     <remarks></remarks>
-    </column>
-    <column id="COL74" populated="true" UUID="152dc95e-480e-470f-ba60-fc6ffb32710f" autoIncrement="false" autoIncrementSequenceName="Battle_battle_casualties_seq" defaultValue="" name="battle_casualties" nullable="0" physicalName="battle_casualties" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
-     <remarks></remarks>
-    </column>
-    <column id="COL75" populated="true" UUID="c1a53447-7634-4494-94e1-72c5c3ba3c8a" autoIncrement="false" autoIncrementSequenceName="location_location_id_seq" defaultValue="" name="location_id" nullable="0" physicalName="location_id" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
+    <column id="COL77" populated="true" UUID="1c893ffa-d4f7-419e-afad-4fc18847d759" autoIncrement="false" autoIncrementSequenceName="location_location_name_seq" defaultValue="" name="location_name" nullable="0" physicalName="location_name" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
      <remarks></remarks>
     </column>
     </folder>
-    <folder id="FOLTAB703" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    <folder id="FOLTAB743" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
     </folder>
-    <folder id="FOLTAB702" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    <folder id="FOLTAB742" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
     </folder>
-    <folder id="FOLTAB704" populated="true" name="Indices" physicalName="Indices" type="4">
-    <index id="IDX76" populated="true" UUID="9157e39f-cc27-4459-b277-02afb010ebde" clustered="false" name="battle_id" physicalName="battle_id" primaryKeyIndex="true" unique="false" >
-     <index-column id="IDC77" populated="true" UUID="1a956eeb-e79f-40b8-9230-8c50e43b6ee8" ascendingOrDescending="UNSPECIFIED" column-ref="COL71" name="battle_id" physicalName="battle_id" />
-    </index>
-   </folder>
-  </table>
-  <table id="TAB78" populated="true" UUID="70dafce4-fc04-4351-b2ed-cab0855de1bd" name="location" objectType="TABLE" physicalName="location" >
-   <remarks></remarks>
-   <folder id="FOLTAB781" populated="true" name="Columns" physicalName="Columns" type="1">
-    <column id="COL79" populated="true" UUID="87102845-c86f-492c-8026-e90323036bd3" autoIncrement="false" autoIncrementSequenceName="location_location_id_seq" defaultValue="" name="location_id" nullable="0" physicalName="location_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
-     <remarks></remarks>
-    </column>
-    <column id="COL80" populated="true" UUID="105f6640-932b-4ecf-90c1-603589212c71" autoIncrement="false" autoIncrementSequenceName="Region_region_id_seq" defaultValue="" name="region_id" nullable="0" physicalName="region_id" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="2" userDefinedTypeUUID="115245ce-612c-4d6a-b559-6dd903dd959a" >
-     <remarks></remarks>
-    </column>
-    <column id="COL81" populated="true" UUID="1c893ffa-d4f7-419e-afad-4fc18847d759" autoIncrement="false" autoIncrementSequenceName="location_location_name_seq" defaultValue="" name="location_name" nullable="0" physicalName="location_name" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
-     <remarks></remarks>
-    </column>
-    </folder>
-    <folder id="FOLTAB783" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
-    </folder>
-    <folder id="FOLTAB782" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
-    </folder>
-    <folder id="FOLTAB784" populated="true" name="Indices" physicalName="Indices" type="4">
-    <index id="IDX82" populated="true" UUID="3dabf877-549f-4bca-bf8b-6dba41fd0b3c" clustered="false" name="location_pk" physicalName="location_pk" primaryKeyIndex="true" unique="false" >
-     <index-column id="IDC83" populated="true" UUID="7cda8f00-97c0-40d3-ad98-5ab0825c4ff1" ascendingOrDescending="UNSPECIFIED" column-ref="COL79" name="location_id" physicalName="location_id" />
+    <folder id="FOLTAB744" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX78" populated="true" UUID="3dabf877-549f-4bca-bf8b-6dba41fd0b3c" clustered="false" name="location_pk" physicalName="location_pk" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC79" populated="true" UUID="7cda8f00-97c0-40d3-ad98-5ab0825c4ff1" ascendingOrDescending="UNSPECIFIED" column-ref="COL75" name="location_id" physicalName="location_id" />
     </index>
    </folder>
   </table>
   <relationships>
-   <relationship id="REL84" populated="true" UUID="5c8c1cc6-d09d-4c9e-b203-f3fa8b8732fa" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="false" name="event_type_deployment_fk" physicalName="event_type_deployment_fk" pk-table-ref="TAB13" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP85" populated="true" UUID="f170f127-41af-4fec-937d-7ba563ef9cc2" fk-column-ref="COL3" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL14" />
+   <relationship id="REL80" populated="true" UUID="5c8c1cc6-d09d-4c9e-b203-f3fa8b8732fa" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="false" name="event_type_deployment_fk" physicalName="event_type_deployment_fk" pk-table-ref="TAB13" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP81" populated="true" UUID="f170f127-41af-4fec-937d-7ba563ef9cc2" fk-column-ref="COL3" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL14" />
    </relationship>
-   <relationship id="REL86" populated="true" UUID="6c2faa5d-cd20-44f7-b939-639a4d2f7735" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="false" name="unit_deployment_fk" physicalName="unit_deployment_fk" pk-table-ref="TAB23" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP87" populated="true" UUID="c66bd61d-ad15-4b17-a9a7-c44369bcef61" fk-column-ref="COL4" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL24" />
+   <relationship id="REL82" populated="true" UUID="6c2faa5d-cd20-44f7-b939-639a4d2f7735" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="false" name="unit_deployment_fk" physicalName="unit_deployment_fk" pk-table-ref="TAB23" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP83" populated="true" UUID="c66bd61d-ad15-4b17-a9a7-c44369bcef61" fk-column-ref="COL4" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL24" />
    </relationship>
-   <relationship id="REL88" populated="true" UUID="40b408af-9b38-439c-a08b-fb92d59b9a61" deferrability="7" deleteRule="3" fk-table-ref="TAB23" fkCardinality="7" identifying="false" name="Regiment_Y: Unit_fk" physicalName="Regiment_Y: Unit_fk" pk-table-ref="TAB32" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP89" populated="true" UUID="4f841070-d6b4-4e8c-8ed2-ff1179d4a6a7" fk-column-ref="COL25" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL33" />
+   <relationship id="REL84" populated="true" UUID="40b408af-9b38-439c-a08b-fb92d59b9a61" deferrability="7" deleteRule="3" fk-table-ref="TAB23" fkCardinality="7" identifying="false" name="Regiment_Y: Unit_fk" physicalName="Regiment_Y: Unit_fk" pk-table-ref="TAB32" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP85" populated="true" UUID="4f841070-d6b4-4e8c-8ed2-ff1179d4a6a7" fk-column-ref="COL25" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL33" />
    </relationship>
-   <relationship id="REL90" populated="true" UUID="bab8a612-86bd-41e0-89a9-67351a4e176e" deferrability="7" deleteRule="3" fk-table-ref="TAB41" fkCardinality="7" identifying="true" name="Regiment_Regiment_Battle_fk" physicalName="Regiment_Regiment_Battle_fk" pk-table-ref="TAB32" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP91" populated="true" UUID="33d93daa-965b-4e21-8437-dbe309de658e" fk-column-ref="COL43" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL33" />
+   <relationship id="REL86" populated="true" UUID="bab8a612-86bd-41e0-89a9-67351a4e176e" deferrability="7" deleteRule="3" fk-table-ref="TAB41" fkCardinality="7" identifying="true" name="Regiment_Regiment_Battle_fk" physicalName="Regiment_Regiment_Battle_fk" pk-table-ref="TAB32" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP87" populated="true" UUID="33d93daa-965b-4e21-8437-dbe309de658e" fk-column-ref="COL43" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL33" />
    </relationship>
-   <relationship id="REL92" populated="true" UUID="7521c2db-7f2f-4449-942a-f08dfe16215e" deferrability="7" deleteRule="3" fk-table-ref="TAB56" fkCardinality="7" identifying="false" name="Kingdom_Region_fk" physicalName="Kingdom_Region_fk" pk-table-ref="TAB48" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP93" populated="true" UUID="eb0d8883-921b-49b2-add0-03b3036f403a" fk-column-ref="COL61" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL49" />
+   <relationship id="REL88" populated="true" UUID="9d9503d1-59dc-4ac0-9f65-ddc6d1b52951" deferrability="7" deleteRule="3" fk-table-ref="TAB32" fkCardinality="7" identifying="false" name="Kingdom_Regiment_fk" physicalName="Kingdom_Regiment_fk" pk-table-ref="TAB50" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP89" populated="true" UUID="14c09ed5-8b7d-42d8-90b0-1384341d9139" fk-column-ref="COL38" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL51" />
    </relationship>
-   <relationship id="REL94" populated="true" UUID="9d9503d1-59dc-4ac0-9f65-ddc6d1b52951" deferrability="7" deleteRule="3" fk-table-ref="TAB32" fkCardinality="7" identifying="false" name="Kingdom_Regiment_fk" physicalName="Kingdom_Regiment_fk" pk-table-ref="TAB48" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP95" populated="true" UUID="14c09ed5-8b7d-42d8-90b0-1384341d9139" fk-column-ref="COL38" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL49" />
+   <relationship id="REL90" populated="true" UUID="2da12eae-f873-4e30-95d6-b562ea2b8c13" deferrability="7" deleteRule="3" fk-table-ref="TAB74" fkCardinality="7" identifying="false" name="Region_location_fk" physicalName="Region_location_fk" pk-table-ref="TAB58" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP91" populated="true" UUID="94e2c549-2b2c-43fa-b6a7-e06879c884f9" fk-column-ref="COL76" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL59" />
    </relationship>
-   <relationship id="REL96" populated="true" UUID="8da6de62-ccff-4522-97f3-d1d6d58826be" deferrability="7" deleteRule="3" fk-table-ref="TAB64" fkCardinality="7" identifying="true" name="Region_Battle_Region_fk" physicalName="Region_Battle_Region_fk" pk-table-ref="TAB56" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP97" populated="true" UUID="d4152777-338d-4dbc-87f3-20f2fe3acdbf" fk-column-ref="COL66" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL57" />
+   <relationship id="REL92" populated="true" UUID="692d4de1-7bad-4896-b3cc-ed3a3c095a09" deferrability="7" deleteRule="3" fk-table-ref="TAB41" fkCardinality="7" identifying="true" name="Region_battle_history_fk" physicalName="Region_battle_history_fk" pk-table-ref="TAB58" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP93" populated="true" UUID="5983d487-c90d-4139-9f9e-5020842f28b6" fk-column-ref="COL44" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL59" />
    </relationship>
-   <relationship id="REL98" populated="true" UUID="2da12eae-f873-4e30-95d6-b562ea2b8c13" deferrability="7" deleteRule="3" fk-table-ref="TAB78" fkCardinality="7" identifying="false" name="Region_location_fk" physicalName="Region_location_fk" pk-table-ref="TAB56" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP99" populated="true" UUID="94e2c549-2b2c-43fa-b6a7-e06879c884f9" fk-column-ref="COL80" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL57" />
+   <relationship id="REL94" populated="true" UUID="c5209366-5be3-443f-9f7f-5f2f4d138355" deferrability="7" deleteRule="3" fk-table-ref="TAB41" fkCardinality="7" identifying="true" name="Battle_Regiment_Battle_fk" physicalName="Battle_Regiment_Battle_fk" pk-table-ref="TAB66" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP95" populated="true" UUID="ec90cc25-497c-4b56-836e-e6fb4ded871a" fk-column-ref="COL42" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL67" />
    </relationship>
-   <relationship id="REL100" populated="true" UUID="c5209366-5be3-443f-9f7f-5f2f4d138355" deferrability="7" deleteRule="3" fk-table-ref="TAB41" fkCardinality="7" identifying="true" name="Battle_Regiment_Battle_fk" physicalName="Battle_Regiment_Battle_fk" pk-table-ref="TAB70" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP101" populated="true" UUID="ec90cc25-497c-4b56-836e-e6fb4ded871a" fk-column-ref="COL42" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL71" />
+   <relationship id="REL96" populated="true" UUID="c5e3671d-9b9e-4b7e-828c-9054d870b01e" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="false" name="location_Z: Deployment_fk" physicalName="location_Z: Deployment_fk" pk-table-ref="TAB74" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP97" populated="true" UUID="43c6b401-f0ee-42c5-aa0b-5367236f2eb0" fk-column-ref="COL10" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL75" />
    </relationship>
-   <relationship id="REL102" populated="true" UUID="c5203814-1954-412c-b121-31c62c682ed7" deferrability="7" deleteRule="3" fk-table-ref="TAB64" fkCardinality="7" identifying="true" name="Battle_Battle_Region_fk" physicalName="Battle_Battle_Region_fk" pk-table-ref="TAB70" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP103" populated="true" UUID="223e7062-0d58-4384-860f-1be4dc488db6" fk-column-ref="COL65" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL71" />
-   </relationship>
-   <relationship id="REL104" populated="true" UUID="c5e3671d-9b9e-4b7e-828c-9054d870b01e" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="false" name="location_Z: Deployment_fk" physicalName="location_Z: Deployment_fk" pk-table-ref="TAB78" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP105" populated="true" UUID="43c6b401-f0ee-42c5-aa0b-5367236f2eb0" fk-column-ref="COL10" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL79" />
-   </relationship>
-   <relationship id="REL106" populated="true" UUID="b7549a27-fa94-4184-8c25-6073f4318ebc" deferrability="7" deleteRule="3" fk-table-ref="TAB70" fkCardinality="7" identifying="false" name="location_Battle_fk" physicalName="location_Battle_fk" pk-table-ref="TAB78" pkCardinality="2" updateRule="3" >
-    <column-mapping id="CMP107" populated="true" UUID="5cd0cce1-90ad-4e3f-8bd1-26c58e638054" fk-column-ref="COL75" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL79" />
+   <relationship id="REL98" populated="true" UUID="b7549a27-fa94-4184-8c25-6073f4318ebc" deferrability="7" deleteRule="3" fk-table-ref="TAB66" fkCardinality="7" identifying="false" name="location_Battle_fk" physicalName="location_Battle_fk" pk-table-ref="TAB74" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP99" populated="true" UUID="5cd0cce1-90ad-4e3f-8bd1-26c58e638054" fk-column-ref="COL71" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL75" />
    </relationship>
   </relationships>
  </target-database>
  <ddl-generator type="ca.sqlpower.architect.ddl.GenericDDLGenerator" allow-connection="true"> </ddl-generator>
  <liquibase-settings useSeparateChangeSets="false" generateId="false" idStart="1"/>
  <create-kettle-job-settings filePath="" jobName="" schemaName="" kettleJoinType="0" savingToFile="true" />
- <play-pen zoom="1.6817928305074286" viewportX="0" viewportY="0" relationship-style="rectilinear" names-displayLogicalNames="true" showPrimaryTag="true" showForeignTag="true" showAlternateTag="true" columnVisibility="ALL" relationshipLabelVisibility="true">
-  <table-pane table-ref="TAB1" x="379" y="732" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB13" x="788" y="731" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB23" x="298" y="549" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB32" x="304" y="367" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB41" x="298" y="184" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB48" x="797" y="327" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB56" x="1121" y="337" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB64" x="1089" y="193" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB70" x="619" y="174" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-pane table-ref="TAB78" x="606" y="558" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
-  <table-link relationship-ref="REL84" pkConnection="0.5033112582781457" fkConnection="0.40540540540540543" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="18"/>
-  <table-link relationship-ref="REL86" pkConnection="0.6709401709401709" fkConnection="0.3064516129032258" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
-  <table-link relationship-ref="REL88" pkConnection="0.4851063829787234" fkConnection="0.5085470085470085" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
-  <table-link relationship-ref="REL90" pkConnection="0.4978723404255319" fkConnection="0.5062240663900415" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="72"/>
-  <table-link relationship-ref="REL92" pkConnection="0.5384615384615384" fkConnection="0.452991452991453" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="33"/>
-  <table-link relationship-ref="REL96" pkConnection="0.41739130434782606" fkConnection="0.5714285714285714" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="72"/>
-  <table-link relationship-ref="REL100" pkConnection="0.4358974358974359" fkConnection="0.4939759036144578" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="18"/>
-  <table-link relationship-ref="REL102" pkConnection="0.4444444444444444" fkConnection="0.5" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="33"/>
-  <table-link relationship-ref="REL104" pkConnection="0.04424778761061947" fkConnection="0.9556451612903226" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
-  <table-link relationship-ref="REL106" pkConnection="0.5265486725663717" fkConnection="0.4711111111111111" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="72"/>
-  <table-link relationship-ref="REL98" pkConnection="0.4025423728813559" fkConnection="0.21052631578947367" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="20"/>
-  <table-link relationship-ref="REL94" pkConnection="0.6666666666666666" fkConnection="0.2835820895522388" rLineColor="0x333333" pkLabelText="" fkLabelText="" orientation="18"/>
+ <play-pen zoom="0.9999999999999996" viewportX="0" viewportY="0" relationship-style="rectilinear" names-displayLogicalNames="true" showPrimaryTag="true" showForeignTag="true" showAlternateTag="true" columnVisibility="ALL" relationshipLabelVisibility="true">
+  <table-pane table-ref="TAB1" x="379" y="747" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB13" x="788" y="746" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB23" x="298" y="564" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB32" x="304" y="382" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB41" x="342" y="143" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB50" x="588" y="472" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB58" x="581" y="261" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB66" x="791" y="26" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB74" x="829" y="525" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-link relationship-ref="REL80" pkConnection="0.5033112582781457" fkConnection="0.40540540540540543" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="18"/>
+  <table-link relationship-ref="REL82" pkConnection="0.6709401709401709" fkConnection="0.3064516129032258" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
+  <table-link relationship-ref="REL84" pkConnection="0.4851063829787234" fkConnection="0.5085470085470085" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
+  <table-link relationship-ref="REL86" pkConnection="0.4978723404255319" fkConnection="0.5062240663900415" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="72"/>
+  <table-link relationship-ref="REL94" pkConnection="0.4358974358974359" fkConnection="0.4939759036144578" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="18"/>
+  <table-link relationship-ref="REL96" pkConnection="0.04424778761061947" fkConnection="0.9556451612903226" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
+  <table-link relationship-ref="REL98" pkConnection="0.5265486725663717" fkConnection="0.4711111111111111" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="72"/>
+  <table-link relationship-ref="REL90" pkConnection="0.3712871287128713" fkConnection="0.5879396984924623" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
+  <table-link relationship-ref="REL88" pkConnection="0.40404040404040403" fkConnection="0.5752212389380531" rLineColor="0x333333" pkLabelText="" fkLabelText="" orientation="18"/>
+  <table-link relationship-ref="REL92" pkConnection="0.10101010101010101" fkConnection="1.0" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="66"/>
  </play-pen>
  <critic-manager>
   <critic-grouping platformType="Generic" enabled="true">
