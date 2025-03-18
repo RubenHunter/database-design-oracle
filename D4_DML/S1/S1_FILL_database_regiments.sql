@@ -37,7 +37,7 @@ VALUES
 INSERT INTO Location (region_id, location_name)
 VALUES
     ((SELECT region_id FROM Region WHERE region_name = 'Avalon Plains'), 'Excalibur Fields'),
-    ((SELECT region_id FROM Region WHERE region_name = 'Frozen Fjords'), `Thorvald's Pass`),
+    ((SELECT region_id FROM Region WHERE region_name = 'Frozen Fjords'), 'Thorvald's Pass'),
     ((SELECT region_id FROM Region WHERE region_name = 'Carpathian Forest'), 'Blood Hollow'),
     ((SELECT region_id FROM Region WHERE region_name = 'Sunfire Dunes'), 'Scorched Oasis'),
     ((SELECT region_id FROM Region WHERE region_name = 'Highland Steppes'), 'Battle of the Stones');

@@ -40,7 +40,7 @@ CREATE TABLE Location (
                         region_id NUMBER NOT NULL,
                         location_name VARCHAR2(100) NOT NULL,
                         CONSTRAINT LOCATION_PK PRIMARY KEY (location_id),
-                        CONSTRAINT REGION_LOCATION_FK FOREIGN KEY (region_id) REFERENCES Region (region_id),
+                        CONSTRAINT REGION_LOCATION_FK FOREIGN KEY (region_id) REFERENCES Region (region_id)
 );
 
 
@@ -80,13 +80,13 @@ CREATE TABLE Regiment (
 
 CREATE TABLE Battle_history (
                         battle_id NUMBER NOT NULL,
-                        regiment_id_ NUMBER NOT NULL,
+                        regiment_id NUMBER NOT NULL,
                         region_id NUMBER NOT NULL,
                         battle_date DATE NOT NULL,
-                        CONSTRAINT REGIMENT_ID PRIMARY KEY (battle_id, regiment_id_, region_id),
+                        CONSTRAINT REGIMENT_ID PRIMARY KEY (battle_id, regiment_id, region_id),
                         CONSTRAINT BATTLE_BATTLE_HISTORY_FK FOREIGN KEY (battle_id) REFERENCES Battle (battle_id),
                         CONSTRAINT REGION_BATTLE_HISTORY_FK FOREIGN KEY (region_id) REFERENCES Region (region_id),
-                        CONSTRAINT REGIMENT_BATTLE_HISTORY_FK FOREIGN KEY (regiment_id_) REFERENCES Regiment (regiment_id_)
+                        CONSTRAINT REGIMENT_BATTLE_HISTORY_FK FOREIGN KEY (regiment_id) REFERENCES Regiment (regiment_id)
 );
 
 
