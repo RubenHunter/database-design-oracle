@@ -1,6 +1,7 @@
 -- Drop existing tables
 -- Drop foreign key constraints explicitly
 ALTER TABLE Location DROP CONSTRAINT REGION_LOCATION_FK;
+ALTER TABLE Region DROP CONSTRAINT KINGDOM_REGION_FK;
 ALTER TABLE Battle DROP CONSTRAINT LOCATION_BATTLE_FK;
 ALTER TABLE Regiment DROP CONSTRAINT KINGDOM_REGIMENT_FK;
 ALTER TABLE Battle_history DROP CONSTRAINT BATTLE_BATTLE_HISTORY_FK;
@@ -25,29 +26,38 @@ DROP TABLE Location;
 
 
 -- Create tables
+CREATE TABLE Kingdom (
+                         kingdom_id NUMBER GENERATED ALWAYS AS IDENTITY,
+                         kingdom_name VARCHAR2(100) NOT NULL,
+                         ruler VARCHAR2(100) NOT NULL,
+                         capital_city VARCHAR2(100) NOT NULL,
+                         established_date DATE NOT NULL,
+                         CONSTRAINT KINGDOM_ID PRIMARY KEY (kingdom_id)
+);
+
 CREATE TABLE Region (
                         region_id NUMBER GENERATED ALWAYS AS IDENTITY,
                         region_name VARCHAR2(100) NOT NULL,
                         population VARCHAR2(100) NOT NULL,
                         landscape_type VARCHAR2(200) NOT NULL,
                         kingdom_id NUMBER NOT NULL,
-                        CONSTRAINT REGION_ID PRIMARY KEY (region_id)
+                        CONSTRAINT REGION_ID PRIMARY KEY (region_id),
+                        CONSTRAINT KINGDOM_REGION_FK FOREIGN KEY (kingdom_id) REFERENCES Kingdom (kingdom_id)
 );
-
 
 CREATE TABLE Location (
-                        location_id NUMBER GENERATED ALWAYS AS IDENTITY,
-                        region_id NUMBER NOT NULL,
-                        location_name VARCHAR2(100) NOT NULL,
-                        CONSTRAINT LOCATION_PK PRIMARY KEY (location_id),
-                        CONSTRAINT REGION_LOCATION_FK FOREIGN KEY (region_id) REFERENCES Region (region_id)
+                          location_id NUMBER GENERATED ALWAYS AS IDENTITY,
+                          region_id NUMBER NOT NULL,
+                          location_name VARCHAR2(100) NOT NULL,
+                          CONSTRAINT LOCATION_PK PRIMARY KEY (location_id),
+                          CONSTRAINT REGION_LOCATION_FK FOREIGN KEY (region_id) REFERENCES Region (region_id)
 );
-
 
 CREATE TABLE Battle (
                         battle_id NUMBER GENERATED ALWAYS AS IDENTITY,
                         battle_name VARCHAR2(100) NOT NULL,
-                        battle_result VARCHAR2(100) NOT NULL,
+    --TODO: battle winner, saving enemy kingdomID somewhere
+                        battle_winner VARCHAR2(100) NOT NULL,
                         battle_casualties VARCHAR2(50) NOT NULL,
                         location_id NUMBER NOT NULL,
                         CONSTRAINT BATTLE_ID PRIMARY KEY (battle_id),
@@ -55,38 +65,26 @@ CREATE TABLE Battle (
 
 );
 
-
-CREATE TABLE Kingdom (
-                         kingdom_id NUMBER GENERATED ALWAYS AS IDENTITY,
-                         kingdom_name VARCHAR2(100) NOT NULL,
-                         ruler VARCHAR2(100) NOT NULL,
-                         capital_city VARCHAR2(100) NOT NULL,
-                         established_year DATE NOT NULL,
-                         CONSTRAINT KINGDOM_ID PRIMARY KEY (kingdom_id)
-);
-
-
 CREATE TABLE Regiment (
-                        regiment_id_ NUMBER GENERATED ALWAYS AS IDENTITY,
-                        regiment_name VARCHAR2(100) NOT NULL,
-                        regiment_role VARCHAR2(100) NOT NULL,
-                        commander VARCHAR2(100) NOT NULL,
-                        established_date DATE NOT NULL,
-                        kingdom_id NUMBER NOT NULL,
-                        CONSTRAINT REGIMENT_ID PRIMARY KEY (regiment_id_),
-                        CONSTRAINT KINGDOM_REGIMENT_FK FOREIGN KEY (kingdom_id) REFERENCES Kingdom (kingdom_id)
+                          regiment_id NUMBER GENERATED ALWAYS AS IDENTITY,
+                          regiment_name VARCHAR2(100) NOT NULL,
+                          regiment_role VARCHAR2(100) NOT NULL,
+                          commander VARCHAR2(100) NOT NULL,
+                          established_date DATE NOT NULL,
+                          kingdom_id NUMBER NOT NULL,
+                          CONSTRAINT REGIMENT_ID PRIMARY KEY (regiment_id),
+                          CONSTRAINT KINGDOM_REGIMENT_FK FOREIGN KEY (kingdom_id) REFERENCES Kingdom (kingdom_id)
 );
-
 
 CREATE TABLE Battle_history (
-                        battle_id NUMBER NOT NULL,
-                        regiment_id NUMBER NOT NULL,
-                        region_id NUMBER NOT NULL,
-                        battle_date DATE NOT NULL,
-                        CONSTRAINT REGIMENT_ID PRIMARY KEY (battle_id, regiment_id, region_id),
-                        CONSTRAINT BATTLE_BATTLE_HISTORY_FK FOREIGN KEY (battle_id) REFERENCES Battle (battle_id),
-                        CONSTRAINT REGION_BATTLE_HISTORY_FK FOREIGN KEY (region_id) REFERENCES Region (region_id),
-                        CONSTRAINT REGIMENT_BATTLE_HISTORY_FK FOREIGN KEY (regiment_id) REFERENCES Regiment (regiment_id)
+                                battle_id NUMBER NOT NULL,
+                                regiment_id NUMBER NOT NULL,
+                                region_id NUMBER NOT NULL,
+                                battle_date DATE NOT NULL,
+                                CONSTRAINT BATTLE_HISTORY_MERGED_PK_ID PRIMARY KEY (battle_id, regiment_id, region_id),
+                                CONSTRAINT BATTLE_BATTLE_HISTORY_FK FOREIGN KEY (battle_id) REFERENCES Battle (battle_id),
+                                CONSTRAINT REGION_BATTLE_HISTORY_FK FOREIGN KEY (region_id) REFERENCES Region (region_id),
+                                CONSTRAINT REGIMENT_BATTLE_HISTORY_FK FOREIGN KEY (regiment_id) REFERENCES Regiment (regiment_id)
 );
 
 
@@ -105,16 +103,16 @@ BEGIN
 END;
 /
 
--- Ensure regiment's established_date is after the kingdom's established_year
+-- Ensure regiment's established_date is after the kingdom's established_date
 CREATE OR REPLACE TRIGGER trg_check_regiment_date
     BEFORE INSERT OR UPDATE ON Regiment
     FOR EACH ROW
 DECLARE
-    v_established_year DATE;
+    v_established_date DATE;
 BEGIN
-    SELECT established_year INTO v_established_year FROM Kingdom WHERE kingdom_id = :NEW.kingdom_id;
-    IF EXTRACT(YEAR FROM :NEW.established_date) <= EXTRACT(YEAR FROM v_established_year) THEN
-        RAISE_APPLICATION_ERROR(-20002, 'Regiment established date must be after kingdom established year.');
+    SELECT established_date INTO v_established_date FROM Kingdom WHERE kingdom_id = :NEW.kingdom_id;
+    IF EXTRACT(YEAR FROM :NEW.established_date) <= EXTRACT(YEAR FROM v_established_date) THEN
+        RAISE_APPLICATION_ERROR(-20002, 'Regiment established date must be after kingdom established date.');
     END IF;
 END;
 /
