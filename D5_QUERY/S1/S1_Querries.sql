@@ -1,9 +1,9 @@
-SELECT 'S1-A: Kingdom' AS table_name, (SELECT count(*) FROM KINGDOM) AS table_count FROM dual UNION
+SELECT 'S1-A: Battle' AS table_name, (SELECT count(*) FROM BATTLE) AS table_count FROM dual UNION
 SELECT 'S1-B/X: Regiment', (SELECT count(*) FROM REGIMENT) FROM dual UNION
-SELECT 'S1-C: Battle', (SELECT count(*) FROM BATTLE) FROM dual UNION
+SELECT 'S1-C: Region', (SELECT count(*) FROM REGION) FROM dual UNION
 SELECT 'S1-D: Battle_History', (SELECT count(*) FROM BATTLE_HISTORY) FROM dual UNION
 SELECT 'S1_: Location', (SELECT count(*) FROM Location) FROM dual UNION
-SELECT 'S1_: Region', (SELECT count(*) FROM REGION) FROM dual;
+SELECT 'S1_: Kingdom', (SELECT count(*) FROM KINGDOM) FROM dual;
 
 SELECT
     r.regiment_name,

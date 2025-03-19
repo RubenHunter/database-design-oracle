@@ -58,7 +58,7 @@ CREATE TABLE Battle (
                         battle_name VARCHAR2(100) NOT NULL,
     --TODO: battle winner, saving enemy kingdomID somewhere
                         battle_winner VARCHAR2(100) NOT NULL,
-                        battle_casualties VARCHAR2(50) NOT NULL,
+                        battle_casualties NUMBER NOT NULL,
                         location_id NUMBER NOT NULL,
                         CONSTRAINT BATTLE_ID PRIMARY KEY (battle_id),
                         CONSTRAINT LOCATION_BATTLE_FK FOREIGN KEY (location_id) REFERENCES location (location_id)
