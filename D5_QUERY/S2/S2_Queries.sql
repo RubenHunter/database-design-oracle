@@ -7,6 +7,7 @@ SELECT 'S2: Location', (SELECT count(*) FROM Location) FROM dual;
 -- Verify the data in the Kingdom table
 SELECT * FROM Kingdom;
 
+-- 2 Diep, regiment -> unit -> deployment
 SELECT
     r.regiment_name,
     r.regiment_role,
@@ -28,6 +29,7 @@ FROM
         JOIN
     Deployment d ON u.unit_id = d.unit_id;
 
+-- 1 Unit heeft meerdere deployments met event type data
 SELECT
     u.unit_name,
     d.start_date,

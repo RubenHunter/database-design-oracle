@@ -1,7 +1,6 @@
 -- Drop existing tables
 -- Drop foreign key constraints explicitly
 ALTER TABLE Location DROP CONSTRAINT REGION_LOCATION_FK;
-ALTER TABLE Region DROP CONSTRAINT KINGDOM_REGION_FK;
 ALTER TABLE Battle DROP CONSTRAINT LOCATION_BATTLE_FK;
 ALTER TABLE Regiment DROP CONSTRAINT KINGDOM_REGIMENT_FK;
 ALTER TABLE Battle_history DROP CONSTRAINT BATTLE_HISTORY_MERGED_PK_ID;
@@ -40,7 +39,7 @@ CREATE TABLE Kingdom (
                          kingdom_name VARCHAR2(100) NOT NULL,
                          ruler VARCHAR2(100) NOT NULL,
                          capital_city VARCHAR2(100) NOT NULL,
-                         established_year DATE NOT NULL,
+                         established_date DATE NOT NULL,
                          CONSTRAINT KINGDOM_ID PRIMARY KEY (kingdom_id)
 );
 
@@ -49,9 +48,7 @@ CREATE TABLE Region (
                         region_name VARCHAR2(100) NOT NULL,
                         population VARCHAR2(100) NOT NULL,
                         landscape_type VARCHAR2(200) NOT NULL,
-                        kingdom_id NUMBER NOT NULL,
-                        CONSTRAINT REGION_ID PRIMARY KEY (region_id),
-                        CONSTRAINT KINGDOM_REGION_FK FOREIGN KEY (kingdom_id) REFERENCES Kingdom (kingdom_id)
+                        CONSTRAINT REGION_ID PRIMARY KEY (region_id)
 );
 
 CREATE TABLE Location (
@@ -67,11 +64,10 @@ CREATE TABLE Battle (
                         battle_name VARCHAR2(100) NOT NULL,
                         --TODO: battle winner, saving enemy kingdomID somewhere
                         battle_winner VARCHAR2(100) NOT NULL,
-                        battle_casualties VARCHAR2(50) NOT NULL,
+                        battle_casualties NUMBER NOT NULL,
                         location_id NUMBER NOT NULL,
                         CONSTRAINT BATTLE_ID PRIMARY KEY (battle_id),
                         CONSTRAINT LOCATION_BATTLE_FK FOREIGN KEY (location_id) REFERENCES location (location_id)
-
 );
 
 CREATE TABLE Regiment (
@@ -179,10 +175,10 @@ CREATE OR REPLACE TRIGGER trg_check_regiment_date
     BEFORE INSERT OR UPDATE ON Regiment
     FOR EACH ROW
 DECLARE
-    v_established_year DATE;
+    v_established_date DATE;
 BEGIN
-    SELECT established_year INTO v_established_year FROM Kingdom WHERE kingdom_id = :NEW.kingdom_id;
-    IF EXTRACT(YEAR FROM :NEW.established_date) <= EXTRACT(YEAR FROM v_established_year) THEN
+    SELECT established_date INTO v_established_date FROM Kingdom WHERE kingdom_id = :NEW.kingdom_id;
+    IF :NEW.established_date <=  v_established_date THEN
         RAISE_APPLICATION_ERROR(-20002, 'Regiment established date must be after kingdom established year.');
     END IF;
 END;

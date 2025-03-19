@@ -5,55 +5,58 @@ Milestone 3: Creatie Databank en Security
     Identity columns
 ---
 - Mandatory
-    - A: players: player_id
-    - B/X: computergames: game_id
-    - Y: youtubevideos: video_id
-    - Z: youtubechannels: channel_id
+    - A: battle: battle_id
+    - B/X: regiment: regiment_id
+    - Y: unit: unit_id
+    - Z: deployment: deployment_id
 - other:
-    - C: gameservers: server_id
-    - W: videocategories: category_id
-    - gamestudios: studio_id
-    - Locations: location_id
+    - C: region: region_id
+    - W: event_type: event_type_id
+    - kingdom: kingdom_id
+    - Location: location_id
 
       Table Counts
 ---
      Tablecounts
-![count_result.png](screenshots%2Fcount_result.png)
+![count_result.png](../Screenshots/Table_Count.png)
 
 Queries
 --- 
-    S1 @query 1: GAMESTUDIO - COMPUTERGAMES (B/X) - PLAYERS (A) - GAMESESSIONS (D) 
-![S1_query1_studios_games_players.png](screenshots%2FS1_query1_studios_games_players.png)
+    S1 @query 1: Battle_History (A) - Battle (A) - Regiment (B/X) - Kingdom 
+![S1_query1_studios_games_players.png](../Screenshots/S1_Query1.png)
 
-    S1 @query 2: PLAYER (A) - GAMESERVERS (C)
-![S1_query3_gameservers.png](screenshots%2FS1_query3_gameservers.png)
+    S1 @query 2: Region (C) - Battle (A) - Location
+![S1_query3_gameservers.png](../Screenshots/S1_Query2.png)
 
-    S2 @query 1: COMPUTERGAMES (B/X) - youtubechannels (Y) - youtubevideos (Z) - VIDEOCATEGORIES (W)
-![S2_query1_game_videos.png](screenshots%2FS2_query1_game_videos.png)
+    S2 @query 1: REGIMENT (B/X) - unit (Y) - deployment (Z)
+![S2_query1_game_videos.png](../Screenshots/S2_Query1.png)
 
-    S2 @query 2: PLAYER (A) - LOCATION - ZIPCODES
-![S1_query2_player_locations.png](screenshots%2FS1_query2_player_locations.png)
+    S2 @query 2: Unit (Y) - deployment (Z) - Event_Type (W) - Location
+![S1_query2_player_locations.png](../Screenshots/S2_Query2.png)
 
 Bewijs Domeinen - constraints M2
 --- 
 
     S1
-- Player: zipcodes - minimum 4 characters
+- Battle_History: Battle_date > Regiment established_date (EST.)
 
-![S1_bewijs_zipcodes.png](screenshots%2FS1_bewijs_zipcodes.png)
+![S1_bewijs_battle_dates.png](../Screenshots/S1_Constraint1.png)
 
-- Computergame: release_date < last_updated
+- Regiment: established_date > Kingdom established_date
 
-![S1_bewijs_computergames_date.png](screenshots%2FS1_bewijs_computergames_date.png)
+![S1_bewijs_regiment_date.png](../Screenshots/S1_Constraint2.png)
 
+- Regiment: Commander != Kingdom ruler
+![S1_bewijs_commander_name.png](../Screenshots/S1_Constraint3.png)
+---
     S2
-- Influencer_youtubevideo duration between 1 minute and 24 hours
+- Deployment: start date > Unit birth_date
 
-![S2_bewijs_video_duration.png](screenshots%2FS2_bewijs_video_duration.png)
+![S2_bewijs_deployment_start_date.png](../Screenshots/S2_Constraint1.png)
 
-- Videos category name must start with a capital.
+- Deployment: Outcome must be empty if end_date is empty (ongoing deployment)
 
-![S2_bewijs_videocategorie_name.png](screenshots%2FS2_bewijs_videocategorie_name.png)
+![S2_bewijs_ongoing_deployment.png](../Screenshots/S2_Constraint2.png)
 
 
 Security
@@ -96,13 +99,13 @@ FROM USER_COL_PRIVS;
   FROM USER_TAB_PRIVS
   WHERE GRANTEE = (SELECT USER FROM dual);
 ```
-![S2_user_tab_privs.png](..%2FS2%2FS2_user_tab_privs.png)
+![S2_user_tab_privs.png](../Screenshots/S2_security1.png)
 - User Role privs S2
 ```
 SELECT *
 FROM USER_ROLE_PRIVS;
 ```
-![S2_user_role_privs.png](..%2FS2%2FS2_user_role_privs.png)
+![S2_user_role_privs.png](../Screenshots/S2_security2.png)
 - Role Tab privs S2
 ```
   SELECT *
@@ -110,10 +113,10 @@ FROM USER_ROLE_PRIVS;
   WHERE role = 'ROLE_INFLUENCERS'
   ORDER BY TABLE_name;
   ```
-![S2_Role_tab_privs.png](..%2FS2%2FS2_Role_tab_privs.png)
+![S2_Role_tab_privs.png](../Screenshots/S2_security3.png)
 
-- view v_gams_chans
-![s2_view_v_game_chans.png](..%2FS2%2Fs2_view_v_game_chans.png)
+- view s2_view
+![s2_view_unit_deploy.png](../Screenshots/S2_view1.png)
 
 - INSERT VIEW - key preserved table
-![S2_key_preserved_table.png](..%2FS2%2FS2_key_preserved_table.png)
+![S2_key_preserved_table.png](../Screenshots/S2_insertview.png)

@@ -5,6 +5,7 @@ SELECT 'S1-D: Battle_History', (SELECT count(*) FROM BATTLE_HISTORY) FROM dual U
 SELECT 'S1_: Location', (SELECT count(*) FROM Location) FROM dual UNION
 SELECT 'S1_: Kingdom', (SELECT count(*) FROM KINGDOM) FROM dual;
 
+--  laat zien hoe regimenten deelnemen aan veldslagen en hoe die veldslagen plaatsvinden in verschillende regio's.
 SELECT
     r.regiment_name,
     r.regiment_role,
@@ -18,6 +19,7 @@ FROM Battle_history bh
          JOIN Battle b ON bh.battle_id = b.battle_id
          JOIN Region rg ON bh.region_id = rg.region_id;
 
+-- toont hoe koninkrijken zijn opgesplitst in regio’s en hoe die regio’s locaties bevatten
 SELECT
     k.kingdom_name,
     k.ruler,

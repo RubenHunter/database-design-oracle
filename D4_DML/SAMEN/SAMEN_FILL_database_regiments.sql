@@ -1,17 +1,17 @@
 -- Insert into Kingdom
-INSERT INTO Kingdom (kingdom_name, ruler, capital_city, established_year)
+INSERT INTO Kingdom (kingdom_name, ruler, capital_city, established_date)
 VALUES ('Kingdom of Avalon', 'King Arthur', 'Camelot', TO_DATE('550-01-01', 'YYYY-MM-DD'));
 
-INSERT INTO Kingdom (kingdom_name, ruler, capital_city, established_year)
+INSERT INTO Kingdom (kingdom_name, ruler, capital_city, established_date)
 VALUES ('Nordic Empire', 'Harald Hardrada', 'Oslogard', TO_DATE('550-01-01', 'YYYY-MM-DD'));
 
-INSERT INTO Kingdom (kingdom_name, ruler, capital_city, established_year)
+INSERT INTO Kingdom (kingdom_name, ruler, capital_city, established_date)
 VALUES ('Eastern Dominion', 'Vlad Dracul', 'Dracovia', TO_DATE('100-01-01', 'YYYY-MM-DD'));
 
-INSERT INTO Kingdom (kingdom_name, ruler, capital_city, established_year)
+INSERT INTO Kingdom (kingdom_name, ruler, capital_city, established_date)
 VALUES ('Southern Sultanate', 'Suleiman', 'Golden Sands', TO_DATE('987-01-01', 'YYYY-MM-DD'));
 
-INSERT INTO Kingdom (kingdom_name, ruler, capital_city, established_year)
+INSERT INTO Kingdom (kingdom_name, ruler, capital_city, established_date)
 VALUES ('Western Highlands', 'Duncan MacLeod', 'Stonehold', TO_DATE('1000-01-01', 'YYYY-MM-DD'));
 
 COMMIT;
@@ -38,20 +38,20 @@ VALUES ('9th Golden Lancers', 'Cavalry', 'Charlie Davis', TO_DATE('980-07-20', '
 COMMIT;
 
 -- Insert into Region
-INSERT INTO Region (region_name, population, landscape_type, kingdom_id)
-VALUES ('Avalon Plains', '50000', 'Grassland', (SELECT kingdom_id FROM Kingdom WHERE kingdom_name = 'Kingdom of Avalon'));
+INSERT INTO Region (region_name, population, landscape_type)
+VALUES ('Avalon Plains', '50000', 'Grassland');
 
-INSERT INTO Region (region_name, population, landscape_type, kingdom_id)
-VALUES ('Frozen Fjords', '30000', 'Tundra', (SELECT kingdom_id FROM Kingdom WHERE kingdom_name = 'Nordic Empire'));
+INSERT INTO Region (region_name, population, landscape_type)
+VALUES ('Frozen Fjords', '30000', 'Tundra');
 
-INSERT INTO Region (region_name, population, landscape_type, kingdom_id)
-VALUES ('Carpathian Forest', '40000', 'Forested Mountains', (SELECT kingdom_id FROM Kingdom WHERE kingdom_name = 'Eastern Dominion'));
+INSERT INTO Region (region_name, population, landscape_type)
+VALUES ('Carpathian Forest', '40000', 'Forested Mountains');
 
-INSERT INTO Region (region_name, population, landscape_type, kingdom_id)
-VALUES ('Sunfire Dunes', '35000', 'Desert', (SELECT kingdom_id FROM Kingdom WHERE kingdom_name = 'Southern Sultanate'));
+INSERT INTO Region (region_name, population, landscape_type)
+VALUES ('Sunfire Dunes', '35000', 'Desert');
 
-INSERT INTO Region (region_name, population, landscape_type, kingdom_id)
-VALUES ('Highland Steppes', '45000', 'Hills', (SELECT kingdom_id FROM Kingdom WHERE kingdom_name = 'Western Highlands'));
+INSERT INTO Region (region_name, population, landscape_type)
+VALUES ('Highland Steppes', '45000', 'Hills');
 
 -- Insert into Location
 INSERT INTO Location (region_id, location_name)

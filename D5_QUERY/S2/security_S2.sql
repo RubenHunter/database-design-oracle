@@ -1,17 +1,17 @@
 -- Create the role
-CREATE ROLE S2_role;
+CREATE ROLE S2_role1;
 
 -- Grant all DML and DDL permissions on the middle table (Unit)
-GRANT ALL ON Unit TO S2_role;
+GRANT ALL ON Unit TO S2_role1;
 
 -- Grant SELECT, INSERT, and DELETE permissions on the bottom table (Deployment)
-GRANT SELECT, INSERT, DELETE ON Deployment TO S2_role;
+GRANT SELECT, INSERT, DELETE ON Deployment TO S2_role1;
 
 -- Create the user
 CREATE USER S2_user IDENTIFIED BY Password1234;
 
 -- Grant the role to the user
-GRANT S2_role TO S2_user;
+GRANT S2_role1 TO S2_user;
 
 -- Create the view with key-preserved columns
 CREATE OR REPLACE VIEW S2_view1 AS
@@ -40,7 +40,54 @@ VALUES (
            50,
            'Adequate',
            'Victory',
-            (SELECT location_id FROM location WHERE location_name = 'Lier')
+            (SELECT location_id FROM location WHERE location_name = 'Excalibur Fields')
        );
 
 SELECT * FROM S2_view1;
+
+
+-- Security Check
+-- S2:
+-- Zoek de privileges van de rol S2_role
+SELECT *
+FROM DBA_TAB_PRIVS
+WHERE GRANTEE = 'S2_USER';
+
+SELECT *
+FROM DBA_ROLE_PRIVS;
+
+SELECT *
+FROM role_tab_privs
+WHERE role = 'S2_ROLE'
+ORDER BY TABLE_name;
+
+/*
+-- Check role privileges
+SELECT * FROM DBA_TAB_PRIVS WHERE GRANTEE = 'S2_ROLE1';
+
+-- Check user privileges
+SELECT * FROM DBA_TAB_PRIVS WHERE GRANTEE = 'S2_USER';
+
+-- Check roles granted to user
+SELECT * FROM DBA_ROLE_PRIVS WHERE GRANTEE = 'S2_USER';
+*/
+
+/*
+-- Connect as S2_user
+CONNECT S2_user/Password1234;
+
+-- Try to query the view
+SELECT * FROM S2_view1;
+
+-- Try to insert through the view
+INSERT INTO S2_view1 (unit_id, event_type_id, start_date, casualties, supply_status, location_id)
+VALUES (
+           (SELECT unit_id FROM Unit WHERE ROWNUM = 1),
+           (SELECT event_type_id FROM Event_Type WHERE ROWNUM = 1),
+           SYSDATE,
+           10,
+           'Good',
+           (SELECT location_id FROM location WHERE ROWNUM = 1)
+       );
+
+ */
