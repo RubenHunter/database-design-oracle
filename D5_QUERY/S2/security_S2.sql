@@ -1,3 +1,5 @@
+DROP ROLE S2_role1;
+DROP USER S2_user CASCADE;
 -- Maak een rol
 CREATE ROLE S2_role1;
 
@@ -32,9 +34,11 @@ FROM
         JOIN
     Unit u ON d.unit_id = u.unit_id;
 
--- Grant SELECT and INSERT permissions on the view to the user
+-- Geef gebruiker S2 enkel lees en insert rechten op de view, niet rechtstreeks op de tabellen
 GRANT SELECT, INSERT ON S2_view1 TO S2_user;
--- Insert a row into the key-preserved table (Deployment) via the view
+
+--SCENARIO S2: De gebruiker S2 moet gegevens via de view kunnen toevoegen aan 1 van de onderliggende tabellen (de key-preserved table).
+-- voeg een rij toe in de key preserved table (Deployment) via de view zonder hardcoded ID
 INSERT INTO S2_view1 (unit_id, event_type_id, start_date, end_date, casualties, supply_status, deployment_outcome, location_id)
 VALUES (
            (SELECT unit_id FROM Unit WHERE unit_name = 'Johnson Jhonson'),
@@ -75,6 +79,10 @@ SELECT * FROM DBA_TAB_PRIVS WHERE GRANTEE = 'S2_USER';
 -- Check roles granted to user
 SELECT * FROM DBA_ROLE_PRIVS WHERE GRANTEE = 'S2_USER';
 */
+
+SELECT *
+FROM USER_SYS_PRIVS
+WHERE USERNAME = 'S2_USER';
 
 /*
 -- Connect as S2_user
