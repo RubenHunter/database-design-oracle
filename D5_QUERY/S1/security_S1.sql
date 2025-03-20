@@ -14,6 +14,7 @@ GRANT UPDATE ON BATTLE_HISTORY TO S1_USER;
 GRANT SELECT ON KINGDOM TO S1_USER;
 GRANT SELECT ON BATTLE TO S1_USER;
 GRANT SELECT ON REGION TO S1_USER;
+GRANT SELECT ON LOCATION TO S1_USER;
 
 GRANT CREATE SESSION TO S1_USER;
 GRANT CREATE VIEW TO S1_USER;
@@ -73,15 +74,13 @@ COMMIT;
 -- Verify the update
 SELECT * FROM BATTLE WHERE battle_name = 'Forest Ambush';
 
--- Insert a new regiment into the Regiment table
-INSERT INTO REGIMENT (regiment_name, regiment_role, commander, established_date, kingdom_id)
-VALUES ('Shadow Legion', 'Elite Forces', 'General Draven', TO_DATE('1500-06-15', 'YYYY-MM-DD'),
-        (SELECT kingdom_id FROM KINGDOM WHERE kingdom_name = 'Western Highlands'));
-
-COMMIT;
+-- Insert a new battle into the Battle table
+-- Insert a new battle into the Battle table
+INSERT INTO BATTLE (battle_name, battle_winner, battle_casualties, LOCATION_ID)
+VALUES ('Shadow Siege', 'Shadow Legion', 5000, (SELECT location_id FROM Location WHERE location_name = 'Scorched Oasis'));
 
 -- Verify insert
-SELECT * FROM REGIMENT WHERE regiment_name = 'Shadow Legion';
+SELECT * FROM BATTLE WHERE BATTLE_NAME = 'Shadow Siege';
 
 -- Add new column to BATTLE table
 ALTER TABLE BATTLE ADD battle_duration NUMBER;
