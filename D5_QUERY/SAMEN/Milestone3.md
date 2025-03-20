@@ -47,7 +47,6 @@ Bewijs Domeinen - constraints M2
 ![S1_bewijs_regiment_date.png](../Screenshots/S1_Constraint2.png)
 
 - Regiment: Commander != Kingdom ruler
-
 ![S1_bewijs_commander_name.png](../Screenshots/S1_Constraint3.png)
 ---
     S2
@@ -64,7 +63,7 @@ Security
 ---
 IntelliJ Tree View
 
-![tables_views.png](../Screenshots/view_tables.png)
+![tables_views.png](../Screenshots/S1_security2.png)
 
     S1: 
 
@@ -75,22 +74,22 @@ FROM USER_SYS_PRIVS
 WHERE USERNAME = (SELECT USER FROM dual);
 ```
 
-![S1_user_sys_privs.png](..%2FS1%2FS1_user_sys_privs.png)
+![S1_user_sys_privs.png](../Screenshots/S1_security.png)
 - User tab privs S1
 ```
   SELECT *
   FROM USER_TAB_PRIVS
   WHERE GRANTEE = (SELECT USER FROM dual);
 ```
-![S1_user_tab_privs.png](..%2FS1%2FS1_user_tab_privs.png)
+![S1_user_tab_privs.png](../Screenshots/S1_security.png)
 - User col privs S1
 ```
 SELECT *
 FROM USER_COL_PRIVS;
 ```
-![S1_user_col_privs.png](..%2FS1%2FS1_user_col_privs.png)
+![S1_user_col_privs.png](../Screenshots/s1_security3.png)
 - view S1 (synonym) 
-![S1_view_topscores.png](..%2FS1%2FS1_view_topscores.png)
+![S1_view_topscores.png](../Screenshots/s1_security4.png)
 
 
     S2:
