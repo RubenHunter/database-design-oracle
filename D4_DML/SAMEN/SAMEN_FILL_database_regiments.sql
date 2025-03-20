@@ -87,7 +87,7 @@ INSERT INTO Battle (battle_name, battle_winner, battle_casualties, location_id)
 VALUES ('Dune Skirmish', 'Stalemate', '1000', (SELECT location_id FROM Location WHERE location_name = 'Scorched Oasis'));
 
 INSERT INTO Battle (battle_name, battle_winner, battle_casualties, location_id)
-VALUES ('Stonehold Clash', 'Victory', '2500', (SELECT location_id FROM Location WHERE location_name = 'Battle of the Stones'));
+VALUES ('Stonehold Clash', 'Victory', '2500', (SELECT location_id FROM Location WHERE location_name = 'Concord of the Stones'));
 
 -- Insert into Battle_History
 INSERT INTO Battle_History (battle_id, regiment_id, region_id, battle_date)
@@ -190,7 +190,7 @@ INSERT INTO Deployment (event_type_id, unit_id, start_date, end_date, casualties
 VALUES ((SELECT event_type_id FROM Event_Type WHERE event_type_name = 'Siege'),
         (SELECT unit_id FROM Unit WHERE unit_name = 'Johnson Jhonson'),
         TO_DATE('1222-06-01', 'YYYY-MM-DD'), TO_DATE('1222-06-10', 'YYYY-MM-DD'), 40, 'Adequate', 'Victory',
-        (SELECT location_id FROM location WHERE location_name = 'Battle of the Stones'));
+        (SELECT location_id FROM location WHERE location_name = 'Concord of the Stones'));
 
 INSERT INTO Deployment (event_type_id, unit_id, start_date, end_date, casualties, supply_status, deployment_outcome, location_id)
 VALUES ((SELECT event_type_id FROM Event_Type WHERE event_type_name = 'Skirmish'),

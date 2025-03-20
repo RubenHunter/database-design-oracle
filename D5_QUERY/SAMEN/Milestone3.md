@@ -64,7 +64,7 @@ Security
 ---
 IntelliJ Tree View
 
-![tables_views.png](../Screenshots/S1_security2.png)
+![tables_views.png](../Screenshots/tree_view.png)
 
     S1: 
 
@@ -82,7 +82,7 @@ WHERE USERNAME = (SELECT USER FROM dual);
   FROM USER_TAB_PRIVS
   WHERE GRANTEE = (SELECT USER FROM dual);
 ```
-![S1_user_tab_privs.png](../Screenshots/S1_security.png)
+![S1_user_tab_privs.png](../Screenshots/S1_security2.png)
 - User col privs S1
 ```
 SELECT *
