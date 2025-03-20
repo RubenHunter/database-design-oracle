@@ -47,6 +47,7 @@ Bewijs Domeinen - constraints M2
 ![S1_bewijs_regiment_date.png](../Screenshots/S1_Constraint2.png)
 
 - Regiment: Commander != Kingdom ruler
+
 ![S1_bewijs_commander_name.png](../Screenshots/S1_Constraint3.png)
 ---
     S2

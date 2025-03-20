@@ -1,7 +1,8 @@
 DROP ROLE S2_role1;
-DROP USER S2_user CASCADE;
 -- Maak een rol
 CREATE ROLE S2_role1;
+-- Maak een user met prefix S2 aan
+CREATE USER S2_user IDENTIFIED BY Password1234;
 
 -- die de middelste tabel van je 2 diep (tabel Y) alles mag: DML en DDL.
 GRANT ALL ON Unit TO S2_role1;
@@ -9,14 +10,21 @@ GRANT ALL ON Unit TO S2_role1;
 -- op de onderste tabel (tabel Z) gegevens kan toevoegen, bekijken en verwijderen.
 GRANT SELECT, INSERT, DELETE ON Deployment TO S2_role1;
 
--- Maak een user met prefix S2 aan
-CREATE USER S2_user IDENTIFIED BY Password1234;
+
 
 -- die de rechten van de role krijgt
+-- Add this after creating the user
+GRANT CREATE SESSION TO S2_user;
+GRANT CREATE VIEW TO S2_user;
+GRANT CREATE ANY VIEW TO S2_user;
+GRANT SELECT ON Event_Type TO S2_role1;
+GRANT SELECT ON location TO S2_role1;
 GRANT S2_role1 TO S2_user;
+DROP view S2_view1;
+
 
 -- Maak een view aan met gegevens uit 2 gekoppelde tabellen (van WXYZ).
-CREATE OR REPLACE VIEW S2_view1 AS
+CREATE VIEW S2_view1 AS
 SELECT
     d.deployment_id,
     d.unit_id,
@@ -57,6 +65,7 @@ SELECT * FROM S2_view1;
 -- Security Check
 -- S2:
 -- Zoek de privileges van de rol S2_role
+/*
 SELECT *
 FROM DBA_TAB_PRIVS
 WHERE GRANTEE = 'S2_USER';
@@ -68,22 +77,25 @@ SELECT *
 FROM role_tab_privs
 WHERE role = 'S2_ROLE'
 ORDER BY TABLE_name;
-
-/*
--- Check role privileges
-SELECT * FROM DBA_TAB_PRIVS WHERE GRANTEE = 'S2_ROLE1';
-
--- Check user privileges
-SELECT * FROM DBA_TAB_PRIVS WHERE GRANTEE = 'S2_USER';
-
--- Check roles granted to user
-SELECT * FROM DBA_ROLE_PRIVS WHERE GRANTEE = 'S2_USER';
 */
 
 SELECT *
+FROM USER_TAB_PRIVS
+WHERE GRANTEE = (SELECT USER FROM dual);
+
+SELECT *
+FROM USER_ROLE_PRIVS;
+
+SELECT *
+FROM role_tab_privs
+WHERE role = 'S2_ROLE1'
+ORDER BY TABLE_name;
+
+/*
+SELECT *
 FROM USER_SYS_PRIVS
 WHERE USERNAME = 'S2_USER';
-
+*/
 /*
 -- Connect as S2_user
 CONNECT S2_user/Password1234;
