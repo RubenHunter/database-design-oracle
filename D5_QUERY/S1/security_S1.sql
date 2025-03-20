@@ -1,76 +1,98 @@
-CREATE USER S1_REGIMENT IDENTIFIED BY "Student_1234";
+CREATE USER S1_USER IDENTIFIED BY "Student_1234";
 
-GRANT CONNECT, RESOURCE TO S1_REGIMENT;
+
+GRANT CONNECT, RESOURCE TO S1_USER;
 
 -- Rechten op Regiment (volledige controle inclusief structuurwijzigingen)
-GRANT ALL PRIVILEGES ON PROJECT.REGIMENT TO S1_REGIMENT;
-GRANT ALTER, SELECT, INSERT, UPDATE, DELETE ON PROJECT.REGIMENT TO S1_REGIMENT;
+GRANT ALL ON BATTLE TO S1_USER;
+GRANT ALTER, SELECT, INSERT, UPDATE, DELETE ON BATTLE TO S1_USER;
 
 -- Rechten op Battle_History (alleen battle_date kolom aanpassen)
-GRANT SELECT ON PROJECT.BATTLE_HISTORY TO S1_REGIMENT;
-GRANT UPDATE (battle_date) ON PROJECT.BATTLE_HISTORY TO S1_REGIMENT;
-GRANT UPDATE ON PROJECT.BATTLE_HISTORY TO S1_REGIMENT;
+GRANT SELECT ON BATTLE_HISTORY TO S1_USER;
+GRANT UPDATE (battle_date) ON BATTLE_HISTORY TO S1_USER;
+GRANT UPDATE ON BATTLE_HISTORY TO S1_USER;
+GRANT SELECT ON KINGDOM TO S1_USER;
+GRANT SELECT ON BATTLE TO S1_USER;
+GRANT SELECT ON REGION TO S1_USER;
+
+GRANT CREATE SESSION TO S1_USER;
+GRANT CREATE VIEW TO S1_USER;
+GRANT CREATE ANY VIEW TO S1_USER;
 
 
-
-
-CREATE OR REPLACE VIEW PROJECT.TOP_3_BATTLES AS
+CREATE OR REPLACE VIEW TOP_3_BATTLES AS
 SELECT B.battle_id, B.battle_name, B.battle_winner, B.battle_casualties,
        R.regiment_name, R.commander,
        C.region_name,
        H.battle_date
-FROM PROJECT.BATTLE B
-         JOIN PROJECT.Battle_History H ON B.battle_id = H.battle_id
-         JOIN PROJECT.Regiment R ON H.regiment_id = R.regiment_id
-         JOIN PROJECT.Region C ON H.region_id = C.region_id
+FROM BATTLE B
+         JOIN Battle_History H ON B.battle_id = H.battle_id
+         JOIN Regiment R ON H.regiment_id = R.regiment_id
+         JOIN Region C ON H.region_id = C.region_id
+ORDER BY B.battle_casualties
+    FETCH FIRST 3 ROWS ONLY;
+
+GRANT SELECT ON TOP_3_BATTLES TO PUBLIC;
+CREATE PUBLIC SYNONYM DEADLIEST_BATTLES FOR TOP_3_BATTLES;
+
+CREATE OR REPLACE VIEW TOP_3_BATTLES AS
+SELECT B.battle_id,
+       B.battle_name,
+       B.battle_winner,
+       B.battle_casualties AS casualties,
+       R.regiment_name,
+       R.commander,
+       C.region_name,
+       H.battle_date
+FROM BATTLE B
+         JOIN Battle_History H ON B.battle_id = H.battle_id
+         JOIN Regiment R ON H.regiment_id = R.regiment_id
+         JOIN Region C ON H.region_id = C.region_id
 ORDER BY B.battle_casualties
     FETCH FIRST 3 ROWS ONLY;
 
 
 
-GRANT SELECT ON PROJECT.TOP_3_BATTLES TO PUBLIC;
-CREATE PUBLIC SYNONYM DEADLIEST_BATTLES FOR PROJECT.TOP_3_BATTLES;
+
 
 
 
 -- Scenario testing
-ALTER SESSION SET CURRENT_SCHEMA = S1_REGIMENT;
+-- ALTER SESSION SET CURRENT_SCHEMA = S1_USER;
 
 -- Checking privileges
 SELECT * FROM USER_TAB_PRIVS WHERE TABLE_NAME IN ('BATTLE', 'REGIMENT');
 
 -- Update battle_casualties in Battle table
-UPDATE PROJECT.BATTLE
+UPDATE BATTLE
 SET battle_casualties = '4000'
-WHERE battle_id = (SELECT battle_id FROM PROJECT.BATTLE WHERE battle_name = 'Forest Ambush');
+WHERE battle_id = (SELECT battle_id FROM BATTLE WHERE battle_name = 'Forest Ambush');
 
 COMMIT;
 
 -- Verify the update
-SELECT * FROM PROJECT.BATTLE WHERE battle_name = 'Forest Ambush';
+SELECT * FROM BATTLE WHERE battle_name = 'Forest Ambush';
 
 -- Insert a new regiment into the Regiment table
-INSERT INTO PROJECT.REGIMENT (regiment_name, regiment_role, commander, established_date, kingdom_id)
+INSERT INTO REGIMENT (regiment_name, regiment_role, commander, established_date, kingdom_id)
 VALUES ('Shadow Legion', 'Elite Forces', 'General Draven', TO_DATE('1500-06-15', 'YYYY-MM-DD'),
-        (SELECT kingdom_id FROM PROJECT.KINGDOM WHERE kingdom_name = 'Western Highlands'));
+        (SELECT kingdom_id FROM KINGDOM WHERE kingdom_name = 'Western Highlands'));
 
 COMMIT;
 
 -- Verify insert
-SELECT * FROM PROJECT.REGIMENT WHERE regiment_name = 'Shadow Legion';
+SELECT * FROM REGIMENT WHERE regiment_name = 'Shadow Legion';
 
 -- Add new column to BATTLE table
-ALTER TABLE PROJECT.BATTLE ADD battle_duration NUMBER;
+ALTER TABLE BATTLE ADD battle_duration NUMBER;
 
--- Verify column exists
-SELECT column_name FROM USER_TAB_COLUMNS WHERE table_name = 'BATTLE' AND column_name = 'BATTLE_DURATION';
 
 -- Update the new column with a value
-UPDATE PROJECT.BATTLE
+UPDATE BATTLE
 SET battle_duration = 3
-WHERE battle_id = (SELECT battle_id FROM PROJECT.BATTLE WHERE battle_name = 'Forest Ambush');
+WHERE battle_id = (SELECT battle_id FROM BATTLE WHERE battle_name = 'Forest Ambush');
 
 COMMIT;
 
 -- Verify update
-SELECT battle_id, battle_name, battle_duration FROM PROJECT.BATTLE WHERE battle_name = 'Forest Ambush';
+SELECT battle_id, battle_name, battle_duration FROM BATTLE WHERE battle_name = 'Forest Ambush';
