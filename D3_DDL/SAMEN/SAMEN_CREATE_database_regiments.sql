@@ -1,4 +1,4 @@
--- Drop existing tables
+-- Drop existing tables:
 -- Drop foreign key constraints explicitly
 ALTER TABLE Location DROP CONSTRAINT REGION_LOCATION_FK;
 ALTER TABLE Battle DROP CONSTRAINT LOCATION_BATTLE_FK;
@@ -143,7 +143,7 @@ BEGIN
     END IF;
 END;
 /
--- Trigger to ensure deployment_outcome is empty if end_date is empty
+-- Trigger to ensure deployment_outcome is empty if end_date is empty (ongoing deployment)
 CREATE OR REPLACE TRIGGER trg_check_deployment_outcome
     BEFORE INSERT OR UPDATE ON Deployment
     FOR EACH ROW
@@ -156,7 +156,7 @@ END;
 
 
 -- Triggers
--- Ensure battle_date in Battle_history is after the regiment's established_date
+-- check if battle_date in Battle_history is after the regiment's established_date
 CREATE OR REPLACE TRIGGER trg_check_battle_date
     BEFORE INSERT OR UPDATE ON Battle_history
     FOR EACH ROW
@@ -170,7 +170,7 @@ BEGIN
 END;
 /
 
--- Ensure regiment's established_date is after the kingdom's established_year
+-- check if regiment's established_date is after the kingdom's established_year
 CREATE OR REPLACE TRIGGER trg_check_regiment_date
     BEFORE INSERT OR UPDATE ON Regiment
     FOR EACH ROW
@@ -184,7 +184,7 @@ BEGIN
 END;
 /
 
--- Ensure a regiment commander is not the same as the kingdom ruler
+-- check if a regiment commander is not the same as its kingdom ruler
 CREATE OR REPLACE TRIGGER trg_check_commander
     BEFORE INSERT OR UPDATE ON Regiment
     FOR EACH ROW

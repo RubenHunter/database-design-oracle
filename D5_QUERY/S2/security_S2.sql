@@ -1,22 +1,25 @@
--- Create the role
+-- Maak een rol
 CREATE ROLE S2_role1;
 
--- Grant all DML and DDL permissions on the middle table (Unit)
+-- die de middelste tabel van je 2 diep (tabel Y) alles mag: DML en DDL.
 GRANT ALL ON Unit TO S2_role1;
 
--- Grant SELECT, INSERT, and DELETE permissions on the bottom table (Deployment)
+-- op de onderste tabel (tabel Z) gegevens kan toevoegen, bekijken en verwijderen.
 GRANT SELECT, INSERT, DELETE ON Deployment TO S2_role1;
 
--- Create the user
+-- Maak een user met prefix S2 aan
 CREATE USER S2_user IDENTIFIED BY Password1234;
 
--- Grant the role to the user
+-- die de rechten van de role krijgt
 GRANT S2_role1 TO S2_user;
 
--- Create the view with key-preserved columns
+-- Maak een view aan met gegevens uit 2 gekoppelde tabellen (van WXYZ).
 CREATE OR REPLACE VIEW S2_view1 AS
 SELECT
+    d.deployment_id,
     d.unit_id,
+    u.unit_name,
+    u.unit_role,
     d.event_type_id,
     d.start_date,
     d.end_date,
@@ -25,11 +28,12 @@ SELECT
     d.deployment_outcome,
     d.location_id
 FROM
-    Deployment d;
+    Deployment d
+        JOIN
+    Unit u ON d.unit_id = u.unit_id;
 
 -- Grant SELECT and INSERT permissions on the view to the user
-GRANT SELECT, INSERT ON S2_view TO S2_user;
-
+GRANT SELECT, INSERT ON S2_view1 TO S2_user;
 -- Insert a row into the key-preserved table (Deployment) via the view
 INSERT INTO S2_view1 (unit_id, event_type_id, start_date, end_date, casualties, supply_status, deployment_outcome, location_id)
 VALUES (
@@ -91,3 +95,8 @@ VALUES (
        );
 
  */
+-- Query the view
+SELECT * FROM S2_view1 WHERE deployment_id = (SELECT MAX(deployment_id) FROM Deployment);
+
+-- Query the table directly
+SELECT * FROM Deployment WHERE deployment_id = (SELECT MAX(deployment_id) FROM Deployment);
