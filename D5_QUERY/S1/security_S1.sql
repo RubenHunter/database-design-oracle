@@ -95,3 +95,14 @@ COMMIT;
 
 -- Verify update
 SELECT battle_id, battle_name, battle_duration FROM BATTLE WHERE battle_name = 'Forest Ambush';
+
+SELECT *
+FROM USER_SYS_PRIVS
+WHERE USERNAME = (SELECT USER FROM dual);
+
+SELECT *
+FROM USER_TAB_PRIVS
+WHERE GRANTEE = (SELECT USER FROM dual);
+
+SELECT *
+FROM USER_COL_PRIVS;
