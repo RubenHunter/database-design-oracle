@@ -1,7 +1,6 @@
 -- Drop existing tables
 -- Drop foreign key constraints explicitly
 ALTER TABLE Location DROP CONSTRAINT REGION_LOCATION_FK;
-ALTER TABLE Region DROP CONSTRAINT KINGDOM_REGION_FK;
 ALTER TABLE Battle DROP CONSTRAINT LOCATION_BATTLE_FK;
 ALTER TABLE Regiment DROP CONSTRAINT KINGDOM_REGIMENT_FK;
 ALTER TABLE Battle_history DROP CONSTRAINT BATTLE_BATTLE_HISTORY_FK;
@@ -40,9 +39,7 @@ CREATE TABLE Region (
                         region_name VARCHAR2(100) NOT NULL,
                         population VARCHAR2(100) NOT NULL,
                         landscape_type VARCHAR2(200) NOT NULL,
-                        kingdom_id NUMBER NOT NULL,
-                        CONSTRAINT REGION_ID PRIMARY KEY (region_id),
-                        CONSTRAINT KINGDOM_REGION_FK FOREIGN KEY (kingdom_id) REFERENCES Kingdom (kingdom_id)
+                        CONSTRAINT REGION_ID PRIMARY KEY (region_id)
 );
 
 CREATE TABLE Location (

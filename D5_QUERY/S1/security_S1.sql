@@ -39,7 +39,7 @@ ALTER SESSION SET CURRENT_SCHEMA = S1_REGIMENT;
 -- Checking privileges
 SELECT * FROM USER_TAB_PRIVS WHERE TABLE_NAME IN ('BATTLE', 'REGIMENT');
 
--- 3. DML Example: Update battle_casualties in Battle table
+-- Update battle_casualties in Battle table
 UPDATE PROJECT.BATTLE
 SET battle_casualties = '4000'
 WHERE battle_id = (SELECT battle_id FROM PROJECT.BATTLE WHERE battle_name = 'Forest Ambush');
@@ -49,28 +49,28 @@ COMMIT;
 -- Verify the update
 SELECT * FROM PROJECT.BATTLE WHERE battle_name = 'Forest Ambush';
 
--- 4. DML Example: Insert a new regiment into the Regiment table
+-- Insert a new regiment into the Regiment table
 INSERT INTO PROJECT.REGIMENT (regiment_name, regiment_role, commander, established_date, kingdom_id)
 VALUES ('Shadow Legion', 'Elite Forces', 'General Draven', TO_DATE('1500-06-15', 'YYYY-MM-DD'),
         (SELECT kingdom_id FROM PROJECT.KINGDOM WHERE kingdom_name = 'Western Highlands'));
 
 COMMIT;
 
--- Verify the insertion
+-- Verify insert
 SELECT * FROM PROJECT.REGIMENT WHERE regiment_name = 'Shadow Legion';
 
--- 5. DDL Example: Add a new attribute (column) to the Battle table
+-- Add new column to BATTLE table
 ALTER TABLE PROJECT.BATTLE ADD battle_duration NUMBER;
 
--- Verify if column exists
+-- Verify column exists
 SELECT column_name FROM USER_TAB_COLUMNS WHERE table_name = 'BATTLE' AND column_name = 'BATTLE_DURATION';
 
--- 6. DML Example: Update the new column with a value (using battle name)
+-- Update the new column with a value
 UPDATE PROJECT.BATTLE
 SET battle_duration = 3
 WHERE battle_id = (SELECT battle_id FROM PROJECT.BATTLE WHERE battle_name = 'Forest Ambush');
 
 COMMIT;
 
--- Verify the update
+-- Verify update
 SELECT battle_id, battle_name, battle_duration FROM PROJECT.BATTLE WHERE battle_name = 'Forest Ambush';
