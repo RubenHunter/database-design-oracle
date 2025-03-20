@@ -61,16 +61,16 @@ INSERT INTO Location (region_id, location_name)
 VALUES ((SELECT region_id FROM Region WHERE region_name = 'Avalon Plains'), 'Excalibur Fields');
 
 INSERT INTO Location (region_id, location_name)
-VALUES ((SELECT region_id FROM Region WHERE region_name = 'Avalon Plains'), 'Thorvald''s Pass');
+VALUES ((SELECT region_id FROM Region WHERE region_name = 'Frozen Fjords'), 'Thorvald''s Pass');
 
 INSERT INTO Location (region_id, location_name)
-VALUES ((SELECT region_id FROM Region WHERE region_name = 'Avalon Plains'), 'Blood Hollow');
+VALUES ((SELECT region_id FROM Region WHERE region_name = 'Carpathian Forest'), 'Blood Hollow');
 
 INSERT INTO Location (region_id, location_name)
 VALUES ((SELECT region_id FROM Region WHERE region_name = 'Sunfire Dunes'), 'Scorched Oasis');
 
 INSERT INTO Location (region_id, location_name)
-VALUES ((SELECT region_id FROM Region WHERE region_name = 'Highland Steppes'), 'Battle of the Stones');
+VALUES ((SELECT region_id FROM Region WHERE region_name = 'Highland Steppes'), 'Concord of the Stones');
 COMMIT;
 
 -- Insert into Battle
@@ -99,19 +99,19 @@ VALUES ((SELECT battle_id FROM Battle WHERE battle_name = 'Siege of Camelot'),
 INSERT INTO Battle_History (battle_id, regiment_id, region_id, battle_date)
 VALUES ((SELECT battle_id FROM Battle WHERE battle_name = 'Fjord Massacre'),
         (SELECT regiment_id FROM Regiment WHERE regiment_name = '13th Black Cross Riders'),
-        (SELECT region_id FROM Region WHERE region_name = 'Avalon Plains'),
+        (SELECT region_id FROM Region WHERE region_name = 'Frozen Fjords'),
         TO_DATE('1055-06-15', 'YYYY-MM-DD'));
 
 INSERT INTO Battle_History (battle_id, regiment_id, region_id, battle_date)
 VALUES ((SELECT battle_id FROM Battle WHERE battle_name = 'Forest Ambush'),
         (SELECT regiment_id FROM Regiment WHERE regiment_name = '13th Black Cross Riders'),
-        (SELECT region_id FROM Region WHERE region_name = 'Avalon Plains'),
+        (SELECT region_id FROM Region WHERE region_name = 'Carpathian Forest'),
         TO_DATE('1090-03-20', 'YYYY-MM-DD'));
 
 INSERT INTO Battle_History (battle_id, regiment_id, region_id, battle_date)
-VALUES ((SELECT battle_id FROM Battle WHERE battle_name = 'Dune Skirmish'),
+VALUES ((SELECT battle_id FROM Battle WHERE battle_name = 'Fjord Massacre'),
         (SELECT regiment_id FROM Regiment WHERE regiment_name = '12th Paladins'),
-        (SELECT region_id FROM Region WHERE region_name = 'Sunfire Dunes'),
+        (SELECT region_id FROM Region WHERE region_name = 'Frozen Fjords'),
         TO_DATE('1095-07-10', 'YYYY-MM-DD'));
 
 INSERT INTO Battle_History (battle_id, regiment_id, region_id, battle_date)
