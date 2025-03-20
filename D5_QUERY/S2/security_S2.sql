@@ -1,30 +1,30 @@
-DROP ROLE S2_role1;
+DROP ROLE S2_ROLE2;
 -- Maak een rol
-CREATE ROLE S2_role1;
+CREATE ROLE S2_ROLE2;
 -- Maak een user met prefix S2 aan
-CREATE USER S2_user IDENTIFIED BY Password1234;
+CREATE USER S2_USER IDENTIFIED BY Password1234;
 
 -- die de middelste tabel van je 2 diep (tabel Y) alles mag: DML en DDL.
-GRANT ALL ON Unit TO S2_role1;
+GRANT ALL ON Unit TO S2_ROLE2;
 
 -- op de onderste tabel (tabel Z) gegevens kan toevoegen, bekijken en verwijderen.
-GRANT SELECT, INSERT, DELETE ON Deployment TO S2_role1;
+GRANT SELECT, INSERT, DELETE ON Deployment TO S2_ROLE2;
 
 
 
 -- die de rechten van de role krijgt
 -- Add this after creating the user
-GRANT CREATE SESSION TO S2_user;
-GRANT CREATE VIEW TO S2_user;
-GRANT CREATE ANY VIEW TO S2_user;
-GRANT SELECT ON Event_Type TO S2_role1;
-GRANT SELECT ON location TO S2_role1;
-GRANT S2_role1 TO S2_user;
+GRANT CREATE SESSION TO S2_USER;
+GRANT CREATE VIEW TO S2_USER;
+GRANT CREATE ANY VIEW TO S2_USER;
+GRANT SELECT ON Event_Type TO S2_ROLE2;
+GRANT SELECT ON location TO S2_ROLE2;
+GRANT S2_ROLE2 TO S2_USER;
 DROP view S2_view1;
 
 
 -- Maak een view aan met gegevens uit 2 gekoppelde tabellen (van WXYZ).
-CREATE VIEW S2_view1 AS
+CREATE OR REPLACE VIEW S2_view1 AS
 SELECT
     d.deployment_id,
     d.unit_id,
@@ -43,7 +43,7 @@ FROM
     Unit u ON d.unit_id = u.unit_id;
 
 -- Geef gebruiker S2 enkel lees en insert rechten op de view, niet rechtstreeks op de tabellen
-GRANT SELECT, INSERT ON S2_view1 TO S2_user;
+GRANT SELECT, INSERT ON S2_view1 TO S2_USER;
 
 --SCENARIO S2: De gebruiker S2 moet gegevens via de view kunnen toevoegen aan 1 van de onderliggende tabellen (de key-preserved table).
 -- voeg een rij toe in de key preserved table (Deployment) via de view zonder hardcoded ID
@@ -65,6 +65,18 @@ SELECT * FROM S2_view1;
 -- Security Check
 -- S2:
 -- Zoek de privileges van de rol S2_role
+SELECT *
+FROM USER_TAB_PRIVS
+WHERE GRANTEE = (SELECT USER FROM dual);
+
+SELECT *
+FROM USER_ROLE_PRIVS;
+
+SELECT *
+FROM role_tab_privs
+WHERE role = 'S2_ROLE2'
+ORDER BY TABLE_name;
+
 /*
 SELECT *
 FROM DBA_TAB_PRIVS
@@ -78,27 +90,14 @@ FROM role_tab_privs
 WHERE role = 'S2_ROLE'
 ORDER BY TABLE_name;
 */
-
-SELECT *
-FROM USER_TAB_PRIVS
-WHERE GRANTEE = (SELECT USER FROM dual);
-
-SELECT *
-FROM USER_ROLE_PRIVS;
-
-SELECT *
-FROM role_tab_privs
-WHERE role = 'S2_ROLE1'
-ORDER BY TABLE_name;
-
 /*
 SELECT *
 FROM USER_SYS_PRIVS
 WHERE USERNAME = 'S2_USER';
 */
 /*
--- Connect as S2_user
-CONNECT S2_user/Password1234;
+-- Connect as S2_USER
+CONNECT S2_USER/Password1234;
 
 -- Try to query the view
 SELECT * FROM S2_view1;
