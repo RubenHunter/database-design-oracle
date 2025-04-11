@@ -79,11 +79,12 @@ SELECT * FROM BATTLE WHERE battle_name = 'Forest Ambush';
 INSERT INTO BATTLE (battle_name, battle_winner, battle_casualties, LOCATION_ID)
 VALUES ('Shadow Siege', 'Shadow Legion', 5000, (SELECT location_id FROM Location WHERE location_name = 'Scorched Oasis'));
 
+COMMIT;
 -- Verify insert
 SELECT * FROM BATTLE WHERE BATTLE_NAME = 'Shadow Siege';
 
 -- Add new column to BATTLE table
-ALTER TABLE BATTLE ADD battle_duration NUMBER;
+--ALTER TABLE BATTLE ADD battle_duration NUMBER;
 
 
 -- Update the new column with a value
@@ -106,3 +107,4 @@ WHERE GRANTEE = (SELECT USER FROM dual);
 
 SELECT *
 FROM USER_COL_PRIVS;
+

@@ -1,0 +1,56 @@
+CREATE OR REPLACE PACKAGE PKG_S2_regiments AS
+
+    -- Publieke functies/procedures voor S2
+    PROCEDURE empty_tables_s2;
+
+    PROCEDURE bewijs_milestone_M4_S2;
+
+    -- Add procedures
+    PROCEDURE add_regiment(
+        p_regiment_name VARCHAR2,
+        p_regiment_role VARCHAR2,
+        p_commander VARCHAR2,
+        p_established_date DATE,
+        p_kingdom_id NUMBER
+    );
+
+    PROCEDURE add_unit(
+        p_unit_name VARCHAR2,
+        p_unit_role VARCHAR2,
+        p_unit_equipment VARCHAR2,
+        p_unit_birth_date DATE,
+        p_regiment_name VARCHAR2
+    );
+
+    PROCEDURE add_event_type(
+        p_event_type_name VARCHAR2,
+        p_starting_position VARCHAR2,
+        p_formation_used VARCHAR2,
+        p_strategic_importance VARCHAR2,
+        p_weather_conditions VARCHAR2,
+        p_tactical_objective VARCHAR2
+    );
+
+    PROCEDURE add_location(
+        p_location_name VARCHAR2,
+        p_region_id NUMBER
+    );
+
+    PROCEDURE add_deployment(
+        p_event_type_name VARCHAR2,
+        p_unit_name VARCHAR2,
+        p_start_date DATE,
+        p_end_date DATE,
+        p_casualties NUMBER,
+        p_supply_status VARCHAR2,
+        p_deployment_outcome VARCHAR2,
+        p_location_name VARCHAR2
+    );
+
+    -- Lookup functions
+    FUNCTION lookup_regiment(p_regiment_name VARCHAR2) RETURN NUMBER;
+    FUNCTION lookup_unit(p_unit_name VARCHAR2) RETURN NUMBER;
+    FUNCTION lookup_event_type(p_event_type_name VARCHAR2) RETURN NUMBER;
+    FUNCTION lookup_location(p_location_name VARCHAR2) RETURN NUMBER;
+
+END PKG_S2_regiments;

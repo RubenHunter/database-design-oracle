@@ -58,7 +58,7 @@ VALUES (
            'Victory',
             (SELECT location_id FROM location WHERE location_name = 'Excalibur Fields')
        );
-
+COMMIT;
 SELECT * FROM S2_view1;
 
 
