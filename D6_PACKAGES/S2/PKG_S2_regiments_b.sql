@@ -264,10 +264,10 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
 
         -- Insert records into Deployment
         add_deployment('Battle', 'Alpha Unit', TO_DATE('1310-01-01', 'YYYY-MM-DD'), TO_DATE('1310-01-10', 'YYYY-MM-DD'), 50, 'Adequate', 'Victory', 'Excalibur Fields');
-        add_deployment('Skirmish', 'Bravo Unit', TO_DATE('1330-02-01', 'YYYY-MM-DD'), TO_DATE('1330-02-05', 'YYYY-MM-DD'), 20, 'Low', 'Draw', 'Dragon Valley');
-        add_deployment('Ambush', 'Charlie Unit', TO_DATE('1290-03-01', 'YYYY-MM-DD'), TO_DATE('1290-03-03', 'YYYY-MM-DD'), 10, 'Critical', 'Success', 'Phoenix Ridge');
-        add_deployment('Siege', 'Delta Unit', TO_DATE('1410-04-01', 'YYYY-MM-DD'), TO_DATE('1410-04-15', 'YYYY-MM-DD'), 100, 'High', 'Failure', 'Griffin Heights');
-        add_deployment('Reconnaissance', 'Echo Unit', TO_DATE('1460-05-01', 'YYYY-MM-DD'), NULL, 0, 'Adequate', NULL, 'Hydra Swamp');
+        add_deployment('Skirmish', 'Bravo Unit', TO_DATE('1330-02-01', 'YYYY-MM-DD'), TO_DATE('1330-02-05', 'YYYY-MM-DD'), 20, 'Low', 'Draw', 'Thorvald''s Pass');
+        add_deployment('Ambush', 'Charlie Unit', TO_DATE('1290-03-01', 'YYYY-MM-DD'), TO_DATE('1290-03-03', 'YYYY-MM-DD'), 10, 'Critical', 'Success', 'Blood Hollow');
+        add_deployment('Siege', 'Delta Unit', TO_DATE('1410-04-01', 'YYYY-MM-DD'), TO_DATE('1410-04-15', 'YYYY-MM-DD'), 100, 'High', 'Failure', 'Scorched Oasis');
+        add_deployment('Reconnaissance', 'Echo Unit', TO_DATE('1460-05-01', 'YYYY-MM-DD'), NULL, 0, 'Adequate', NULL, 'Scorched Oasis');
 
         COMMIT;
     END bewijs_milestone_M4_S2;

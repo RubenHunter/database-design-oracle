@@ -17,8 +17,8 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         EXECUTE IMMEDIATE 'TRUNCATE TABLE Battle_history';
         EXECUTE IMMEDIATE 'TRUNCATE TABLE Regiment';
         EXECUTE IMMEDIATE 'TRUNCATE TABLE Battle';
-        EXECUTE IMMEDIATE 'TRUNCATE TABLE Location';
         EXECUTE IMMEDIATE 'TRUNCATE TABLE Region';
+        EXECUTE IMMEDIATE 'TRUNCATE TABLE Location';
         EXECUTE IMMEDIATE 'TRUNCATE TABLE Kingdom';
 
         -- Reset identity columns
@@ -288,12 +288,12 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         add_region('Sunfire Dunes', '35000', 'Desert');
         add_region('Highland Steppes', '45000', 'Hills');
 
---         -- Insert Locations
---         add_location('Excalibur Fields', 'Avalon Plains');
---         add_location('Thorvald''s Pass', 'Frozen Fjords');
---         add_location('Blood Hollow', 'Carpathian Forest');
---         add_location('Scorched Oasis', 'Sunfire Dunes');
---         add_location('Concord of the Stones', 'Highland Steppes');
+        -- Insert Locations
+        add_location('Excalibur Fields', 'Avalon Plains');
+        add_location('Thorvald''s Pass', 'Frozen Fjords');
+        add_location('Blood Hollow', 'Carpathian Forest');
+        add_location('Scorched Oasis', 'Sunfire Dunes');
+        add_location('Concord of the Stones', 'Highland Steppes');
 
         -- Insert Battles
         add_battle('Siege of Camelot', 'Victory', 2000, 'Excalibur Fields');
