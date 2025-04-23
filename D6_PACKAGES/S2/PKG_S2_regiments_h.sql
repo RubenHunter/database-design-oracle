@@ -51,6 +51,6 @@ CREATE OR REPLACE PACKAGE PKG_S2_regiments AS
     FUNCTION lookup_regiment(p_regiment_name VARCHAR2) RETURN NUMBER;
 --     FUNCTION lookup_unit(p_unit_name VARCHAR2) RETURN NUMBER;
 --     FUNCTION lookup_event_type(p_event_type_name VARCHAR2) RETURN NUMBER;
---     FUNCTION lookup_location(p_location_name VARCHAR2) RETURN NUMBER;
+     FUNCTION lookup_location(p_location_name VARCHAR2) RETURN NUMBER;
 
 END PKG_S2_regiments;
