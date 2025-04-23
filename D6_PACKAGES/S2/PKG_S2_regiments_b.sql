@@ -52,6 +52,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         RETURN v_regiment_id;
     EXCEPTION
         WHEN NO_DATA_FOUND THEN
+            DBMS_OUTPUT.PUT_LINE('cant find regiment with name: ' || p_regiment_name);
             RETURN NULL;
     END lookup_regiment;
 
@@ -69,6 +70,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         RETURN v_unit_id;
     EXCEPTION
         WHEN NO_DATA_FOUND THEN
+            DBMS_OUTPUT.PUT_LINE('cant find unit with name: ' || p_unit_name);
             RETURN NULL;
     END lookup_unit;
 
@@ -86,6 +88,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         RETURN v_event_type_id;
     EXCEPTION
         WHEN NO_DATA_FOUND THEN
+            DBMS_OUTPUT.PUT_LINE('cant find eventtype with name: ' || p_event_type_name);
             RETURN NULL;
     END lookup_event_type;
 
@@ -103,6 +106,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         RETURN v_location_id;
     EXCEPTION
         WHEN NO_DATA_FOUND THEN
+            DBMS_OUTPUT.PUT_LINE('cant find Location with name: ' || p_location_name);
             RETURN NULL;
     END lookup_location;
 
@@ -239,14 +243,20 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         add_regiment('Second Regiment', 'Cavalry', 'Jane Smith', TO_DATE('1320-02-15', 'YYYY-MM-DD'), 'Kingdom of Avalon');
         add_regiment('Third Regiment', 'Artillery', 'Robert Brown', TO_DATE('1280-03-10', 'YYYY-MM-DD'), 'Eastern Dominion');
         add_regiment('Fourth Regiment', 'Engineers', 'Emily White', TO_DATE('1400-04-20', 'YYYY-MM-DD'), 'Nordic Empire');
-        add_regiment('Fifth Regiment', 'Medical', 'Michael Green', TO_DATE('1450-05-25', 'YYYY-MM-DD'), 'Western Highlands');
+        add_regiment('Fifth Regiment', 'Medical', 'Michael Green', TO_DATE('1400-05-25', 'YYYY-MM-DD'), 'Western Highlands');
 
         -- Insert records into Unit
-        add_unit('Alpha Unit', 'Infantry', 'Rifles', TO_DATE('1305-01-01', 'YYYY-MM-DD'), 'First Regiment');
-        add_unit('Bravo Unit', 'Cavalry', 'Horses', TO_DATE('1325-02-15', 'YYYY-MM-DD'), 'Second Regiment');
-        add_unit('Charlie Unit', 'Artillery', 'Cannons', TO_DATE('1285-03-10', 'YYYY-MM-DD'), 'Third Regiment');
-        add_unit('Delta Unit', 'Engineers', 'Tools', TO_DATE('1405-04-20', 'YYYY-MM-DD'), 'Fourth Regiment');
-        add_unit('Echo Unit', 'Medical', 'Supplies', TO_DATE('1455-05-25', 'YYYY-MM-DD'), 'Fifth Regiment');
+        add_unit('Alpha Unit', 'Infantry', 'Rifles', TO_DATE('1450-01-01', 'YYYY-MM-DD'), 'First Regiment');
+        add_unit('Bravo Unit', 'Cavalry', 'Horses', TO_DATE('1450-02-15', 'YYYY-MM-DD'), 'Second Regiment');
+        add_unit('Charlie Unit', 'Artillery', 'Cannons', TO_DATE('1450-03-10', 'YYYY-MM-DD'), 'Third Regiment');
+        add_unit('Delta Unit', 'Engineers', 'Tools', TO_DATE('1450-04-20', 'YYYY-MM-DD'), 'Fourth Regiment');
+        add_unit('Echo Unit', 'Medical', 'Supplies', TO_DATE('1450-05-25', 'YYYY-MM-DD'), 'Fifth Regiment');
+        add_unit('Foxtrot Unit', 'Infantry', 'Rifles', TO_DATE('1450-01-01', 'YYYY-MM-DD'), 'First Regiment');
+        add_unit('Golf Unit', 'Cavalry', 'Horses', TO_DATE('1450-02-15', 'YYYY-MM-DD'), 'Second Regiment');
+        add_unit('Hotel Unit', 'Artillery', 'Cannons', TO_DATE('1450-03-10', 'YYYY-MM-DD'), 'Third Regiment');
+        add_unit('India Unit', 'Engineers', 'Tools', TO_DATE('1450-04-20', 'YYYY-MM-DD'), 'Fourth Regiment');
+        add_unit('Juliet Unit', 'Medical', 'Supplies', TO_DATE('1450-05-25', 'YYYY-MM-DD'), 'Fifth Regiment');
+
 
         -- Insert records into Event_Type
         add_event_type('Battle', 'Frontline', 'Square', 'High', 'Clear', 'Capture Objective');
@@ -254,6 +264,9 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         add_event_type('Ambush', 'Rear', 'Triangle', 'Low', 'Foggy', 'Disrupt Supply');
         add_event_type('Siege', 'Fortress', 'Line', 'Critical', 'Stormy', 'Breach Walls');
         add_event_type('Reconnaissance', 'Neutral Zone', 'None', 'Low', 'Sunny', 'Gather Intel');
+        add_event_type('Infiltration', 'Enemy Base', 'Stealth', 'High', 'Overcast', 'Sabotage Supplies');
+        add_event_type('Evacuation', 'Safe Zone', 'None', 'Critical', 'Clear', 'Extract Personnel');
+        add_event_type('Counterattack', 'Flank', 'Circle', 'Medium', 'Rainy', 'Retake Territory');
 
         -- Insert records into Location
 --         add_location('Excalibur Fields', 'Avalon Plains');
@@ -263,11 +276,18 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
 --         add_location('Concord of the Stones', 'Highland Steppes');
 
         -- Insert records into Deployment
-        add_deployment('Battle', 'Alpha Unit', TO_DATE('1310-01-01', 'YYYY-MM-DD'), TO_DATE('1310-01-10', 'YYYY-MM-DD'), 50, 'Adequate', 'Victory', 'Excalibur Fields');
-        add_deployment('Skirmish', 'Bravo Unit', TO_DATE('1330-02-01', 'YYYY-MM-DD'), TO_DATE('1330-02-05', 'YYYY-MM-DD'), 20, 'Low', 'Draw', 'Thorvald''s Pass');
-        add_deployment('Ambush', 'Charlie Unit', TO_DATE('1290-03-01', 'YYYY-MM-DD'), TO_DATE('1290-03-03', 'YYYY-MM-DD'), 10, 'Critical', 'Success', 'Blood Hollow');
-        add_deployment('Siege', 'Delta Unit', TO_DATE('1410-04-01', 'YYYY-MM-DD'), TO_DATE('1410-04-15', 'YYYY-MM-DD'), 100, 'High', 'Failure', 'Scorched Oasis');
-        add_deployment('Reconnaissance', 'Echo Unit', TO_DATE('1460-05-01', 'YYYY-MM-DD'), NULL, 0, 'Adequate', NULL, 'Scorched Oasis');
+        add_deployment('Battle', 'Alpha Unit', TO_DATE('1460-01-01', 'YYYY-MM-DD'), TO_DATE('1470-01-10', 'YYYY-MM-DD'), 50, 'Adequate', 'Victory', 'Excalibur Fields');
+        add_deployment('Skirmish', 'Bravo Unit', TO_DATE('1460-02-01', 'YYYY-MM-DD'), TO_DATE('1470-02-05', 'YYYY-MM-DD'), 20, 'Low', 'Draw', 'Excalibur Fields');
+        add_deployment('Ambush', 'Charlie Unit', TO_DATE('1460-03-01', 'YYYY-MM-DD'), TO_DATE('1470-03-03', 'YYYY-MM-DD'), 10, 'Critical', 'Success', 'Blood Hollow');
+        add_deployment('Siege', 'Delta Unit', TO_DATE('1460-04-01', 'YYYY-MM-DD'), TO_DATE('1470-04-15', 'YYYY-MM-DD'), 100, 'High', 'Failure', 'Excalibur Fields');
+        add_deployment('Reconnaissance', 'Echo Unit', TO_DATE('1460-05-01', 'YYYY-MM-DD'), NULL, 0, 'Adequate', NULL, 'Excalibur Fields');
+        add_deployment('Infiltration', 'Foxtrot Unit', TO_DATE('1460-01-01', 'YYYY-MM-DD'), TO_DATE('1470-01-10', 'YYYY-MM-DD'), 50, 'Adequate', 'Victory', 'Blood Hollow');
+        add_deployment('Counterattack', 'Golf Unit', TO_DATE('1460-02-01', 'YYYY-MM-DD'), TO_DATE('1470-02-05', 'YYYY-MM-DD'), 20, 'Low', 'Draw', 'Blood Hollow');
+        add_deployment('Evacuation', 'Hotel Unit', TO_DATE('1460-03-01', 'YYYY-MM-DD'), TO_DATE('1470-03-03', 'YYYY-MM-DD'), 10, 'Critical', 'Success', 'Blood Hollow');
+        add_deployment('Siege', 'India Unit', TO_DATE('1460-04-01', 'YYYY-MM-DD'), TO_DATE('1470-04-15', 'YYYY-MM-DD'), 100, 'High', 'Failure', 'Blood Hollow');
+        add_deployment('Reconnaissance', 'Juliet Unit', TO_DATE('1460-05-01', 'YYYY-MM-DD'), NULL, 0, 'Adequate', NULL, 'Blood Hollow');
+        add_deployment('Infiltration', 'Hotel Unit', TO_DATE('1460-01-01', 'YYYY-MM-DD'), TO_DATE('1470-01-10', 'YYYY-MM-DD'), 50, 'Adequate', 'Victory', 'Blood Hollow');
+
 
         COMMIT;
     END bewijs_milestone_M4_S2;
