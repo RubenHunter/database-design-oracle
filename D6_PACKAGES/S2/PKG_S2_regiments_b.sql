@@ -38,6 +38,74 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
     END empty_tables_s2;
 
 
+    -- Lookup function for regiment
+    FUNCTION lookup_regiment(
+        p_regiment_name VARCHAR2
+    ) RETURN NUMBER AS
+        v_regiment_id Regiment.regiment_id%TYPE;
+    BEGIN
+        SELECT regiment_id
+        INTO v_regiment_id
+        FROM Regiment
+        WHERE regiment_name = p_regiment_name;
+
+        RETURN v_regiment_id;
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            RETURN NULL;
+    END lookup_regiment;
+
+    -- Lookup function for unit
+    FUNCTION lookup_unit(
+        p_unit_name VARCHAR2
+    ) RETURN NUMBER AS
+        v_unit_id Unit.unit_id%TYPE;
+    BEGIN
+        SELECT unit_id
+        INTO v_unit_id
+        FROM Unit
+        WHERE unit_name = p_unit_name;
+
+        RETURN v_unit_id;
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            RETURN NULL;
+    END lookup_unit;
+
+    -- Lookup function for event type
+    FUNCTION lookup_event_type(
+        p_event_type_name VARCHAR2
+    ) RETURN NUMBER AS
+        v_event_type_id Event_Type.event_type_id%TYPE;
+    BEGIN
+        SELECT event_type_id
+        INTO v_event_type_id
+        FROM Event_Type
+        WHERE event_type_name = p_event_type_name;
+
+        RETURN v_event_type_id;
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            RETURN NULL;
+    END lookup_event_type;
+
+    -- Lookup function for location
+    FUNCTION lookup_location(
+        p_location_name VARCHAR2
+    ) RETURN NUMBER AS
+        v_location_id Location.location_id%TYPE;
+    BEGIN
+        SELECT location_id
+        INTO v_location_id
+        FROM Location
+        WHERE location_name = p_location_name;
+
+        RETURN v_location_id;
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            RETURN NULL;
+    END lookup_location;
+
 -- Procedure to add a regiment
     PROCEDURE add_regiment(
         p_regiment_name VARCHAR2,
@@ -158,75 +226,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         VALUES (v_event_type_id, v_unit_id, p_start_date, p_end_date, p_casualties, p_supply_status, p_deployment_outcome, v_location_id);
         COMMIT;
     END add_deployment;
-
-    -- Lookup function for regiment
-    FUNCTION lookup_regiment(
-        p_regiment_name VARCHAR2
-    ) RETURN NUMBER AS
-        v_regiment_id Regiment.regiment_id%TYPE;
-    BEGIN
-        SELECT regiment_id
-        INTO v_regiment_id
-        FROM Regiment
-        WHERE regiment_name = p_regiment_name;
-
-        RETURN v_regiment_id;
-    EXCEPTION
-        WHEN NO_DATA_FOUND THEN
-            RETURN NULL;
-    END lookup_regiment;
-
-    -- Lookup function for unit
-    FUNCTION lookup_unit(
-        p_unit_name VARCHAR2
-    ) RETURN NUMBER AS
-        v_unit_id Unit.unit_id%TYPE;
-    BEGIN
-        SELECT unit_id
-        INTO v_unit_id
-        FROM Unit
-        WHERE unit_name = p_unit_name;
-
-        RETURN v_unit_id;
-    EXCEPTION
-        WHEN NO_DATA_FOUND THEN
-            RETURN NULL;
-    END lookup_unit;
-
-    -- Lookup function for event type
-    FUNCTION lookup_event_type(
-        p_event_type_name VARCHAR2
-    ) RETURN NUMBER AS
-        v_event_type_id Event_Type.event_type_id%TYPE;
-    BEGIN
-        SELECT event_type_id
-        INTO v_event_type_id
-        FROM Event_Type
-        WHERE event_type_name = p_event_type_name;
-
-        RETURN v_event_type_id;
-    EXCEPTION
-        WHEN NO_DATA_FOUND THEN
-            RETURN NULL;
-    END lookup_event_type;
-
-    -- Lookup function for location
-    FUNCTION lookup_location(
-        p_location_name VARCHAR2
-    ) RETURN NUMBER AS
-        v_location_id Location.location_id%TYPE;
-    BEGIN
-        SELECT location_id
-        INTO v_location_id
-        FROM Location
-        WHERE location_name = p_location_name;
-
-        RETURN v_location_id;
-    EXCEPTION
-        WHEN NO_DATA_FOUND THEN
-            RETURN NULL;
-    END lookup_location;
-
 
 
     PROCEDURE bewijs_milestone_M4_S2 AS
