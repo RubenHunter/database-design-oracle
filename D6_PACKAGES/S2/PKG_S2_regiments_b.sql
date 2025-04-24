@@ -15,9 +15,9 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         --EXECUTE IMMEDIATE 'TRUNCATE TABLE Battle';
 
         -- Truncate tables
-        EXECUTE IMMEDIATE 'TRUNCATE TABLE Deployment';
-        EXECUTE IMMEDIATE 'TRUNCATE TABLE Unit';
-        EXECUTE IMMEDIATE 'TRUNCATE TABLE Event_Type';
+        EXECUTE IMMEDIATE 'DELETE FROM Deployment';
+        EXECUTE IMMEDIATE 'DELETE FROM Unit';
+        EXECUTE IMMEDIATE 'DELETE FROM Event_Type';
         --EXECUTE IMMEDIATE 'TRUNCATE TABLE Location';
 
         -- Reset identity columns
