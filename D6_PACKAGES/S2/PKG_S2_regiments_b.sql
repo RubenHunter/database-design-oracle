@@ -292,18 +292,70 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         COMMIT;
     END bewijs_milestone_M4_S2;
 
-
+    FUNCTION generate_Event_type_name RETURN VARCHAR2 IS
+        TYPE event_type_list_type IS TABLE OF VARCHAR2(100);
+        event_types event_type_list_type := event_type_list_type('Battle', 'Skirmish', 'Ambush', 'Siege', 'Reconnaissance', 'Infiltration', 'Evacuation', 'Counterattack');
+        selected_name VARCHAR2(255);
+    BEGIN
+        selected_name := event_types(PKG_SAMEN_REGIMENTS.rand);
+    END;
 
 
     PROCEDURE generateEvents(num_of_rows IN NUMBER) AS
-
+        v_event_type_name VARCHAR2(100);
+        v_starting_position VARCHAR2(100);
+        v_formation_used VARCHAR2(100);
+        v_strategic_importance VARCHAR2(100);
+        v_weather_conditions VARCHAR2(100);
+        v_tactical_objective VARCHAR2(100);
+        v_count     NUMBER := 0;  -- Variable to track the number of rows inserted
     BEGIN
+        FOR i IN 1 .. num_of_rows LOOP
+            v_event_type_name := /*generate_Event_Type_name()*/;
+            v_starting_position := /*generate_Event_starting_position()*/;
+            v_formation_used := /*generate_Event_formation_used()*/;
+            v_strategic_importance := /*generate_Event_strategic_importance()*/;
+            v_weather_conditions := /*generate_Event_weather_conditions()*/;
+            v_tactical_objective := /*generate_Event_tactical_objective()*/;
+
+            INSERT INTO Event_Type (event_type_name, starting_position, formation_used, strategic_importance, weather_conditions, tactical_objective)
+            VALUES (v_event_type_name, v_starting_position, v_formation_used, v_strategic_importance, v_weather_conditions, v_tactical_objective);
+
+            -- Use SQL%ROWCOUNT to confirm the row was inserted
+            IF SQL%ROWCOUNT = 1 THEN
+                v_count := v_count + 1;  -- Increment the counter for each successful insert
+            END IF;
+        END LOOP;
 
 
     END generateEvents;
 
 
+    PROCEDURE generateRegiments(num_of_rows IN NUMBER) AS
 
+    BEGIN
+
+
+    END generateRegiments;
+
+
+
+    PROCEDURE generateUnits(num_of_rows IN NUMBER) AS
+
+    BEGIN
+
+
+    END generateUnits;
+
+
+
+
+    PROCEDURE generateDeployments(num_of_rows IN NUMBER) AS
+
+    BEGIN
+
+
+    END generateDeployments;
 
 
     PROCEDURE bewijs_milestone_M5_S2(
