@@ -61,8 +61,23 @@ BEGIN
     --PKG_S2_REGIMENTS.EMPTY_TABLES_S2();
    -- PKG_S2_REGIMENTS.TEST123(2);
     -- Werkt niet omdat kingdom leeg is, als ik 5,0,5,5 doe werkt het wel (25 rows units for 5 rows of regiments).
-    PKG_S2_REGIMENTS.BEWIJS_MILESTONE_M5_S2(30,25,30,60);
+    --PKG_S1_REGIMENTS.BEWIJS_MILESTONE_M5_S1(3000,3000,3000,40000);
+    PKG_S2_REGIMENTS.BEWIJS_MILESTONE_M5_S2(5,0,5,5);
     COMMIT;
 END;
 /
 SELECT * FROM DEPLOYMENT;
+
+SELECT
+    D.*,
+    U.unit_name,
+    U.unit_role,
+    E.*,
+    L.location_name,
+    L.REGION_ID
+FROM DEPLOYMENT D
+         JOIN UNIT U ON D.unit_id = U.unit_id
+         JOIN EVENT_TYPE E ON D.event_type_id = E.event_type_id
+         JOIN LOCATION L ON D.location_id = L.location_id
+ORDER BY DBMS_RANDOM.VALUE()
+    FETCH FIRST 10 ROWS ONLY;

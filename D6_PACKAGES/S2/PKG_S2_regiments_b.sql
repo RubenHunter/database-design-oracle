@@ -530,19 +530,23 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
     END generate_name;
 
     PROCEDURE generateRegiments(num_of_rows IN NUMBER) AS
+        TYPE type_tab_kingdom_id is TABLE OF KINGDOM.KINGDOM_ID%TYPE;
+        t_kingdom_ids type_tab_kingdom_id;
+
         v_regiment_name VARCHAR2(100);
         v_regiment_role VARCHAR2(100);
         v_commander VARCHAR2(100);
         v_established_date DATE;
         v_kingdom_id NUMBER;
-        v_count     NUMBER := 0;  -- Variable to track the number of rows inserted
+        v_count NUMBER := 0;  -- Variable to track the number of rows inserted
     BEGIN
+        SELECT KINGDOM_ID BULK COLLECT INTO t_kingdom_ids FROM KINGDOM;
         FOR i IN 1 .. num_of_rows LOOP
             v_regiment_name := generate_regiment_name();
             v_regiment_role := generate_regiment_role();
             v_commander := generate_name();
             v_established_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(TO_DATE('1300-01-01', 'YYYY-MM-DD'), TO_DATE('1500-12-31', 'YYYY-MM-DD'));
-            v_kingdom_id := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 5);
+            v_kingdom_id := t_kingdom_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_kingdom_ids.COUNT));
 
             INSERT INTO Regiment (regiment_name, regiment_role, commander, established_date, kingdom_id)
             VALUES (v_regiment_name, v_regiment_role, v_commander, v_established_date, v_kingdom_id);
@@ -746,6 +750,9 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         TYPE unit_array_type IS TABLE OF Unit%ROWTYPE INDEX BY PLS_INTEGER;
         unit_array unit_array_type;
 
+        TYPE location_array_type IS TABLE OF LOCATION.LOCATION_ID%TYPE;
+        t_location_ids location_array_type;
+
         -- Variables for deployment attributes
         v_event_type_id NUMBER;
         v_location_id NUMBER;
@@ -768,6 +775,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         -- Load all units into the associative array
         SELECT * BULK COLLECT INTO unit_array FROM Unit;
 
+        SELECT LOCATION_ID BULK COLLECT INTO t_location_ids FROM LOCATION;
         -- Loop through each unit in the array
         FOR i IN 1 .. unit_array.COUNT LOOP
                 --DBMS_OUTPUT.PUT_LINE('I: ' || i);
@@ -785,7 +793,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
 
                         -- Loop to find a valid location ID
 
-                        v_location_id := lookup_location('Excalibur Fields');
+                        v_location_id := t_location_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_location_ids.COUNT));
                         --DBMS_OUTPUT.PUT_LINE('Location ID: ' || v_location_id);
 
 
