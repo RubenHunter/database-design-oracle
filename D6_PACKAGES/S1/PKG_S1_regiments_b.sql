@@ -362,8 +362,15 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         v_region_name VARCHAR2(100);
         v_population NUMBER;
         v_landscape_type VARCHAR2(100);
+
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
         v_count NUMBER := 0; -- Variable to keep track of amount rows inserted
     BEGIN
+        -- Start timing
+        start_time := CURRENT_TIMESTAMP;
+
         FOR i IN 1 .. num_of_rows LOOP
             v_region_name := generate_Region_name();
             v_population := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(2000, 100000);
@@ -380,6 +387,12 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
 
         END LOOP;
 
+        -- End timing
+        end_time := CURRENT_TIMESTAMP;
+        duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
+
+        -- Log the procedure execution
+        DBMS_OUTPUT.PUT_LINE('generateDeployments(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
     END generateRegion;
 
     FUNCTION generate_Location_name RETURN VARCHAR2 IS
@@ -411,8 +424,15 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
 
         v_location_name VARCHAR2(100);
         v_region_id_fk NUMBER;
+
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
         v_count NUMBER := 0;
     BEGIN
+        -- Start timing
+        start_time := CURRENT_TIMESTAMP;
+
         SELECT REGION_ID BULK COLLECT INTO t_region_ids FROM REGION;
 
         FOR i IN 1 .. num_of_rows LOOP
@@ -429,6 +449,12 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
                 END IF;
             END LOOP;
 
+        -- End timing
+        end_time := CURRENT_TIMESTAMP;
+        duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
+
+        -- Log the procedure execution
+        DBMS_OUTPUT.PUT_LINE('generateDeployments(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
     end generateLocation;
 
     FUNCTION generate_Kingdom_name RETURN VARCHAR2 IS
@@ -489,8 +515,15 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         v_ruler VARCHAR2(100);
         v_capital_city VARCHAR2(100);
         v_established_date DATE;
+
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
         v_count NUMBER := 0;
     BEGIN
+        -- Start timing
+        start_time := CURRENT_TIMESTAMP;
+
         FOR i IN 1 .. num_of_rows LOOP
                 v_kingdom_name := generate_Kingdom_name();
                 v_ruler := PKG_SAMEN_REGIMENTS.GENERATE_NAME();
@@ -504,6 +537,13 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
                     v_count := v_count + 1;
                 END IF;
             END LOOP;
+
+        -- End timing
+        end_time := CURRENT_TIMESTAMP;
+        duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
+
+        -- Log the procedure execution
+        DBMS_OUTPUT.PUT_LINE('generateDeployments(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
     END generateKingdoms;
 
 
@@ -561,8 +601,15 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         v_battle_result VARCHAR2(100);
         v_battle_casualties NUMBER;
         v_location_id_fk NUMBER;
+
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
         v_count NUMBER := 0;
     BEGIN
+        -- Start timing
+        start_time := CURRENT_TIMESTAMP;
+
         SELECT LOCATION_ID BULK COLLECT INTO t_location_ids FROM LOCATION;
 
         FOR i IN 1 .. num_of_rows LOOP
@@ -580,6 +627,13 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
                 v_count := v_count + 1;
             END IF;
         END LOOP;
+
+        -- End timing
+        end_time := CURRENT_TIMESTAMP;
+        duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
+
+        -- Log the procedure execution
+        DBMS_OUTPUT.PUT_LINE('generateDeployments(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
     END generateBattles;
 
 --     PROCEDURE generateBattle_Histories(num_of_rows IN NUMBER) AS
@@ -588,8 +642,20 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
 --         v_region_id NUMBER;
 --         v_battle_date DATE;
 --
+--         start_time TIMESTAMP;
+--         end_time TIMESTAMP;
+--         duration NUMBER;
+--         v_count NUMBER;
 --     BEGIN
+--         Start timing
+    --start_time := CURRENT_TIMESTAMP;
 --
+    -- End timing
+--     end_time := CURRENT_TIMESTAMP;
+--     duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
+
+    -- Log the procedure execution
+--     DBMS_OUTPUT.PUT_LINE('generateDeployments(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
 --     END generateBattle_Histories;
 
 
