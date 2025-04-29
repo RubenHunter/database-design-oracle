@@ -815,6 +815,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         start_time TIMESTAMP;
         end_time   TIMESTAMP;
         duration   NUMBER;
+        v_affected_rows NUMBER;
     BEGIN
         start_time := CURRENT_TIMESTAMP;
         -- generates hier
@@ -832,6 +833,15 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         --INSERT INTO PROCEDURE_LOG (PROCEDURE_NAME, PARAMETERS, ROWS_ADDED, DURATION)
         --VALUES('bewijs_milestone_M5_S1/S2', '', p_aantalrijenEvents, p_aantalrijenRegiments, p_aantalrijenUnits, p_aantalrijenDeployments, duration);
         --COMMIT;
+        v_affected_rows := (p_aantalrijenEvents + p_aantalrijenRegiments + (p_aantalrijenRegiments * p_aantalrijenUnits) + ((p_aantalrijenRegiments * p_aantalrijenUnits) * p_aantalrijenDeployments));
+        DBMS_OUTPUT.PUT_LINE('Total rows affected: ' || v_affected_rows);
+        INSERT INTO PROCEDURE_LOG (PROCEDURE_NAME, PARAMETERS, ROWS_ADDED, DURATION)
+        VALUES ('bewijs_milestone_M5_S2',
+                'nun_Events=' || p_aantalrijenEvents || ', num_Regiments=' || p_aantalrijenRegiments || ', num_Units=' || p_aantalrijenUnits ||
+                ', num_Deployments=' || p_aantalrijenDeployments,
+                v_affected_rows, duration);
+
+        COMMIT;
 
     END bewijs_milestone_M5_S2;
 

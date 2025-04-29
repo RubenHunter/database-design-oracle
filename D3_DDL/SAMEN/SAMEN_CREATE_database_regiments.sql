@@ -130,6 +130,16 @@ CREATE TABLE Deployment (
                             CONSTRAINT LOCATION_DEPLOYMENT_FK FOREIGN KEY (location_id) REFERENCES location (location_id)
 );
 
+CREATE TABLE PROCEDURE_LOG (
+                               LOG_ID NUMBER GENERATED AS IDENTITY,
+                               PROCEDURE_NAME VARCHAR2(100),
+                               PARAMETERS VARCHAR2(4000),
+                               ROWS_ADDED NUMBER,
+                               DURATION NUMBER,
+                               LOGGED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                               CONSTRAINT PROCEDURE_LOG_PK PRIMARY KEY (LOG_ID)
+);
+
 -- Trigger to ensure Unit_birth_date is before Deployment start_date
 CREATE OR REPLACE TRIGGER trg_check_unit_birth_date
     BEFORE INSERT OR UPDATE ON Deployment
