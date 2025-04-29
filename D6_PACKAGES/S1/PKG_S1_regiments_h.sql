@@ -25,6 +25,10 @@ CREATE OR REPLACE PACKAGE PKG_S1_regiments AS
         p_aantalrijenBattle_history IN NUMBER
     );
 
+   -- alle generates public voor PKG_SAMEN_REGIMENTS.random_bewijs
+    FUNCTION generate_Region_name RETURN VARCHAR2;
+    FUNCTION generate_Landscape_type RETURN VARCHAR2;
+    FUNCTION generate_Location_name RETURN VARCHAR2;
 
 
 END PKG_S1_regiments;

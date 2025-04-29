@@ -60,4 +60,21 @@ CREATE OR REPLACE PACKAGE PKG_S2_regiments AS
 --     FUNCTION lookup_event_type(p_event_type_name VARCHAR2) RETURN NUMBER;
      FUNCTION lookup_location(p_location_name VARCHAR2) RETURN NUMBER;
 
+     -- all generate functions public for PKG_SAMEN_REGIMENTS.random_bewijs
+    FUNCTION generate_Event_type_name RETURN VARCHAR2;
+    FUNCTION generate_Event_starting_position RETURN VARCHAR2;
+    FUNCTION generate_Event_formation_used RETURN VARCHAR2;
+    FUNCTION generate_Event_strategic_importance RETURN VARCHAR2;
+    FUNCTION generate_Event_weather_conditions RETURN VARCHAR2;
+    FUNCTION generate_Event_tactical_objective RETURN VARCHAR2;
+    FUNCTION get_ordinal_suffix(num NUMBER) RETURN VARCHAR2;
+    FUNCTION generate_regiment_name RETURN VARCHAR2;
+    FUNCTION generate_regiment_role RETURN VARCHAR2;
+    FUNCTION generate_unit_role RETURN VARCHAR2;
+    FUNCTION generate_unit_equipment(p_unit_role VARCHAR2) RETURN VARCHAR2;
+    FUNCTION generate_supply_status RETURN VARCHAR2;
+    FUNCTION generate_deployment_outcome RETURN VARCHAR2;
+
+
+
 END PKG_S2_regiments;

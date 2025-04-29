@@ -493,41 +493,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         selected_role := regiment_roles(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, regiment_roles.COUNT));
         RETURN selected_role;
     END generate_regiment_role;
-    FUNCTION generate_name RETURN VARCHAR2 IS
-        TYPE name_list IS TABLE OF VARCHAR2(100);
-        first_names name_list := name_list(
-                'William', 'John', 'Richard', 'Robert', 'Thomas', 'Henry', 'Edward', 'James', 'Charles', 'George',
-                'Arthur', 'Walter', 'Hugh', 'Philip', 'Stephen', 'Alexander', 'David', 'Nicholas', 'Geoffrey', 'Simon',
-                'Peter', 'Andrew', 'Matthew', 'Mark', 'Luke', 'Francis', 'Gregory', 'Raymond', 'Roger', 'Edmund',
-                'Frederick', 'Gilbert', 'Benedict', 'Gerald', 'Lionel', 'Percival', 'Gawain', 'Lancelot', 'Tristan', 'Gareth',
-                'Eustace', 'Ambrose', 'Clement', 'Baldwin', 'Oswald', 'Alfred', 'Cedric', 'Harold', 'Godfrey', 'Anselm',
-                'Bertram', 'Randolph', 'Hubert', 'Miles', 'Ralph', 'Elias', 'Ferdinand', 'Victor', 'Adrian', 'Basil',
-                'Conrad', 'Ernest', 'Hector', 'Julian', 'Laurence', 'Martin', 'Nigel', 'Oliver', 'Quentin', 'Roland',
-                'Sebastian', 'Theodore', 'Vincent', 'Wilfred', 'Xavier', 'Zachary', 'Arnold', 'Bernard', 'Clive', 'Duncan'
-                                 );
-        last_names name_list := name_list(
-                'Smith', 'Johnson', 'Brown', 'Taylor', 'Anderson', 'Thomas', 'Jackson', 'White', 'Harris', 'Martin',
-                'Thompson', 'Garcia', 'Martinez', 'Robinson', 'Clark', 'Rodriguez', 'Lewis', 'Lee', 'Walker', 'Hall',
-                'Allen', 'Young', 'Hernandez', 'King', 'Wright', 'Lopez', 'Hill', 'Scott', 'Green', 'Adams',
-                'Baker', 'Gonzalez', 'Nelson', 'Carter', 'Mitchell', 'Perez', 'Roberts', 'Turner', 'Phillips', 'Campbell',
-                'Parker', 'Evans', 'Edwards', 'Collins', 'Stewart', 'Sanchez', 'Morris', 'Rogers', 'Reed', 'Cook',
-                'Morgan', 'Bell', 'Murphy', 'Bailey', 'Rivera', 'Cooper', 'Richardson', 'Cox', 'Howard', 'Ward',
-                'Torres', 'Peterson', 'Gray', 'Ramirez', 'James', 'Watson', 'Brooks', 'Kelly', 'Sanders', 'Price',
-                'Bennett', 'Wood', 'Barnes', 'Ross', 'Henderson', 'Coleman', 'Jenkins', 'Perry', 'Powell', 'Long',
-                'Patterson', 'Hughes', 'Flores', 'Washington', 'Butler', 'Simmons', 'Foster', 'Gonzales', 'Bryant', 'Alexander',
-                'Black', 'Fletcher', 'Carpenter', 'Mason', 'Cooper', 'Chandler', 'Weaver', 'Tanner', 'Cartwright', 'Shepherd',
-                'Baker', 'Brewer', 'Miller', 'Potter', 'Sawyer', 'Skinner', 'Thatcher', 'Wainwright', 'Wheeler', 'Wright'
-                                );
-        selected_first_name VARCHAR2(100);
-        selected_last_name VARCHAR2(100);
-    BEGIN
-        -- Select a random first name and last name
-        selected_first_name := first_names(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, first_names.COUNT));
-        selected_last_name := last_names(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, last_names.COUNT));
 
-        -- Combine the first and last name
-        RETURN selected_first_name || ' ' || selected_last_name;
-    END generate_name;
 
     PROCEDURE generateRegiments(num_of_rows IN NUMBER) AS
         TYPE type_tab_kingdom_id is TABLE OF KINGDOM.KINGDOM_ID%TYPE;
@@ -544,7 +510,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         FOR i IN 1 .. num_of_rows LOOP
             v_regiment_name := generate_regiment_name();
             v_regiment_role := generate_regiment_role();
-            v_commander := generate_name();
+            v_commander := PKG_SAMEN_REGIMENTS.generate_name();
             v_established_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(TO_DATE('1300-01-01', 'YYYY-MM-DD'), TO_DATE('1500-12-31', 'YYYY-MM-DD'));
             v_kingdom_id := t_kingdom_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_kingdom_ids.COUNT));
 
@@ -687,7 +653,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
             FOR i IN 1 .. num_of_rows LOOP
 
                     -- Generate random data for the unit
-                    v_unit_name := generate_name();
+                    v_unit_name := PKG_SAMEN_REGIMENTS.generate_name();
                     v_unit_role := generate_unit_role();
                     v_unit_equipment := generate_unit_equipment(v_unit_role);
 
@@ -895,7 +861,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
 
 
             -- Test generate_unti_name
-            DBMS_OUTPUT.PUT_LINE('Unit name: ' || generate_name());
+            DBMS_OUTPUT.PUT_LINE('Unit name: ' || PKG_SAMEN_REGIMENTS.generate_name());
             -- Test generate_unit_role
             v_unit_role := generate_unit_role();
             DBMS_OUTPUT.PUT_LINE('Unit Role: ' || v_unit_role);

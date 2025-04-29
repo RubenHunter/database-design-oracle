@@ -6,6 +6,8 @@ CREATE OR REPLACE PACKAGE PKG_SAMEN_regiments AS
 
     FUNCTION generate_random_date(start_date IN DATE, end_date IN DATE) return DATE;
 
+    FUNCTION generate_name RETURN VARCHAR2;
+
     PROCEDURE bewijs_Random_M5;
 
 END PKG_SAMEN_regiments;
