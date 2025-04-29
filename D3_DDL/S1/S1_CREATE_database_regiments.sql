@@ -37,7 +37,7 @@ CREATE TABLE Kingdom (
 CREATE TABLE Region (
                         region_id NUMBER GENERATED ALWAYS AS IDENTITY,
                         region_name VARCHAR2(100) NOT NULL,
-                        population VARCHAR2(100) NOT NULL,
+                        population NUMBER NOT NULL,
                         landscape_type VARCHAR2(200) NOT NULL,
                         CONSTRAINT REGION_ID PRIMARY KEY (region_id)
 );

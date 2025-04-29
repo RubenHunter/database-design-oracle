@@ -12,8 +12,17 @@ CREATE OR REPLACE PACKAGE PKG_S1_regiments AS
         p_aantalrijenbattle_history IN NUMBER
         --etc
     );
+
     FUNCTION lookup_region(p_region_name VARCHAR2) RETURN NUMBER;
     FUNCTION lookup_kingdom(p_kingdom_name VARCHAR2) RETURN NUMBER;
+
+    PROCEDURE test_generate(
+        p_aantalrijenRegions IN NUMBER,
+        p_aantalrijenLocations IN NUMBER,
+        p_aantalrijenBattle IN NUMBER,
+        p_aantalrijenKingdoms IN NUMBER,
+        p_aantalrijenBattle_history IN NUMBER
+    );
 
 
 
