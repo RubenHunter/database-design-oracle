@@ -292,14 +292,92 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         COMMIT;
     END bewijs_milestone_M4_S2;
 
+
+-- EVENT TYPE TABLE GENERATES
     FUNCTION generate_Event_type_name RETURN VARCHAR2 IS
         TYPE event_type_list_type IS TABLE OF VARCHAR2(100);
         event_types event_type_list_type := event_type_list_type('Battle', 'Skirmish', 'Ambush', 'Siege', 'Reconnaissance', 'Infiltration', 'Evacuation', 'Counterattack');
         selected_name VARCHAR2(255);
     BEGIN
-        selected_name := event_types(PKG_SAMEN_REGIMENTS.rand);
+        selected_name := event_types(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, event_types.COUNT));
+        RETURN selected_name;
     END;
+    FUNCTION generate_Event_starting_position RETURN VARCHAR2 IS
+        TYPE event_type_list_type IS TABLE OF VARCHAR2(100);
+        event_types event_type_list_type := event_type_list_type(
+                'Frontline', 'Flank', 'Rear', 'Fortress', 'Neutral Zone', 'Enemy Base', 'Safe Zone', 'Center', 'River Crossing', 'Mountain Pass'
+                                            );
+        prefixes event_type_list_type := event_type_list_type('North', 'South', 'East', 'West', 'Northeast', 'Northwest', 'Southeast', 'Southwest');
+        secondary_prefixes event_type_list_type := event_type_list_type('High Ground', 'Low Ground');
+        selected_position VARCHAR2(255);
+        selected_prefix VARCHAR2(50);
+        selected_secondary_prefix VARCHAR2(50);
+    BEGIN
+        -- Select a random position
+        selected_position := event_types(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, event_types.COUNT));
 
+        -- Add a prefix for "Flank" or "Fortress" with a 50% chance
+        IF selected_position = 'Flank' OR selected_position = 'Fortress' THEN
+            IF PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 2) = 1 THEN
+                selected_prefix := prefixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT));
+                selected_position := selected_prefix || ' ' || selected_position;
+            END IF;
+        ELSIF selected_position = 'Mountain Pass' THEN
+            IF PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 2) = 1 THEN
+                selected_secondary_prefix := secondary_prefixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT));
+                selected_position := selected_prefix || ' ' || selected_position;
+            END IF;
+        END IF;
+        -- Add a secondary prefix (High Ground or Low Ground) with a 14% chance
+        IF PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 7) = 1 THEN
+            selected_secondary_prefix := secondary_prefixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, secondary_prefixes.COUNT));
+            selected_position := selected_secondary_prefix || ' ' || selected_position;
+        END IF;
+
+        RETURN selected_position;
+    END generate_Event_starting_position;
+    FUNCTION generate_Event_formation_used RETURN VARCHAR2 IS
+        TYPE event_formation_list IS TABLE OF VARCHAR2(100);
+            --https://en.wikipedia.org/wiki/Tactical_formation
+        event_formations event_formation_list := event_formation_list('Square', 'Circle', 'Line', 'Wedge', 'Column', 'Skirmish Line', 'Echelon', 'Diamond', 'Forlorn hope', 'Herringbone', 'Box', 'Vee', 'Crescent', 'Zugzwang', 'Pincer', 'Envelopement');
+        selected_formation VARCHAR2(255);
+    BEGIN
+            selected_formation := event_formations(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, event_formations.COUNT));
+            RETURN selected_formation;
+    END generate_Event_formation_used;
+    FUNCTION generate_Event_strategic_importance RETURN VARCHAR2 IS
+        TYPE event_importance_list IS TABLE OF VARCHAR2(100);
+        event_importances event_importance_list := event_importance_list('Critical', 'High', 'Medium', 'Low', 'Negligible', 'Significant', 'Minor', 'Major', 'Decisive', 'Trivial');
+        selected_importance VARCHAR2(255);
+    BEGIN
+        selected_importance := event_importances(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, event_importances.COUNT));
+        RETURN selected_importance;
+    END generate_Event_strategic_importance;
+    FUNCTION generate_Event_weather_conditions RETURN VARCHAR2 IS
+        TYPE weather_conditions_list IS TABLE OF VARCHAR2(100);
+        weather_conditions weather_conditions_list := weather_conditions_list('Clear', 'Rainy', 'Foggy', 'Stormy', 'Overcast', 'Sunny', 'Snowy', 'Windy', 'Hazy', 'Thunderstorm');
+        selected_weather VARCHAR2(255);
+    BEGIN
+        selected_weather := weather_conditions(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, weather_conditions.COUNT));
+        RETURN selected_weather;
+    END generate_Event_weather_conditions;
+    FUNCTION generate_Event_tactical_objective RETURN VARCHAR2 IS
+        TYPE prefix_list IS TABLE OF VARCHAR2(100);
+        TYPE suffix_list IS TABLE OF VARCHAR2(100);
+
+        prefixes prefix_list := prefix_list('Capture', 'Disrupt', 'Breach', 'Defend', 'Gather', 'Sabotage', 'Hold', 'Extract');
+        suffixes suffix_list := suffix_list('Objective', 'Supplies', 'Walls', 'Intel', 'Personnel', 'Territory', 'Position', 'Resources', 'Fort', 'Enemy Base', 'Supply Lines', 'Communication Lines', 'Strategic Points', 'Key Locations', 'Critical Infrastructure', 'Enemy Command Center');
+
+        selected_prefix VARCHAR2(100);
+        selected_suffix VARCHAR2(100);
+    BEGIN
+        -- Select a random prefix and suffix
+        selected_prefix := prefixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT));
+        selected_suffix := suffixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, suffixes.COUNT));
+
+        -- Combine the prefix and suffix
+        RETURN selected_prefix || ' ' || selected_suffix;
+    END generate_Event_tactical_objective;
 
     PROCEDURE generateEvents(num_of_rows IN NUMBER) AS
         v_event_type_name VARCHAR2(100);
@@ -311,12 +389,12 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         v_count     NUMBER := 0;  -- Variable to track the number of rows inserted
     BEGIN
         FOR i IN 1 .. num_of_rows LOOP
-            v_event_type_name := /*generate_Event_Type_name()*/;
-            v_starting_position := /*generate_Event_starting_position()*/;
-            v_formation_used := /*generate_Event_formation_used()*/;
-            v_strategic_importance := /*generate_Event_strategic_importance()*/;
-            v_weather_conditions := /*generate_Event_weather_conditions()*/;
-            v_tactical_objective := /*generate_Event_tactical_objective()*/;
+            v_event_type_name := generate_Event_Type_name();
+            v_starting_position := generate_Event_starting_position();
+            v_formation_used := generate_Event_formation_used();
+            v_strategic_importance := generate_Event_strategic_importance();
+            v_weather_conditions := generate_Event_weather_conditions();
+            v_tactical_objective := generate_Event_tactical_objective();
 
             INSERT INTO Event_Type (event_type_name, starting_position, formation_used, strategic_importance, weather_conditions, tactical_objective)
             VALUES (v_event_type_name, v_starting_position, v_formation_used, v_strategic_importance, v_weather_conditions, v_tactical_objective);
@@ -326,37 +404,413 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
                 v_count := v_count + 1;  -- Increment the counter for each successful insert
             END IF;
         END LOOP;
+        COMMIT;  -- Commit the transaction
 
-
+        -- Log the number of rows inserted
+        DBMS_OUTPUT.PUT_LINE('generateEvents(' || num_of_rows || ') generated ' || v_count || ' rows.');
     END generateEvents;
 
+-- REGIMENT TABLE GENERATES
+    -- Function to get ordinal suffix
+    FUNCTION get_ordinal_suffix(num NUMBER) RETURN VARCHAR2 IS
+    BEGIN
+        IF MOD(num, 100) IN (11, 12, 13) THEN
+            RETURN 'th';
+        ELSIF MOD(num, 10) = 1 THEN
+            RETURN 'st';
+        ELSIF MOD(num, 10) = 2 THEN
+            RETURN 'nd';
+        ELSIF MOD(num, 10) = 3 THEN
+            RETURN 'rd';
+        ELSE
+            RETURN 'th';
+        END IF;
+    END get_ordinal_suffix;
+
+    -- Function to generate regiment name
+    FUNCTION generate_regiment_name RETURN VARCHAR2 IS
+        -- Declare local types
+        TYPE prefix_list IS TABLE OF VARCHAR2(100);
+        TYPE name_list IS TABLE OF VARCHAR2(100);
+
+        -- Lists for prefixes and regiment names
+        prefixes prefix_list := prefix_list(
+                'Black', 'Golden', 'Iron', 'Royal', 'Crimson', 'Silver', 'Emerald', 'Sapphire',
+                'Shadow', 'Storm', 'Fire', 'Frost', 'Thunder', 'Scarlet', 'Azure', 'Obsidian', 'Ivory', 'Verdant'
+                                );
+
+        names name_list := name_list(
+                'Wolves', 'Eagles', 'Bungaloos', 'Legion', 'Brigade', 'Royal Guard', 'Sentinels',
+                'Lancers', 'Archers', 'Cannoneers', 'Knights', 'Shields', 'Riders', 'Paladins', 'Hawks', 'Dragons'
+                           );
+
+        -- Variables for the generated name
+        regiment_number NUMBER;
+        ordinal_suffix VARCHAR2(5);
+        selected_prefix VARCHAR2(100);
+        selected_name VARCHAR2(100);
+        full_name VARCHAR2(255);
+    BEGIN
+        -- Generate a random regiment number between 1 and 999
+        regiment_number := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 99);
+        ordinal_suffix := get_ordinal_suffix(regiment_number);
+
+        -- Select a random prefix and name
+        selected_prefix := prefixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT));
+        selected_name := names(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, names.COUNT));
+
+        -- Combine the components
+        IF PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 10) = 1 THEN
+            -- 10% chance to generate a name with only two components
+            full_name := TO_CHAR(regiment_number) || ordinal_suffix || ' ' || selected_name;
+        ELSE
+            -- Default: Combine all three components
+            full_name := TO_CHAR(regiment_number) || ordinal_suffix || ' ' || selected_prefix;
+
+            -- 10% chance to insert "Cross" between prefix and name
+            IF PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 10) = 1 THEN
+                full_name := full_name || ' Cross';
+            END IF;
+
+            full_name := full_name || ' ' || selected_name;
+        END IF;
+
+        RETURN full_name;
+    END generate_regiment_name;
+
+    FUNCTION generate_regiment_role RETURN VARCHAR2 IS
+        TYPE regiment_role_list IS TABLE OF VARCHAR2(100);
+        regiment_roles regiment_role_list := regiment_role_list(
+                'Infantry', 'Infantry', 'Infantry', 'Infantry', -- Higher probability for Infantry
+                'Cavalry', 'Cavalry', 'Cavalry', -- Medium probability for Cavalry
+                'Artillery', 'Artillery', -- Lower probability for Artillery
+                'Engineers', 'Medical', -- Rare roles
+                'Logistics', 'Reconnaissance', -- Less common roles
+                'Special Forces' -- Very rare role
+                                             );
+        selected_role VARCHAR2(255);
+    BEGIN
+        selected_role := regiment_roles(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, regiment_roles.COUNT));
+        RETURN selected_role;
+    END generate_regiment_role;
+    FUNCTION generate_name RETURN VARCHAR2 IS
+        TYPE name_list IS TABLE OF VARCHAR2(100);
+        first_names name_list := name_list(
+                'William', 'John', 'Richard', 'Robert', 'Thomas', 'Henry', 'Edward', 'James', 'Charles', 'George',
+                'Arthur', 'Walter', 'Hugh', 'Philip', 'Stephen', 'Alexander', 'David', 'Nicholas', 'Geoffrey', 'Simon',
+                'Peter', 'Andrew', 'Matthew', 'Mark', 'Luke', 'Francis', 'Gregory', 'Raymond', 'Roger', 'Edmund',
+                'Frederick', 'Gilbert', 'Benedict', 'Gerald', 'Lionel', 'Percival', 'Gawain', 'Lancelot', 'Tristan', 'Gareth',
+                'Eustace', 'Ambrose', 'Clement', 'Baldwin', 'Oswald', 'Alfred', 'Cedric', 'Harold', 'Godfrey', 'Anselm',
+                'Bertram', 'Randolph', 'Hubert', 'Miles', 'Ralph', 'Elias', 'Ferdinand', 'Victor', 'Adrian', 'Basil',
+                'Conrad', 'Ernest', 'Hector', 'Julian', 'Laurence', 'Martin', 'Nigel', 'Oliver', 'Quentin', 'Roland',
+                'Sebastian', 'Theodore', 'Vincent', 'Wilfred', 'Xavier', 'Zachary', 'Arnold', 'Bernard', 'Clive', 'Duncan'
+                                 );
+        last_names name_list := name_list(
+                'Smith', 'Johnson', 'Brown', 'Taylor', 'Anderson', 'Thomas', 'Jackson', 'White', 'Harris', 'Martin',
+                'Thompson', 'Garcia', 'Martinez', 'Robinson', 'Clark', 'Rodriguez', 'Lewis', 'Lee', 'Walker', 'Hall',
+                'Allen', 'Young', 'Hernandez', 'King', 'Wright', 'Lopez', 'Hill', 'Scott', 'Green', 'Adams',
+                'Baker', 'Gonzalez', 'Nelson', 'Carter', 'Mitchell', 'Perez', 'Roberts', 'Turner', 'Phillips', 'Campbell',
+                'Parker', 'Evans', 'Edwards', 'Collins', 'Stewart', 'Sanchez', 'Morris', 'Rogers', 'Reed', 'Cook',
+                'Morgan', 'Bell', 'Murphy', 'Bailey', 'Rivera', 'Cooper', 'Richardson', 'Cox', 'Howard', 'Ward',
+                'Torres', 'Peterson', 'Gray', 'Ramirez', 'James', 'Watson', 'Brooks', 'Kelly', 'Sanders', 'Price',
+                'Bennett', 'Wood', 'Barnes', 'Ross', 'Henderson', 'Coleman', 'Jenkins', 'Perry', 'Powell', 'Long',
+                'Patterson', 'Hughes', 'Flores', 'Washington', 'Butler', 'Simmons', 'Foster', 'Gonzales', 'Bryant', 'Alexander',
+                'Black', 'Fletcher', 'Carpenter', 'Mason', 'Cooper', 'Chandler', 'Weaver', 'Tanner', 'Cartwright', 'Shepherd',
+                'Baker', 'Brewer', 'Miller', 'Potter', 'Sawyer', 'Skinner', 'Thatcher', 'Wainwright', 'Wheeler', 'Wright'
+                                );
+        selected_first_name VARCHAR2(100);
+        selected_last_name VARCHAR2(100);
+    BEGIN
+        -- Select a random first name and last name
+        selected_first_name := first_names(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, first_names.COUNT));
+        selected_last_name := last_names(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, last_names.COUNT));
+
+        -- Combine the first and last name
+        RETURN selected_first_name || ' ' || selected_last_name;
+    END generate_name;
 
     PROCEDURE generateRegiments(num_of_rows IN NUMBER) AS
-
+        v_regiment_name VARCHAR2(100);
+        v_regiment_role VARCHAR2(100);
+        v_commander VARCHAR2(100);
+        v_established_date DATE;
+        v_kingdom_id NUMBER;
+        v_count     NUMBER := 0;  -- Variable to track the number of rows inserted
     BEGIN
+        FOR i IN 1 .. num_of_rows LOOP
+            v_regiment_name := generate_regiment_name();
+            v_regiment_role := generate_regiment_role();
+            v_commander := generate_name();
+            v_established_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(TO_DATE('1300-01-01', 'YYYY-MM-DD'), TO_DATE('1500-12-31', 'YYYY-MM-DD'));
+            v_kingdom_id := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 5);
 
+            INSERT INTO Regiment (regiment_name, regiment_role, commander, established_date, kingdom_id)
+            VALUES (v_regiment_name, v_regiment_role, v_commander, v_established_date, v_kingdom_id);
+
+            -- Use SQL%ROWCOUNT to confirm the row was inserted
+            IF SQL%ROWCOUNT = 1 THEN
+                v_count := v_count + 1;  -- Increment the counter for each successful insert
+            END IF;
+        END LOOP;
+        COMMIT;  -- Commit the transaction
+
+        -- Log the number of rows inserted
+        DBMS_OUTPUT.PUT_LINE('generateRegiments(' || num_of_rows || ') generated ' || v_count || ' rows.');
 
     END generateRegiments;
 
+-- UNIT TABLE GENERATES
+    FUNCTION generate_unit_role RETURN VARCHAR2 IS
+        TYPE unit_role_list IS TABLE OF VARCHAR2(100);
+        unit_roles unit_role_list := unit_role_list(
+                'Infantry',
+                'Heavy Infantry',
+                'Light Infantry',
+                'Spearmen',
+                'Pikemen',
+                'Swordsmen',
+                'Axemen',
+                'Macemen',
+                'Shield Bearer',
+                'Archer',
+                'Longbowmen',
+                'Crossbowmen',
+                'Skirmisher',
+                'Scout',
+                'Cavalry',
+                'Heavy Cavalry',
+                'Light Cavalry',
+                'Lancer',
+                'Horse Archer',
+                'Knight',
+                'Paladin',
+                'Siege Engineer',
+                'Sapper',
+                'Artillery Crew',
+                'Catapult Operator',
+                'Trebuchet Operator',
+                'Ballista Operator',
+                'Engineer',
+                'Blacksmith',
+                'Quartermaster',
+                'Standard Bearer',
+                'Medic',
+                'Healer',
+                'Priest',
+                'Monk',
+                'Alchemist',
+                'Spie',
+                'Assassin',
+                'Mercenary',
+                'Guard',
+                'Watchmen',
+                'Militia',
+                'Peasant',
+                'Levy Troop',
+                'Banner Carrier',
+                'Herald',
+                'Messenger',
+                'Strategist',
+                'Tactician'
+                                     );
+            selected_role VARCHAR2(255);
 
+    BEGIN
+        selected_role := unit_roles(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, unit_roles.COUNT));
+        RETURN selected_role;
+    END generate_unit_role;
+
+    FUNCTION generate_unit_equipment(p_unit_role VARCHAR2) RETURN VARCHAR2 IS
+        TYPE equipment_list IS TABLE OF VARCHAR2(100);
+        melee_weapons equipment_list := equipment_list('Longsword', 'Shortsword', 'Dagger', 'Mace', 'Axe', 'Spear', 'Halberd');
+        ranged_weapons equipment_list := equipment_list('Longbow', 'Shortbow', 'Crossbow', 'Throwing Axe', 'Javelin');
+        shields equipment_list := equipment_list('Kite Shield', 'Tower Shield', 'Round Shield', 'Buckler');
+        cavalry_equipment equipment_list := equipment_list('Lance', 'Horse Armor (Barding)', 'Saddle', 'Stirrup');
+        tools equipment_list := equipment_list('Torch', 'Rope', 'Hammer', 'Shovel');
+
+        selected_equipment VARCHAR2(100);
+        category NUMBER;
+    BEGIN
+        -- Assign probabilities based on role
+        IF p_unit_role IN ('Infantry', 'Heavy Infantry', 'Light Infantry', 'Spearmen', 'Pikemen') THEN
+            category := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 3); -- Melee, Shields, Tools
+            CASE category
+                WHEN 1 THEN selected_equipment := melee_weapons(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, melee_weapons.COUNT));
+                WHEN 2 THEN selected_equipment := shields(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, shields.COUNT));
+                WHEN 3 THEN selected_equipment := tools(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, tools.COUNT));
+                END CASE;
+        ELSIF p_unit_role IN ('Archers', 'Longbowmen', 'Crossbowmen', 'Skirmishers') THEN
+            selected_equipment := ranged_weapons(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, ranged_weapons.COUNT));
+        ELSIF p_unit_role IN ('Cavalry', 'Heavy Cavalry', 'Light Cavalry', 'Lancers', 'Horse Archers') THEN
+            category := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 2); -- Melee, Cavalry Equipment
+            CASE category
+                WHEN 1 THEN selected_equipment := melee_weapons(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, melee_weapons.COUNT));
+                WHEN 2 THEN selected_equipment := cavalry_equipment(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, cavalry_equipment.COUNT));
+                END CASE;
+        ELSE
+            -- Default to tools for non-combat roles
+            selected_equipment := tools(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, tools.COUNT));
+        END IF;
+
+        RETURN selected_equipment;
+    END generate_unit_equipment;
 
     PROCEDURE generateUnits(num_of_rows IN NUMBER) AS
+        -- Cursor to fetch regiments
+        CURSOR regiment_cursor IS
+            SELECT regiment_id, regiment_name, established_date
+            FROM Regiment;
 
+        -- Variables for unit attributes
+        v_unit_name VARCHAR2(100);
+        v_unit_role VARCHAR2(100);
+        v_unit_equipment VARCHAR2(100);
+        v_unit_birth_date DATE;
+        v_regiment_id NUMBER;
+        v_regiment_name VARCHAR2(100);
+        v_established_date DATE;
+        v_count NUMBER := 0; -- Counter for rows inserted
     BEGIN
+        -- Open the cursor
+        OPEN regiment_cursor;
 
+        -- Loop through each regiment
+        LOOP
+            FETCH regiment_cursor INTO v_regiment_id, v_regiment_name, v_established_date;
+            EXIT WHEN regiment_cursor%NOTFOUND;
 
+            -- Generate the specified number of units for the current regiment
+            FOR i IN 1 .. num_of_rows LOOP
+
+                    -- Generate random data for the unit
+                    v_unit_name := generate_name();
+                    v_unit_role := generate_unit_role();
+                    v_unit_equipment := generate_unit_equipment(v_unit_role);
+
+                    -- Generate a random birth date
+                    v_unit_birth_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(
+                            TO_DATE('1300-01-01', 'YYYY-MM-DD'),
+                            TO_DATE('1600-12-31', 'YYYY-MM-DD')
+                                         );
+                    -- Adjust the birth date if the regiment's establishment date is after the generated birth date
+                    IF v_established_date > v_unit_birth_date THEN
+                        v_unit_birth_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(
+                                v_established_date,
+                                ADD_MONTHS(v_established_date, 80 * 12) -- 80 years in months
+                                             );
+                    END IF;
+
+                    -- Insert the unit into the Unit table
+                    INSERT INTO Unit (unit_name, unit_role, unit_equipment, unit_birth_date, regiment_id)
+                    VALUES (v_unit_name, v_unit_role, v_unit_equipment, v_unit_birth_date, v_regiment_id);
+
+                    -- Increment the counter
+                    v_count := v_count + 1;
+                END LOOP;
+        END LOOP;
+
+        -- Close the cursor
+        CLOSE regiment_cursor;
+
+        -- Commit the transaction
+        COMMIT;
+
+        -- Log the number of rows inserted
+        DBMS_OUTPUT.PUT_LINE('generateUnits(' || num_of_rows || ') generated ' || v_count || ' rows.');
     END generateUnits;
 
+-- DEPLOYMENT TABLE GENERATES
 
+    FUNCTION generate_supply_status RETURN VARCHAR2 IS
+        TYPE supply_status_list IS TABLE OF VARCHAR2(100);
+        supply_statuses supply_status_list := supply_status_list('Adequate', 'Low', 'Critical');
+        selected_supply_status VARCHAR2(255);
+    BEGIN
+        selected_supply_status := supply_statuses(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, supply_statuses.COUNT));
+        RETURN selected_supply_status;
+    END generate_supply_status;
+    FUNCTION generate_deployment_outcome RETURN VARCHAR2 IS
+        TYPE deployment_outcome_list IS TABLE OF VARCHAR2(100);
+        deployment_outcomes deployment_outcome_list := deployment_outcome_list('Victory', 'Defeat', 'Draw');
+        selected_deployment_outcome VARCHAR2(255);
+    BEGIN
+        selected_deployment_outcome := deployment_outcomes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, deployment_outcomes.COUNT));
+        RETURN selected_deployment_outcome;
+    END generate_deployment_outcome;
 
+    PROCEDURE generateDeployments(
+        num_of_rows_per_unit IN NUMBER
+    ) AS
+        -- Associative array to store unit data
+        TYPE unit_array_type IS TABLE OF Unit%ROWTYPE INDEX BY PLS_INTEGER;
+        unit_array unit_array_type;
 
-    PROCEDURE generateDeployments(num_of_rows IN NUMBER) AS
+        -- Variables for deployment attributes
+        v_event_type_id NUMBER;
+        v_location_id NUMBER;
+        v_start_date DATE;
+        v_end_date DATE;
+        v_casualties NUMBER;
+        v_supply_status VARCHAR2(100);
+        v_deployment_outcome VARCHAR2(100);
+
+        -- Variables for logging
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
+        v_total_rows NUMBER := 0;
 
     BEGIN
+        -- Start timing
+        start_time := CURRENT_TIMESTAMP;
 
+        -- Load all units into the associative array
+        SELECT * BULK COLLECT INTO unit_array FROM Unit;
 
+        -- Loop through each unit in the array
+        FOR i IN 1 .. unit_array.COUNT LOOP
+                -- Generate the specified number of deployments for the current unit
+                FOR j IN 1 .. num_of_rows_per_unit LOOP
+                        -- Generate random deployment data
+                        v_event_type_id := lookup_event_type(generate_Event_type_name());
+                        /*TODO: find diff way to lookup event type and location*/
+                        -- Check if the event type ID is NULL
+                        IF v_event_type_id IS NOT NULL THEN
+                            v_location_id := lookup_location('Excalibur Fields'); -- Example location, replace as needed
+
+                            v_start_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(TO_DATE('1300-01-01', 'YYYY-MM-DD'), TO_DATE('1500-12-31', 'YYYY-MM-DD'));
+                            v_end_date := v_start_date + PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 365);
+                            /*TODO: make it so end date could be empty*/
+                            v_casualties := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(0, 100);
+                            v_supply_status := generate_supply_status();
+                            v_deployment_outcome := generate_deployment_outcome();
+                            /*
+                             TODO: check if end date is empty deployoutcome should be empty.
+                             */
+
+                            -- Insert the deployment into the Deployment table
+                            INSERT INTO Deployment (
+                                event_type_id, unit_id, start_date, end_date, casualties, supply_status, deployment_outcome, location_id
+                            ) VALUES (
+                                         v_event_type_id, unit_array(i).unit_id, v_start_date, v_end_date, v_casualties, v_supply_status, v_deployment_outcome, v_location_id
+                                     );
+
+                            -- Increment the total rows counter
+                            v_total_rows := v_total_rows + 1;
+                        ELSE
+                            -- Log or handle the case where the event type does not exist
+                            DBMS_OUTPUT.PUT_LINE('Event type does not exist for generated name.');
+                        END IF;
+                    END LOOP;
+            END LOOP;
+
+        -- End timing
+        end_time := CURRENT_TIMESTAMP;
+        duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
+
+        -- Log the procedure execution
+        DBMS_OUTPUT.PUT_LINE('generateDeployments(' || num_of_rows_per_unit || ') generated ' || v_total_rows || ' rows in ' || duration || ' seconds.');
     END generateDeployments;
-
 
     PROCEDURE bewijs_milestone_M5_S2(
         p_aantalrijenEvents IN NUMBER,
@@ -370,7 +824,9 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
     BEGIN
         start_time := CURRENT_TIMESTAMP;
         -- generates hier
-
+        generateEvents(p_aantalrijenEvents);
+        generateRegiments(p_aantalrijenRegiments);
+        generateUnits(p_aantalrijenUnits);
         end_time := CURRENT_TIMESTAMP;
 
         duration := PKG_SAMEN_regiments.TIMESTAMP_DIFF(end_time, start_time);
@@ -384,4 +840,42 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
 
     END bewijs_milestone_M5_S2;
 
+    PROCEDURE TEST123(test IN NUMBER) AS
+        v_unit_role VARCHAR2(100);
+    BEGIN
+        for i IN 1 .. test loop
+            DBMS_OUTPUT.PUT_LINE('Test ' || i);
+            -- Test generate_Event_type_name
+            DBMS_OUTPUT.PUT_LINE('Event Type Name: ' || generate_Event_type_name());
+            -- Test generate_Event_starting_position
+            DBMS_OUTPUT.PUT_LINE('Event Starting Position: ' || generate_Event_starting_position());
+            -- Test generate_Event_formation_used
+            DBMS_OUTPUT.PUT_LINE('Event Formation Used: ' || generate_Event_formation_used());
+            -- Test generate_Event_strategic_importance
+            DBMS_OUTPUT.PUT_LINE('Event Strategic Importance: ' || generate_Event_strategic_importance());
+            -- Test generate_Event_weather_conditions
+            DBMS_OUTPUT.PUT_LINE('Event Weather Conditions: ' || generate_Event_weather_conditions());
+            -- Test generate_Event_tactical_objective
+            DBMS_OUTPUT.PUT_LINE('Event Tactical Objective: ' || generate_Event_tactical_objective());
+
+
+            -- Test generate_regiment_name
+            DBMS_OUTPUT.PUT_LINE('Regiment Name: ' || generate_regiment_name());
+            -- Test generate_regiment_role
+            DBMS_OUTPUT.PUT_LINE('Regiment Role: ' || generate_regiment_role());
+
+
+            -- Test generate_unti_name
+            DBMS_OUTPUT.PUT_LINE('Unit name: ' || generate_name());
+            -- Test generate_unit_role
+            v_unit_role := generate_unit_role();
+            DBMS_OUTPUT.PUT_LINE('Unit Role: ' || v_unit_role);
+            -- Test generate_unit_equipment
+            DBMS_OUTPUT.PUT_LINE('Unit Role: ' || generate_unit_equipment(v_unit_role));
+
+
+        end loop;
+
+
+    END TEST123;
 END PKG_S2_regiments;

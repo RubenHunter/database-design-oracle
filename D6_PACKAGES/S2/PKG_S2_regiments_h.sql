@@ -4,7 +4,8 @@ CREATE OR REPLACE PACKAGE PKG_S2_regiments AS
     PROCEDURE empty_tables_s2;
 
     PROCEDURE bewijs_milestone_M4_S2;
-
+    PROCEDURE test123(test IN NUMBER);
+    PROCEDURE generateRegiments(num_of_rows IN NUMBER);
     PROCEDURE bewijs_milestone_M5_S2(
         p_aantalrijenEvents IN NUMBER,
         p_aantalrijenRegiments IN NUMBER,
