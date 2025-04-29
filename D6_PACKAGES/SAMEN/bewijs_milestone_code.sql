@@ -30,6 +30,12 @@ BEGIN
 END;
 /
 
+BEGIN
+    PKG_SAMEN_REGIMENTS.bewijs_Random_M5();
+    PKG_S1_REGIMENTS.bewijs_milestone_M5_S1();
+    PKG_S2_REGIMENTS.bewijs_milestone_M5_S2();
+end;
+
 
 --testing
 ALTER PACKAGE PROJECT.PKG_S2_regiments COMPILE BODY;

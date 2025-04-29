@@ -292,4 +292,44 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         COMMIT;
     END bewijs_milestone_M4_S2;
 
+
+
+
+    PROCEDURE generateEvents(num_of_rows IN NUMBER) AS
+
+    BEGIN
+
+
+    END generateEvents;
+
+
+
+
+
+    PROCEDURE bewijs_milestone_M5_S2(
+        p_aantalrijenEvents IN NUMBER,
+        p_aantalrijenRegiments IN NUMBER,
+        p_aantalrijenUnits IN NUMBER,
+        p_aantalrijenDeployments IN NUMBER
+    ) IS
+        start_time TIMESTAMP;
+        end_time   TIMESTAMP;
+        duration   NUMBER;
+    BEGIN
+        start_time := CURRENT_TIMESTAMP;
+        -- generates hier
+
+        end_time := CURRENT_TIMESTAMP;
+
+        duration := PKG_SAMEN_regiments.TIMESTAMP_DIFF(end_time, start_time);
+
+        DBMS_OUTPUT.PUT_LINE('Duration: ' || duration);
+
+        --Hier komt nog dan insert voor procedure log (eerst de tabel aanmaken in create.sql)
+        --INSERT INTO PROCEDURE_LOG (PROCEDURE_NAME, PARAMETERS, ROWS_ADDED, DURATION)
+        --VALUES('bewijs_milestone_M5_S1/S2', '', p_aantalrijenEvents, p_aantalrijenRegiments, p_aantalrijenUnits, p_aantalrijenDeployments, duration);
+        --COMMIT;
+
+    END bewijs_milestone_M5_S2;
+
 END PKG_S2_regiments;
