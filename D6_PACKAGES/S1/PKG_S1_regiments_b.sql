@@ -392,7 +392,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
 
         -- Log the procedure execution
-        DBMS_OUTPUT.PUT_LINE('generateDeployments(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
+        DBMS_OUTPUT.PUT_LINE('generateRegion(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
     END generateRegion;
 
     FUNCTION generate_Location_name RETURN VARCHAR2 IS
@@ -454,7 +454,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
 
         -- Log the procedure execution
-        DBMS_OUTPUT.PUT_LINE('generateDeployments(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
+        DBMS_OUTPUT.PUT_LINE('generateLocation(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
     end generateLocation;
 
     FUNCTION generate_Kingdom_name RETURN VARCHAR2 IS
@@ -543,7 +543,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
 
         -- Log the procedure execution
-        DBMS_OUTPUT.PUT_LINE('generateDeployments(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
+        DBMS_OUTPUT.PUT_LINE('generateKingdoms(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
     END generateKingdoms;
 
 
@@ -633,30 +633,87 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
 
         -- Log the procedure execution
-        DBMS_OUTPUT.PUT_LINE('generateDeployments(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
+        DBMS_OUTPUT.PUT_LINE('generateBattles(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
     END generateBattles;
 
---     PROCEDURE generateBattle_Histories(num_of_rows IN NUMBER) AS
---         v_battle_id NUMBER;
---         v_regiment_id NUMBER;
---         v_region_id NUMBER;
---         v_battle_date DATE;
---
---         start_time TIMESTAMP;
---         end_time TIMESTAMP;
---         duration NUMBER;
---         v_count NUMBER;
---     BEGIN
---         Start timing
-    --start_time := CURRENT_TIMESTAMP;
---
-    -- End timing
---     end_time := CURRENT_TIMESTAMP;
---     duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
+    PROCEDURE generateBattle_Histories(num_of_rows IN NUMBER) AS
+        TYPE type_tab_battle_id IS TABLE OF battle.battle_id%TYPE;
+        TYPE type_tab_regiment_id IS TABLE OF regiment.regiment_id%TYPE;
+        TYPE type_tab_region_id IS TABLE OF region.region_id%TYPE;
+        TYPE type_map_established IS TABLE OF regiment.established_date%TYPE INDEX BY BINARY_INTEGER;
 
-    -- Log the procedure execution
---     DBMS_OUTPUT.PUT_LINE('generateDeployments(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
---     END generateBattle_Histories;
+        t_battle_ids   type_tab_battle_id;
+        t_regiment_ids type_tab_regiment_id;
+        t_region_ids   type_tab_region_id;
+
+        TYPE regiment_date_map IS TABLE OF regiment.established_date%TYPE INDEX BY PLS_INTEGER;
+        regiment_ids       type_tab_regiment_id;
+        regiment_dates     regiment_date_map;
+
+        v_battle_date     DATE;
+        v_established_date DATE;
+
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
+        v_count NUMBER := 0;
+    BEGIN
+        -- Start timing
+        start_time := CURRENT_TIMESTAMP;
+
+        -- Collect all battle IDs
+        SELECT battle_id BULK COLLECT INTO t_battle_ids FROM battle;
+
+        -- Bulk collect regiment IDs and their established_dates
+        SELECT regiment_id, established_date
+                BULK COLLECT INTO regiment_ids, regiment_dates
+        FROM regiment;
+
+        FOR i IN 1..t_battle_ids.COUNT
+            LOOP
+                -- Select 3 random regiment IDs
+                SELECT regiment_id BULK COLLECT INTO t_regiment_ids
+                FROM regiment
+                ORDER BY DBMS_RANDOM.VALUE()
+                    FETCH FIRST 3 ROWS ONLY;
+
+                -- Select 3 random region IDs
+                SELECT region_id BULK COLLECT INTO t_region_ids
+                FROM region
+                ORDER BY DBMS_RANDOM.VALUE()
+                    FETCH FIRST 3 ROWS ONLY;
+
+                FOR j IN 1..t_regiment_ids.COUNT
+                    LOOP
+                        -- Find established date from preloaded array
+                        FOR "index" IN 1..regiment_ids.COUNT LOOP
+                                IF regiment_ids("index") = t_regiment_ids(j) THEN
+                                    v_established_date := regiment_dates("index");
+                                    EXIT;
+                                END IF;
+                            END LOOP;
+
+                        FOR k IN 1..t_region_ids.COUNT
+                            LOOP
+                                v_battle_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(
+                                        v_established_date,
+                                        TO_DATE('1600-01-01', 'YYYY-MM-DD'));
+
+                                INSERT INTO battle_history
+                                VALUES (t_battle_ids(i), t_regiment_ids(j), t_region_ids(k), v_battle_date);
+
+                                v_count := v_count + 1;
+                            END LOOP;
+                    END LOOP;
+            END LOOP;
+
+        -- End timing
+        end_time := CURRENT_TIMESTAMP;
+        duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
+
+        DBMS_OUTPUT.PUT_LINE('generateBattle_Histories(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
+        COMMIT;
+    END generateBattle_Histories;
 
 
     PROCEDURE bewijs_milestone_M5_S1(
@@ -679,6 +736,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         generateKingdoms(p_aantalrijenKingdoms);
         PKG_S2_REGIMENTS.GENERATEREGIMENTS(p_aantalrijenRegiments);
         generateBattles(p_aantalrijenBattle);
+        generateBattle_Histories(p_aantalrijenbattle_history);
         end_time := CURRENT_TIMESTAMP;
 
         duration := PKG_SAMEN_regiments.TIMESTAMP_DIFF(end_time, start_time);
