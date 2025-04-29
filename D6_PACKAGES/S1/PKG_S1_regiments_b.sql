@@ -392,10 +392,10 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
                 'Stronghold', 'Citadel', 'Encampment', 'Haven', 'Refuge'
                                 );
         suffixes suffix_list := suffix_list(
-                'of Echoes', 'of Whispers', 'of Horizons', 'of Shadows', 'of the Unknown',
-                'of the Beyond', 'of the Depths', 'of the Heights', 'of the Veil', 'of the Abyss',
-                'of the Mist', 'of the Void', 'of the Realm', 'of the Passage', 'of the Shroud',
-                'of the Rift', 'of the Haven', 'of the Expanse', 'of the Edge', 'of the Obscure'
+                'Echoes', 'Whispers', 'Horizons', 'Shadows', 'Unknown',
+                'Beyond', 'Depths', 'Heights', 'Veil', 'Abyss',
+                'Mist', 'Void', 'Realm', 'Passage', 'Shroud',
+                'Rift', 'Haven', 'Expanse', 'Edge', 'Obscure'
                                 );
         selected_prefix VARCHAR2(100);
         selected_suffix VARCHAR2(100);
@@ -431,6 +431,156 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
 
     end generateLocation;
 
+    FUNCTION generate_Kingdom_name RETURN VARCHAR2 IS
+        TYPE prefix_list IS TABLE OF VARCHAR2(100);
+        TYPE suffix_list IS TABLE OF VARCHAR2(100);
+        prefixes prefix_list := prefix_list(
+                'Avalon', 'Golden', 'Crimson', 'Emerald', 'Shadow',
+                'Silver', 'Mystic', 'Radiant', 'Eternal', 'Ancient',
+                'Blazing', 'Frozen', 'Whispering', 'Shimmering', 'Sacred',
+                'Stormy', 'Verdant', 'Majestic', 'Celestial', 'Infernal',
+                'Glacial', 'Arid', 'Serene', 'Luminous', 'Obsidian',
+                'Twilight', 'Ethereal', 'Hidden', 'Dark', 'Bright',
+                'Flaming', 'Thundering', 'Silent', 'Roaring', 'Gilded',
+                'Vivid', 'Dusky', 'Brilliant', 'Hallowed', 'Fabled'
+                                );
+        suffixes suffix_list := suffix_list(
+                'Kingdom', 'Empire', 'Dynasty', 'Realm', 'Federation',
+                'Enclave', 'Dominion', 'Sultanate', 'Union'
+                                );
+        selected_prefix VARCHAR2(100);
+        selected_suffix VARCHAR2(100);
+    BEGIN
+        selected_prefix := prefixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT));
+        selected_suffix := suffixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, suffixes.COUNT));
+        RETURN selected_prefix || ' ' || selected_suffix;
+    END;
+
+    FUNCTION generate_capital_city RETURN VARCHAR2 IS
+        TYPE prefix_list IS TABLE OF VARCHAR2(100);
+        TYPE suffix_list IS TABLE OF VARCHAR2(100);
+        prefixes prefix_list := prefix_list(
+                'Kings', 'Raven', 'Iron', 'Storm', 'Bright',
+                'Winter', 'Dusk', 'Eagle', 'Frost', 'Sun',
+                'Shadow', 'Gold', 'Silver', 'Dragon', 'Thorn',
+                'Star', 'Moon', 'Crystal', 'Oak', 'Wind',
+                'Stone', 'High', 'Sea', 'Ashen', 'Glory',
+                'Ever', 'Dawn', 'Falcon', 'Blight', 'River',
+                'Mountain', 'Forest', 'Willow', 'Hollow'
+                                );
+        suffixes suffix_list := suffix_list(
+                'port', 'hold', 'haven', 'watch', 'water',
+                'gate', 'spire', 'crest', 'reach', 'mere',
+                'keep', 'fall', 'shade', 'cliff', 'heart',
+                'breeze', 'fort', 'peak', 'stone', 'grove',
+                'vale', 'ridge', 'field', 'bridge', 'harbor'
+                                );
+        selected_prefix VARCHAR2(100);
+        selected_suffix VARCHAR2(100);
+    BEGIN
+        selected_prefix := prefixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT));
+        selected_suffix := suffixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, suffixes.COUNT));
+        RETURN selected_prefix || selected_suffix;
+    END;
+
+
+    PROCEDURE generateKingdoms(num_of_rows IN NUMBER) AS
+        v_kingdom_name VARCHAR2(100);
+        v_ruler VARCHAR2(100);
+        v_capital_city VARCHAR2(100);
+        v_established_date DATE;
+        v_count NUMBER := 0;
+    BEGIN
+        FOR i IN 1 .. num_of_rows LOOP
+                v_kingdom_name := generate_Kingdom_name();
+                v_ruler := PKG_SAMEN_REGIMENTS.GENERATE_NAME();
+                v_capital_city := generate_Capital_city();
+                v_established_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(TO_DATE('950-01-01', 'YYYY-MM-DD'),TO_DATE('1299-12-31', 'YYYY-MM-DD'));
+
+                INSERT INTO Kingdom (kingdom_name, ruler, capital_city, established_date)
+                VALUES (v_kingdom_name, v_ruler, v_capital_city, v_established_date);
+
+                IF SQL%ROWCOUNT = 1 THEN
+                    v_count := v_count + 1;
+                END IF;
+            END LOOP;
+    END generateKingdoms;
+
+
+    FUNCTION generate_Battle_name RETURN VARCHAR2 IS
+        TYPE kingdom_name_list IS TABLE OF Kingdom.kingdom_name%TYPE;
+        TYPE location_name_list IS TABLE OF Location.location_name%TYPE;
+
+        t_kingdom_names kingdom_name_list;
+        t_location_names location_name_list;
+
+        v_battle_name VARCHAR2(200);
+        v_prefix VARCHAR2(50);
+        v_suffix VARCHAR2(100);
+    BEGIN
+        SELECT kingdom_name BULK COLLECT INTO t_kingdom_names FROM Kingdom;
+
+        SELECT location_name BULK COLLECT INTO t_location_names FROM Location;
+
+        -- 1/2 Change for a capital siege or a location battle
+        IF PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 2) = 1 THEN
+            -- Generate a siege name
+            v_prefix := 'Siege of';
+            v_suffix := t_kingdom_names(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_kingdom_names.COUNT));
+        ELSE
+            -- Generate a battle/skirmish/ambush name
+            v_prefix := CASE PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 3)
+                            WHEN 1 THEN 'Battle for'
+                            WHEN 2 THEN 'Skirmish at'
+                            WHEN 3 THEN 'Ambush near'
+                END;
+            v_suffix := t_location_names(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_location_names.COUNT));
+        END IF;
+
+        v_battle_name := v_prefix || ' ' || v_suffix;
+
+        RETURN v_battle_name;
+    END;
+
+    FUNCTION generate_Battle_result RETURN VARCHAR2 IS
+        TYPE result_list IS TABLE OF VARCHAR2(100);
+        results result_list := result_list(
+                'Victory', 'Defeat', 'Stalemate', 'Ambush', 'Retreat'
+                               );
+        selected_result VARCHAR2(100);
+    BEGIN
+        selected_result := results(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, results.COUNT));
+        RETURN selected_result;
+    END;
+
+    PROCEDURE generateBattles(num_of_rows IN NUMBER) AS
+        TYPE type_location_id IS TABLE OF LOCATION.LOCATION_ID%TYPE;
+        t_location_ids type_location_id;
+
+        v_battle_name VARCHAR2(100);
+        v_battle_result VARCHAR2(100);
+        v_battle_casualties NUMBER;
+        v_location_id_fk NUMBER;
+        v_count NUMBER := 0;
+    BEGIN
+        SELECT LOCATION_ID BULK COLLECT INTO t_location_ids FROM LOCATION;
+
+        FOR i IN 1 .. num_of_rows LOOP
+            v_battle_name := generate_Battle_name();
+            v_battle_result := generate_Battle_result();
+            v_battle_casualties := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(500, 80000);
+
+            v_location_id_fk := t_location_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_location_ids.COUNT));
+
+
+            INSERT INTO Battle (battle_name, battle_winner, battle_casualties, location_id)
+            VALUES (v_battle_name, v_battle_result, v_battle_casualties, v_location_id_fk);
+
+            IF SQL%ROWCOUNT = 1 THEN
+                v_count := v_count + 1;
+            END IF;
+        END LOOP;
+    END generateBattles;
 
 
     PROCEDURE bewijs_milestone_M5_S1(
@@ -450,6 +600,8 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         -- generates hier
         generateRegion(p_aantalrijenRegions);
         generateLocation(p_aantalrijenLocations);
+        generateKingdoms(p_aantalrijenKingdoms);
+        generateBattles(p_aantalrijenBattle);
         end_time := CURRENT_TIMESTAMP;
 
         duration := PKG_SAMEN_regiments.TIMESTAMP_DIFF(end_time, start_time);
@@ -466,16 +618,5 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
 
 
 
-    PROCEDURE test_generate(
-        p_aantalrijenRegions IN NUMBER,
-        p_aantalrijenLocations IN NUMBER,
-        p_aantalrijenBattle IN NUMBER,
-        p_aantalrijenKingdoms IN NUMBER,
-        p_aantalrijenBattle_history IN NUMBER
-    ) AS
-    BEGIN
-        generateRegion(p_aantalrijenRegions);
-        generateLocation(p_aantalrijenLocations);
-    END test_generate;
 END PKG_S1_regiments;
 
