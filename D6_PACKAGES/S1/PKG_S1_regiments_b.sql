@@ -582,6 +582,16 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         END LOOP;
     END generateBattles;
 
+--     PROCEDURE generateBattle_Histories(num_of_rows IN NUMBER) AS
+--         v_battle_id NUMBER;
+--         v_regiment_id NUMBER;
+--         v_region_id NUMBER;
+--         v_battle_date DATE;
+--
+--     BEGIN
+--
+--     END generateBattle_Histories;
+
 
     PROCEDURE bewijs_milestone_M5_S1(
         p_aantalrijenBattle IN NUMBER,
@@ -601,6 +611,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         generateRegion(p_aantalrijenRegions);
         generateLocation(p_aantalrijenLocations);
         generateKingdoms(p_aantalrijenKingdoms);
+        PKG_S2_REGIMENTS.GENERATEREGIMENTS(p_aantalrijenRegiments);
         generateBattles(p_aantalrijenBattle);
         end_time := CURRENT_TIMESTAMP;
 
