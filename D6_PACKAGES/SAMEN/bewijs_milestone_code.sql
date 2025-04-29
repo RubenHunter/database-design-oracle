@@ -57,10 +57,12 @@ end;
 /
 
 BEGIN
-    PKG_S1_REGIMENTS.EMPTY_TABLES_S1();
-    PKG_S2_REGIMENTS.EMPTY_TABLES_S2();
+    --PKG_S1_REGIMENTS.EMPTY_TABLES_S1();
+    --PKG_S2_REGIMENTS.EMPTY_TABLES_S2();
    -- PKG_S2_REGIMENTS.TEST123(2);
     -- Werkt niet omdat kingdom leeg is, als ik 5,0,5,5 doe werkt het wel (25 rows units for 5 rows of regiments).
-    PKG_S2_REGIMENTS.BEWIJS_MILESTONE_M5_S2(5,5,5,5);
+    PKG_S2_REGIMENTS.BEWIJS_MILESTONE_M5_S2(30,25,30,60);
+    COMMIT;
 END;
 /
+SELECT * FROM DEPLOYMENT;

@@ -17,14 +17,17 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
         random_days NUMBER;
         random_date DATE;
     BEGIN
-        SELECT end_date - start_date INTO days_difference FROM DUAL;
+        -- Calculate the difference in days directly
+        days_difference := end_date - start_date;
 
+        -- Generate a random number of days within the range
         random_days := generate_random_number(0, days_difference);
+
+        -- Add the random number of days to the start date
         random_date := start_date + random_days;
 
         RETURN random_date;
     END;
-
 
     FUNCTION timestamp_diff(a timestamp, b timestamp)
         RETURN NUMBER IS

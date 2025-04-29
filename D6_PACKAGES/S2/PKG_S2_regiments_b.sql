@@ -324,7 +324,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
             END IF;
         ELSIF selected_position = 'Mountain Pass' THEN
             IF PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 2) = 1 THEN
-                selected_secondary_prefix := secondary_prefixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT));
+                selected_secondary_prefix := secondary_prefixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, secondary_prefixes.COUNT));
                 selected_position := selected_prefix || ' ' || selected_position;
             END IF;
         END IF;
@@ -719,11 +719,12 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         DBMS_OUTPUT.PUT_LINE('generateUnits(' || num_of_rows || ') generated ' || v_count || ' rows.');
     END generateUnits;
 
+
 -- DEPLOYMENT TABLE GENERATES
 
     FUNCTION generate_supply_status RETURN VARCHAR2 IS
         TYPE supply_status_list IS TABLE OF VARCHAR2(100);
-        supply_statuses supply_status_list := supply_status_list('Adequate', 'Low', 'Critical');
+        supply_statuses supply_status_list := supply_status_list('Adequate', 'Low', 'Critical', 'High', 'Sufficient', 'Insufficient', 'Abundant', 'Scarce', 'Depleted', 'Excessive');
         selected_supply_status VARCHAR2(255);
     BEGIN
         selected_supply_status := supply_statuses(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, supply_statuses.COUNT));
@@ -731,7 +732,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
     END generate_supply_status;
     FUNCTION generate_deployment_outcome RETURN VARCHAR2 IS
         TYPE deployment_outcome_list IS TABLE OF VARCHAR2(100);
-        deployment_outcomes deployment_outcome_list := deployment_outcome_list('Victory', 'Defeat', 'Draw');
+        deployment_outcomes deployment_outcome_list := deployment_outcome_list('Victory', 'Defeat', 'Draw', 'Retreat', 'Success', 'Failure', 'Stalemate', 'Surrender', 'Capture', 'Evacuation');
         selected_deployment_outcome VARCHAR2(255);
     BEGIN
         selected_deployment_outcome := deployment_outcomes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, deployment_outcomes.COUNT));
@@ -769,38 +770,57 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
 
         -- Loop through each unit in the array
         FOR i IN 1 .. unit_array.COUNT LOOP
+                --DBMS_OUTPUT.PUT_LINE('I: ' || i);
                 -- Generate the specified number of deployments for the current unit
                 FOR j IN 1 .. num_of_rows_per_unit LOOP
-                        -- Generate random deployment data
-                        v_event_type_id := lookup_event_type(generate_Event_type_name());
-                        /*TODO: find diff way to lookup event type and location*/
-                        -- Check if the event type ID is NULL
-                        IF v_event_type_id IS NOT NULL THEN
-                            v_location_id := lookup_location('Excalibur Fields'); -- Example location, replace as needed
+                        --DBMS_OUTPUT.PUT_LINE('J: ' || j);
+                        -- Initialize variables
+                        v_event_type_id := NULL;
+                        v_location_id := NULL;
 
-                            v_start_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(TO_DATE('1300-01-01', 'YYYY-MM-DD'), TO_DATE('1500-12-31', 'YYYY-MM-DD'));
-                            v_end_date := v_start_date + PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 365);
-                            /*TODO: make it so end date could be empty*/
-                            v_casualties := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(0, 100);
-                            v_supply_status := generate_supply_status();
-                            v_deployment_outcome := generate_deployment_outcome();
-                            /*
-                             TODO: check if end date is empty deployoutcome should be empty.
-                             */
+                        -- Loop to find a valid event type ID
 
-                            -- Insert the deployment into the Deployment table
-                            INSERT INTO Deployment (
-                                event_type_id, unit_id, start_date, end_date, casualties, supply_status, deployment_outcome, location_id
-                            ) VALUES (
-                                         v_event_type_id, unit_array(i).unit_id, v_start_date, v_end_date, v_casualties, v_supply_status, v_deployment_outcome, v_location_id
-                                     );
+                        v_event_type_id := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 5);
+                        --DBMS_OUTPUT.PUT_LINE('EVENT ID: ' || v_event_type_id);
 
-                            -- Increment the total rows counter
-                            v_total_rows := v_total_rows + 1;
+                        -- Loop to find a valid location ID
+
+                        v_location_id := lookup_location('Excalibur Fields');
+                        --DBMS_OUTPUT.PUT_LINE('Location ID: ' || v_location_id);
+
+
+                        LOOP
+                            v_start_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(TO_DATE('1350-01-01', 'YYYY-MM-DD'), TO_DATE('1680-12-31', 'YYYY-MM-DD'));
+                            --DBMS_OUTPUT.PUT_LINE('start date : ' || TO_CHAR(v_start_date, 'DD/MM/YYYY')); -- Ensure proper format for debugging
+                            --DBMS_OUTPUT.PUT_LINE('unit birth date : ' || TO_CHAR(unit_array(i).unit_birth_date, 'DD/MM/YYYY')); -- Debugging
+
+                            -- Ensure start_date is after unit_birth_date
+                            IF v_start_date > unit_array(i).unit_birth_date THEN
+                                --DBMS_OUTPUT.PUT_LINE('condition met ;' || TO_CHAR(v_start_date, 'DD/MM/YYYY'));
+                                EXIT; -- Exit the loop if the condition is met
+                            END IF;
+                        END LOOP;
+                        -- 5% chance for `v_end_date` to be NULL
+                        IF PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 100) <= 5 THEN
+                            v_end_date := NULL;
+                            v_deployment_outcome := NULL; -- Ensure outcome is NULL if end date is NULL
                         ELSE
-                            -- Log or handle the case where the event type does not exist
-                            DBMS_OUTPUT.PUT_LINE('Event type does not exist for generated name.');
+                            v_end_date := v_start_date + PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 365);
+                            v_deployment_outcome := generate_deployment_outcome();
                         END IF;
+
+                        v_casualties := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(0, 100);
+                        v_supply_status := generate_supply_status();
+
+                        -- Insert the deployment into the Deployment table
+                        INSERT INTO Deployment (
+                            event_type_id, unit_id, start_date, end_date, casualties, supply_status, deployment_outcome, location_id
+                        ) VALUES (
+                                     v_event_type_id, unit_array(i).unit_id, v_start_date, v_end_date, v_casualties, v_supply_status, v_deployment_outcome, v_location_id
+                                 );
+
+                        -- Increment the total rows counter
+                        v_total_rows := v_total_rows + 1;
                     END LOOP;
             END LOOP;
 
@@ -827,6 +847,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         generateEvents(p_aantalrijenEvents);
         generateRegiments(p_aantalrijenRegiments);
         generateUnits(p_aantalrijenUnits);
+        generateDeployments(p_aantalrijenDeployments);
         end_time := CURRENT_TIMESTAMP;
 
         duration := PKG_SAMEN_regiments.TIMESTAMP_DIFF(end_time, start_time);
