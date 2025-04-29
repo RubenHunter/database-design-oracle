@@ -8,6 +8,7 @@ CREATE OR REPLACE PACKAGE PKG_S1_regiments AS
         p_aantalrijenBattle IN NUMBER,
         p_aantalrijenRegiments IN NUMBER,
         p_aantalrijenRegions IN NUMBER,
+        p_aantalrijenLocations IN NUMBER,
         p_aantalrijenKingdoms IN NUMBER,
         p_aantalrijenbattle_history IN NUMBER
         --etc
