@@ -65,6 +65,57 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
         RETURN selected_first_name || ' ' || selected_last_name;
     END generate_name;
 
+    -- Function to generate regiment name
+    FUNCTION generate_regiment_name RETURN VARCHAR2 IS
+        -- Declare local types
+        TYPE prefix_list IS TABLE OF VARCHAR2(100);
+        TYPE name_list IS TABLE OF VARCHAR2(100);
+
+        -- Lists for prefixes and regiment names
+        prefixes prefix_list := prefix_list(
+                'Black', 'Golden', 'Iron', 'Royal', 'Crimson', 'Silver', 'Emerald', 'Sapphire',
+                'Shadow', 'Storm', 'Fire', 'Frost', 'Thunder', 'Scarlet', 'Azure', 'Obsidian', 'Ivory', 'Verdant'
+                                );
+
+        names name_list := name_list(
+                'Wolves', 'Eagles', 'Bungaloos', 'Legion', 'Brigade', 'Royal Guard', 'Sentinels',
+                'Lancers', 'Archers', 'Cannoneers', 'Knights', 'Shields', 'Riders', 'Paladins', 'Hawks', 'Dragons'
+                           );
+
+        -- Variables for the generated name
+        regiment_number NUMBER;
+        ordinal_suffix VARCHAR2(5);
+        selected_prefix VARCHAR2(100);
+        selected_name VARCHAR2(100);
+        full_name VARCHAR2(255);
+    BEGIN
+        -- Generate a random regiment number between 1 and 999
+        regiment_number := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 99);
+        ordinal_suffix := PROJECT.PKG_S2_REGIMENTS.get_ordinal_suffix(regiment_number);
+
+        -- Select a random prefix and name
+        selected_prefix := prefixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT));
+        selected_name := names(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, names.COUNT));
+
+        -- Combine the components
+        IF PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 10) = 1 THEN
+            -- 10% chance to generate a name with only two components
+            full_name := TO_CHAR(regiment_number) || ordinal_suffix || ' ' || selected_name;
+        ELSE
+            -- Default: Combine all three components
+            full_name := TO_CHAR(regiment_number) || ordinal_suffix || ' ' || selected_prefix;
+
+            -- 10% chance to insert "Cross" between prefix and name
+            IF PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 10) = 1 THEN
+                full_name := full_name || ' Cross';
+            END IF;
+
+            full_name := full_name || ' ' || selected_name;
+        END IF;
+
+        RETURN full_name;
+    END generate_regiment_name;
+
     FUNCTION timestamp_diff(a timestamp, b timestamp)
         RETURN NUMBER IS
     BEGIN
@@ -86,6 +137,10 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
         v_random_region_name VARCHAR2(100);
         v_random_landscape_type VARCHAR2(100);
         v_random_location_name VARCHAR2(100);
+        v_random_kingdom_name VARCHAR2(100);
+        v_random_capital_city VARCHAR2(100);
+        v_random_battle_name VARCHAR2(100);
+        v_random_battle_result VARCHAR2(100);
 
         -- S2
         -- random event functions
@@ -109,14 +164,16 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
 
     BEGIN
         -- SAMEN
+        DBMS_OUTPUT.PUT_LINE('SAMEN');
         v_random_number := generate_random_number(1, 10);
         DBMS_OUTPUT.PUT_LINE('Willekeurig getal tussen 1 en 10: ' || v_random_number);
         v_random_date := generate_random_date(TO_DATE('01-01-1670', 'DD-MM-YYYY'), TO_DATE('31-12-1670', 'DD-MM-YYYY'));
-        DBMS_OUTPUT.PUT_LINE('Willekeurige datum in 1670: ' || v_random_date);
+        DBMS_OUTPUT.PUT_LINE('Willekeurige datum in 1670: ' || TO_CHAR(v_random_date, 'DD-MM-YYYY'));
         v_random_name := generate_name();
         DBMS_OUTPUT.PUT_LINE('Willekeurige naam: ' || v_random_name);
 
         -- S1
+        DBMS_OUTPUT.PUT_LINE('S1');
         -- random region functions
         v_random_region_name := PKG_S1_REGIMENTS.GENERATE_REGION_NAME();
         DBMS_OUTPUT.PUT_LINE('Willekeurige regio naam: ' || v_random_region_name);
@@ -126,10 +183,19 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
         v_random_location_name := PKG_S1_REGIMENTS.GENERATE_LOCATION_NAME();
         DBMS_OUTPUT.PUT_LINE('Willekeurige locatie naam: ' || v_random_location_name);
         -- random kingdom functions
-
+        v_random_kingdom_name := PKG_S1_REGIMENTS.GENERATE_KINGDOM_NAME();
+        DBMS_OUTPUT.PUT_LINE('Willekeurige koninkrijk naam: ' || v_random_kingdom_name);
+        v_random_capital_city := PKG_S1_REGIMENTS.GENERATE_CAPITAL_CITY();
+        DBMS_OUTPUT.PUT_LINE('Willekeurige hoofdstad: ' || v_random_capital_city);
+        -- random battle functions
+        v_random_battle_name := PKG_S1_REGIMENTS.GENERATE_BATTLE_NAME();
+        DBMS_OUTPUT.PUT_LINE('Willekeurige veldslag naam: ' || v_random_battle_name);
+        v_random_battle_result := PKG_S1_REGIMENTS.GENERATE_BATTLE_RESULT();
+        DBMS_OUTPUT.PUT_LINE('Willekeurige veldslag resultaat: ' || v_random_battle_result);
 
 
         -- S2
+        DBMS_OUTPUT.PUT_LINE('S2');
         -- random event functions
         v_random_event_type_name := PKG_S2_REGIMENTS.GENERATE_EVENT_TYPE_NAME();
         DBMS_OUTPUT.PUT_LINE('Willekeurige event type naam: ' || v_random_event_type_name);
@@ -146,7 +212,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
         -- random regiment functions
         v_random_ordinal_suffix := PKG_S2_REGIMENTS.GET_ORDINAL_SUFFIX(v_random_number);
         DBMS_OUTPUT.PUT_LINE('Willekeurige ordinale suffix: ' || v_random_ordinal_suffix || ' van ' || v_random_number);
-        v_random_regiment_name := PKG_S2_REGIMENTS.GENERATE_REGIMENT_NAME();
+        v_random_regiment_name := GENERATE_REGIMENT_NAME();
         DBMS_OUTPUT.PUT_LINE('Willekeurige regiment naam: ' || v_random_regiment_name);
         v_random_regiment_role := PKG_S2_REGIMENTS.GENERATE_REGIMENT_ROLE();
         DBMS_OUTPUT.PUT_LINE('Willekeurige regiment rol: ' || v_random_regiment_role);

@@ -387,7 +387,12 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         v_weather_conditions VARCHAR2(100);
         v_tactical_objective VARCHAR2(100);
         v_count     NUMBER := 0;  -- Variable to track the number of rows inserted
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
     BEGIN
+        -- Start timing
+        start_time := CURRENT_TIMESTAMP;
         FOR i IN 1 .. num_of_rows LOOP
             v_event_type_name := generate_Event_Type_name();
             v_starting_position := generate_Event_starting_position();
@@ -405,9 +410,11 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
             END IF;
         END LOOP;
         COMMIT;  -- Commit the transaction
-
+        -- End timing
+        end_time := CURRENT_TIMESTAMP;
+        duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
         -- Log the number of rows inserted
-        DBMS_OUTPUT.PUT_LINE('generateEvents(' || num_of_rows || ') generated ' || v_count || ' rows.');
+        DBMS_OUTPUT.PUT_LINE('generateEvents(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
     END generateEvents;
 
 -- REGIMENT TABLE GENERATES
@@ -505,7 +512,12 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         v_established_date DATE;
         v_kingdom_id NUMBER;
         v_count NUMBER := 0;  -- Variable to track the number of rows inserted
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
     BEGIN
+        -- Start timing
+        start_time := CURRENT_TIMESTAMP;
         SELECT KINGDOM_ID BULK COLLECT INTO t_kingdom_ids FROM KINGDOM;
         FOR i IN 1 .. num_of_rows LOOP
             v_regiment_name := generate_regiment_name();
@@ -523,9 +535,11 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
             END IF;
         END LOOP;
         COMMIT;  -- Commit the transaction
-
+        -- End timing
+        end_time := CURRENT_TIMESTAMP;
+        duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
         -- Log the number of rows inserted
-        DBMS_OUTPUT.PUT_LINE('generateRegiments(' || num_of_rows || ') generated ' || v_count || ' rows.');
+        DBMS_OUTPUT.PUT_LINE('generateRegiments(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
 
     END generateRegiments;
 
@@ -640,7 +654,13 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         v_regiment_name VARCHAR2(100);
         v_established_date DATE;
         v_count NUMBER := 0; -- Counter for rows inserted
+
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
     BEGIN
+        -- Start timing
+        start_time := CURRENT_TIMESTAMP;
         -- Open the cursor
         OPEN regiment_cursor;
 
@@ -684,9 +704,11 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
 
         -- Commit the transaction
         COMMIT;
-
+        -- End timing
+        end_time := CURRENT_TIMESTAMP;
+        duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
         -- Log the number of rows inserted
-        DBMS_OUTPUT.PUT_LINE('generateUnits(' || num_of_rows || ') generated ' || v_count || ' rows.');
+        DBMS_OUTPUT.PUT_LINE('generateUnits(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
     END generateUnits;
 
 
@@ -834,7 +856,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         --VALUES('bewijs_milestone_M5_S1/S2', '', p_aantalrijenEvents, p_aantalrijenRegiments, p_aantalrijenUnits, p_aantalrijenDeployments, duration);
         --COMMIT;
         v_affected_rows := (p_aantalrijenEvents + p_aantalrijenRegiments + (p_aantalrijenRegiments * p_aantalrijenUnits) + ((p_aantalrijenRegiments * p_aantalrijenUnits) * p_aantalrijenDeployments));
-        DBMS_OUTPUT.PUT_LINE('Total rows affected: ' || v_affected_rows);
+        --DBMS_OUTPUT.PUT_LINE('Total rows affected: ' || v_affected_rows);
         INSERT INTO PROCEDURE_LOG (PROCEDURE_NAME, PARAMETERS, ROWS_ADDED, DURATION)
         VALUES ('bewijs_milestone_M5_S2',
                 'nun_Events=' || p_aantalrijenEvents || ', num_Regiments=' || p_aantalrijenRegiments || ', num_Units=' || p_aantalrijenUnits ||

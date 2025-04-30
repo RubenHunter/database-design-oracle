@@ -21,6 +21,9 @@ CREATE OR REPLACE PACKAGE PKG_S1_regiments AS
     FUNCTION generate_Region_name RETURN VARCHAR2;
     FUNCTION generate_Landscape_type RETURN VARCHAR2;
     FUNCTION generate_Location_name RETURN VARCHAR2;
-
+    FUNCTION generate_Kingdom_name RETURN VARCHAR2;
+    FUNCTION generate_capital_city RETURN VARCHAR2;
+    FUNCTION generate_Battle_name RETURN VARCHAR2;
+    FUNCTION generate_Battle_result RETURN VARCHAR2;
 
 END PKG_S1_regiments;
