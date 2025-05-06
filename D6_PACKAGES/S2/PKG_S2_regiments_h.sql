@@ -6,11 +6,19 @@ CREATE OR REPLACE PACKAGE PKG_S2_regiments AS
     PROCEDURE bewijs_milestone_M4_S2;
     PROCEDURE test123(test IN NUMBER);
     PROCEDURE generateRegiments(num_of_rows IN NUMBER);
+
     PROCEDURE bewijs_milestone_M5_S2(
         p_aantalrijenEvents IN NUMBER,
         p_aantalrijenRegiments IN NUMBER,
         p_aantalrijenUnits IN NUMBER,
         p_aantalrijenDeployments IN NUMBER
+    );
+    PROCEDURE bewijs_milestone_6_S2(
+        p_aantalrijenEvents IN NUMBER,
+        p_aantalrijenRegiments IN NUMBER,
+        p_aantalrijenUnits IN NUMBER,
+        p_aantalrijenDeployments IN NUMBER,
+        p_mode IN VARCHAR2
     );
 --     -- Add procedures
 --     PROCEDURE add_regiment(
