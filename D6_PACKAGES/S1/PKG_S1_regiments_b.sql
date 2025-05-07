@@ -35,6 +35,11 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         EXECUTE IMMEDIATE 'ALTER TABLE Battle_history ENABLE CONSTRAINT BATTLE_BATTLE_HISTORY_FK';
         EXECUTE IMMEDIATE 'ALTER TABLE Battle_history ENABLE CONSTRAINT REGION_BATTLE_HISTORY_FK';
         EXECUTE IMMEDIATE 'ALTER TABLE Battle_history ENABLE CONSTRAINT REGIMENT_BATTLE_HISTORY_FK';
+
+
+        g_used_region_name_combos.DELETE;
+        g_used_kingdom_name_combos.DELETE;
+        g_used_capital_city_name_combos.DELETE;
     END empty_tables_s1;
 
 
@@ -313,7 +318,12 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         COMMIT;
         END bewijs_milestone_M4_S1;
 
+
+
     -- Data generation functions
+
+--     TYPE t_used_region_name_combos IS TABLE OF BOOLEAN INDEX BY VARCHAR2(200);
+--     g_used_region_name_combos t_used_region_name_combos;
 
 
     FUNCTION generate_Region_name RETURN VARCHAR2 IS
@@ -325,22 +335,53 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
                 'Mystic', 'Eternal', 'Ancient', 'Sacred', 'Hidden',
                 'Stormy', 'Blazing', 'Whispering', 'Shimmering', 'Radiant',
                 'Dark', 'Bright', 'Lush', 'Verdant', 'Majestic',
-                'Celestial', 'Infernal', 'Glacial', 'Arid', 'Serene'
+                'Celestial', 'Infernal', 'Glacial', 'Arid', 'Serene',
+                'Ironwood', 'Obsidian', 'Sapphire', 'Thunder', 'Hollow',
+                'Celadon', 'Ember', 'Duskwind', 'Bramble', 'Ashen',
+                'Quartz', 'Runestone', 'Wildheart', 'Dreadmoor', 'Winterborne',
+                'Starfall', 'Dreaming', 'Wolfshade', 'Deepveil', 'Snowveil',
+                'Thornspire', 'Cinder', 'Grimhollow', 'Moonlit', 'Dawnsreach',
+                'Skystone', 'Fallow', 'Ironvale', 'Ghostpine', 'Redleaf',
+                'Azure', 'Starborne', 'Frostfire', 'Stormwatch', 'Sunshadow', 'Nightshade'
                                 );
         suffixes suffix_list := suffix_list(
                 'Plains', 'Fjords', 'Forest', 'Dunes', 'Steppes',
-                'Valley', 'Hills', 'Peaks', 'Canyon', 'Ridge',
+                'Valley', 'Hills', 'Peaks', 'Canyon',
                 'Marsh', 'Swamp', 'Lagoon', 'Bay', 'Coast',
                 'Plateau', 'Desert', 'Tundra', 'Savanna', 'Jungle',
                 'Wasteland', 'Oasis', 'Cliffs', 'Islands', 'Meadows',
-                'Glade', 'Thicket', 'Gorge', 'Heights', 'Basin'
+                'Glade', 'Thicket', 'Gorge', 'Heights', 'Basin',
+                'Reaches', 'Expanse', 'Barrens', 'Bluffs',
+                'Ravine', 'Fen', 'Crag', 'Verge', 'Wilds',
+                'Breaks', 'Range', 'Shoals', 'Mire', 'Pass',
+                'Flatlands', 'Veldt', 'Depths', 'Chasm',
+                'Shardlands', 'Thorns', 'Driftlands', 'Grove', 'Vale',
+                'Runnel', 'Promontory', 'Spires', 'Tarns', 'Scar',
+                'Pinnacle', 'Summit', 'Cove', 'Glen', 'Arc',
+                'Sanctuary', 'Hollow', 'Crest', 'Ridge', 'Hearth',
+                'Blaze', 'Horizon', 'Apex', 'Eclipse',
+                'Cascade', 'Haven', 'Beacon', 'Frontier', 'Vista'
                                 );
-        selected_prefix VARCHAR2(100);
-        selected_suffix VARCHAR2(100);
+        selected_prefix_id NUMBER;
+        selected_suffix_id NUMBER;
+        combination_key VARCHAR2(200);
     BEGIN
-        selected_prefix := prefixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT));
-        selected_suffix := suffixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, suffixes.COUNT));
-        RETURN selected_prefix || ' ' || selected_suffix;
+        LOOP
+            selected_prefix_id := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT);
+            selected_suffix_id := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, suffixes.COUNT);
+
+            combination_key := TO_CHAR(selected_prefix_id) || '-' || TO_CHAR(selected_suffix_id);
+
+            IF g_used_region_name_combos.EXISTS(combination_key) THEN
+                -- If the combination is used, retry
+                CONTINUE;
+            ELSE
+                -- If the combination is unique, add it to the list and return the name
+                g_used_region_name_combos(combination_key) := TRUE;
+                RETURN prefixes(selected_prefix_id) || ' ' || suffixes(selected_suffix_id);
+            END IF;
+
+        end loop;
     END;
 
     FUNCTION generate_Landscape_type RETURN VARCHAR2 IS
@@ -373,7 +414,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
 
         FOR i IN 1 .. num_of_rows LOOP
             v_region_name := generate_Region_name();
-            v_population := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(2000, 100000);
+            v_population := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(MIN_REGION_POPULATION, MAX_REGION_POPULATION);
             v_landscape_type := generate_Landscape_type();
 
             INSERT INTO REGION (REGION_NAME, POPULATION, LANDSCAPE_TYPE)
@@ -394,6 +435,8 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         -- Log the procedure execution
         DBMS_OUTPUT.PUT_LINE('generateRegion(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
     END generateRegion;
+
+
 
     FUNCTION generate_Location_name RETURN VARCHAR2 IS
         TYPE prefix_list IS TABLE OF VARCHAR2(100);
@@ -460,6 +503,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
     FUNCTION generate_Kingdom_name RETURN VARCHAR2 IS
         TYPE prefix_list IS TABLE OF VARCHAR2(100);
         TYPE suffix_list IS TABLE OF VARCHAR2(100);
+        TYPE suffix_modifier_list IS TABLE OF VARCHAR2(100);
         prefixes prefix_list := prefix_list(
                 'Avalon', 'Golden', 'Crimson', 'Emerald', 'Shadow',
                 'Silver', 'Mystic', 'Radiant', 'Eternal', 'Ancient',
@@ -474,12 +518,37 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
                 'Kingdom', 'Empire', 'Dynasty', 'Realm', 'Federation',
                 'Enclave', 'Dominion', 'Sultanate', 'Union'
                                 );
-        selected_prefix VARCHAR2(100);
-        selected_suffix VARCHAR2(100);
+        suffix_modifiers suffix_modifier_list := suffix_modifier_list(
+                'Ash', 'Frost', 'Twilight', 'Flame', 'Stars', 'Thorns',
+                'Storms', 'Winds', 'Echoes', 'Shadows', 'Hearts', 'Waves',
+                'the North', 'the East', 'the South', 'the West',
+                'the Rising Sun', 'the Setting Sun', 'the Storm',
+                'the Shadows', 'the Dawn', 'the Dusk',
+                'the Flame', 'the Frost', 'the Wilds',
+                'the Depths', 'the Heights'
+                                );
+        selected_prefix_id NUMBER;
+        selected_suffix_id NUMBER;
+        selected_suffix_modifier_id NUMBER;
+        combination_key VARCHAR2(200);
     BEGIN
-        selected_prefix := prefixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT));
-        selected_suffix := suffixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, suffixes.COUNT));
-        RETURN selected_prefix || ' ' || selected_suffix;
+        LOOP
+            selected_prefix_id := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT);
+            selected_suffix_id := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, suffixes.COUNT);
+            selected_suffix_modifier_id := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, suffix_modifiers.COUNT);
+
+            combination_key := TO_CHAR(selected_prefix_id) || '-' || TO_CHAR(selected_suffix_id) || '-' || TO_CHAR(selected_suffix_modifier_id);
+
+            IF g_used_kingdom_name_combos.EXISTS(combination_key) THEN
+                -- If the combination is used, retry
+                CONTINUE;
+            ELSE
+                -- If the combination is unique, add it to the list and return the name
+                g_used_kingdom_name_combos(combination_key) := TRUE;
+                RETURN prefixes(selected_prefix_id) || ' ' || suffixes(selected_suffix_id) || ' of ' || suffix_modifiers(selected_suffix_modifier_id);
+            END IF;
+        end loop;
+
     END;
 
     FUNCTION generate_capital_city RETURN VARCHAR2 IS
@@ -492,21 +561,48 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
                 'Star', 'Moon', 'Crystal', 'Oak', 'Wind',
                 'Stone', 'High', 'Sea', 'Ashen', 'Glory',
                 'Ever', 'Dawn', 'Falcon', 'Blight', 'River',
-                'Mountain', 'Forest', 'Willow', 'Hollow'
+                'Mountain', 'Forest', 'Willow', 'Hallowed',
+                'Flame', 'Marble', 'Silent', 'Wolf', 'Azure',
+                'Cinder', 'Mist', 'Deep', 'Ash', 'Granite',
+                'Drift', 'Ironwood', 'Brightwater', 'Swift', 'Night',
+                'Ember', 'Ice', 'Glow', 'Wraith', 'Howl',
+                'Quill', 'Snow', 'Whale', 'Lion', 'Vulture',
+                'Vale', 'Crown', 'Tranquil', 'Ghost', 'Tide'
                                 );
         suffixes suffix_list := suffix_list(
                 'port', 'hold', 'haven', 'watch', 'water',
                 'gate', 'spire', 'crest', 'reach', 'mere',
                 'keep', 'fall', 'shade', 'cliff', 'heart',
                 'breeze', 'fort', 'peak', 'stone', 'grove',
-                'vale', 'ridge', 'field', 'bridge', 'harbor'
+                'vale', 'ridge', 'field', 'bridge', 'harbor',
+                'bay', 'deep', 'moor', 'view', 'arch',
+                'rise', 'forge', 'well', 'glow', 'crag',
+                'den', 'fen', 'bluff', 'path', 'glade',
+                'hollow', 'strand', 'range', 'vault', 'circle',
+                'spirelight', 'reachhold', 'moorwatch', 'run', 'shore',
+                'shard', 'grip', 'mark', 'veil', 'edge',
+                'grovewatch', 'light', 'cairn', 'pinn', 'cove'
                                 );
-        selected_prefix VARCHAR2(100);
-        selected_suffix VARCHAR2(100);
+        selected_prefix_id NUMBER;
+        selected_suffix_id NUMBER;
+        combination_key VARCHAR2(200);
     BEGIN
-        selected_prefix := prefixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT));
-        selected_suffix := suffixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, suffixes.COUNT));
-        RETURN selected_prefix || selected_suffix;
+        LOOP
+            selected_prefix_id := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT);
+            selected_suffix_id := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, suffixes.COUNT);
+
+            combination_key := TO_CHAR(selected_prefix_id) || '-' || TO_CHAR(selected_suffix_id);
+
+            IF g_used_capital_city_name_combos.EXISTS(combination_key) THEN
+                -- If the combination is used, retry
+                CONTINUE;
+            ELSE
+                -- If the combination is unique, add it to the list and return the name
+                g_used_capital_city_name_combos(combination_key) := TRUE;
+                RETURN prefixes(selected_prefix_id) || ' ' || suffixes(selected_suffix_id);
+            END IF;
+        end loop;
+
     END;
 
 
@@ -528,7 +624,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
                 v_kingdom_name := generate_Kingdom_name();
                 v_ruler := PKG_SAMEN_REGIMENTS.GENERATE_NAME();
                 v_capital_city := generate_Capital_city();
-                v_established_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(TO_DATE('950-01-01', 'YYYY-MM-DD'),TO_DATE('1299-12-31', 'YYYY-MM-DD'));
+                v_established_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(KINGDOM_ESTABLISHED_START_DATE, KINGDOM_ESTABLISHED_END_DATE);
 
                 INSERT INTO Kingdom (kingdom_name, ruler, capital_city, established_date)
                 VALUES (v_kingdom_name, v_ruler, v_capital_city, v_established_date);
@@ -547,21 +643,14 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
     END generateKingdoms;
 
 
-    FUNCTION generate_Battle_name RETURN VARCHAR2 IS
-        TYPE kingdom_name_list IS TABLE OF Kingdom.kingdom_name%TYPE;
-        TYPE location_name_list IS TABLE OF Location.location_name%TYPE;
-
-        t_kingdom_names kingdom_name_list;
-        t_location_names location_name_list;
-
+    FUNCTION generate_Battle_name(
+        t_kingdom_names IN SYS.ODCIVARCHAR2LIST,
+        t_location_names IN SYS.ODCIVARCHAR2LIST
+    ) RETURN VARCHAR2 IS
         v_battle_name VARCHAR2(200);
         v_prefix VARCHAR2(50);
         v_suffix VARCHAR2(100);
     BEGIN
-        SELECT kingdom_name BULK COLLECT INTO t_kingdom_names FROM Kingdom;
-
-        SELECT location_name BULK COLLECT INTO t_location_names FROM Location;
-
         -- 1/2 Change for a capital siege or a location battle
         IF PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 2) = 1 THEN
             -- Generate a siege name
@@ -595,7 +684,10 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
 
     PROCEDURE generateBattles(num_of_rows IN NUMBER) AS
         TYPE type_location_id IS TABLE OF LOCATION.LOCATION_ID%TYPE;
+
         t_location_ids type_location_id;
+        t_kingdom_names SYS.ODCIVARCHAR2LIST;
+        t_location_names SYS.ODCIVARCHAR2LIST;
 
         v_battle_name VARCHAR2(100);
         v_battle_result VARCHAR2(100);
@@ -610,23 +702,27 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         -- Start timing
         start_time := CURRENT_TIMESTAMP;
 
+        -- Collect kingdom and location names
+        SELECT kingdom_name BULK COLLECT INTO t_kingdom_names FROM Kingdom;
+        SELECT location_name BULK COLLECT INTO t_location_names FROM Location;
+
+        -- Collect location IDs
         SELECT LOCATION_ID BULK COLLECT INTO t_location_ids FROM LOCATION;
 
         FOR i IN 1 .. num_of_rows LOOP
-            v_battle_name := generate_Battle_name();
-            v_battle_result := generate_Battle_result();
-            v_battle_casualties := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(500, 80000); -- Constant maken
+                v_battle_name := generate_Battle_name(t_kingdom_names, t_location_names);
+                v_battle_result := generate_Battle_result();
+                v_battle_casualties := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(500, 80000);
 
-            v_location_id_fk := t_location_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_location_ids.COUNT));
+                v_location_id_fk := t_location_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_location_ids.COUNT));
 
+                INSERT INTO Battle (battle_name, battle_winner, battle_casualties, location_id)
+                VALUES (v_battle_name, v_battle_result, v_battle_casualties, v_location_id_fk);
 
-            INSERT INTO Battle (battle_name, battle_winner, battle_casualties, location_id)
-            VALUES (v_battle_name, v_battle_result, v_battle_casualties, v_location_id_fk);
-
-            IF SQL%ROWCOUNT = 1 THEN
-                v_count := v_count + 1;
-            END IF;
-        END LOOP;
+                IF SQL%ROWCOUNT = 1 THEN
+                    v_count := v_count + 1;
+                END IF;
+            END LOOP;
 
         -- End timing
         end_time := CURRENT_TIMESTAMP;
@@ -635,6 +731,78 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         -- Log the procedure execution
         DBMS_OUTPUT.PUT_LINE('generateBattles(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
     END generateBattles;
+
+--     PROCEDURE generateBattle_Histories(num_of_rows IN NUMBER) AS
+--         TYPE type_tab_battle_id IS TABLE OF battle.battle_id%TYPE;
+--         TYPE type_tab_regiment_id IS TABLE OF regiment.regiment_id%TYPE;
+--         TYPE type_tab_region_id IS TABLE OF region.region_id%TYPE;
+--         TYPE type_tab_regiment_date IS TABLE OF regiment.established_date%TYPE INDEX BY PLS_INTEGER;
+--
+--         TYPE type_tab_combination_key_table IS TABLE OF BOOLEAN INDEX BY VARCHAR2(200);
+--         t_used_combination_keys type_tab_combination_key_table;
+--
+--         t_battle_ids   type_tab_battle_id;
+--         t_region_ids   type_tab_region_id;
+--         t_regiment_ids type_tab_regiment_id;
+--         t_regiment_dates type_tab_regiment_date;
+--
+--         v_battle_id    battle.battle_id%TYPE;
+--         v_regiment_id  regiment.regiment_id%TYPE;
+--         v_region_id    region.region_id%TYPE;
+--         v_combination_key VARCHAR2(200);
+--
+--         v_battle_date  DATE;
+--         v_established_date DATE;
+--
+--         start_time TIMESTAMP;
+--         end_time TIMESTAMP;
+--         duration NUMBER;
+--         v_count NUMBER := 0;
+--     BEGIN
+--         -- Start timing
+--         start_time := CURRENT_TIMESTAMP;
+--
+--         -- Collect all battle IDs, regiment IDs, and region IDs
+--         SELECT battle_id BULK COLLECT INTO t_battle_ids FROM battle;
+--         SELECT REGIMENT_ID, ESTABLISHED_DATE BULK COLLECT INTO t_regiment_ids, t_regiment_dates FROM REGIMENT;
+--         SELECT region_id BULK COLLECT INTO t_region_ids FROM region;
+--
+--         FOR i IN 1 .. num_of_rows LOOP
+--                 LOOP
+--                     -- Pick random IDs for battle, regiment, and region
+--                     v_battle_id := t_battle_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_battle_ids.COUNT));
+--                     v_regiment_id := t_regiment_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_regiment_ids.COUNT));
+--                     v_region_id := t_region_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_region_ids.COUNT));
+--
+--                     -- Create a combination key
+--                     v_combination_key := v_battle_id || '-' || v_regiment_id || '-' || v_region_id;
+--
+--                     -- Check if the combination key already exists
+--                     IF NOT t_used_combination_keys.EXISTS(v_combination_key) THEN
+--                         -- Mark the combination as used
+--                         t_used_combination_keys(v_combination_key) := TRUE;
+--
+--                         -- Generate a random battle date
+--                         v_established_date := t_regiment_dates(v_regiment_id);
+--                         v_battle_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(v_established_date, TO_DATE('1600-01-01', 'YYYY-MM-DD'));
+--                         -- Insert the row
+--                         INSERT INTO BATTLE_HISTORY (BATTLE_ID, REGIMENT_ID, REGION_ID, BATTLE_DATE)
+--                         VALUES (v_battle_id, v_regiment_id, v_region_id, v_battle_date);
+--
+--                         -- Increment the count and exit the loop
+--                         v_count := v_count + 1;
+--                         EXIT;
+--                     END IF;
+--                 END LOOP;
+--             END LOOP;
+--
+--         -- End timing
+--         end_time := CURRENT_TIMESTAMP;
+--         duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
+--
+--         DBMS_OUTPUT.PUT_LINE('generateBattle_Histories(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
+--         COMMIT;
+--     END generateBattle_Histories;
 
     PROCEDURE generateBattle_Histories(num_of_rows IN NUMBER) AS
         TYPE type_tab_battle_id IS TABLE OF battle.battle_id%TYPE;
@@ -752,6 +920,258 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
 
 
 
+    -- Function to calculate timestamp difference
+    FUNCTION timestamp_diff(a TIMESTAMP, b TIMESTAMP) RETURN NUMBER IS
+    BEGIN
+        RETURN EXTRACT(DAY FROM (a - b)) * 24 * 60 * 60 +
+               EXTRACT(HOUR FROM (a - b)) * 60 * 60 +
+               EXTRACT(MINUTE FROM (a - b)) * 60 +
+               EXTRACT(SECOND FROM (a - b));
+    END timestamp_diff;
 
+
+    -- Bulk generation
+    PROCEDURE generateRegion_bulk(num_of_rows IN NUMBER) AS
+        TYPE region_table IS TABLE OF REGION%ROWTYPE;
+        t_regions region_table := region_table();
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
+    BEGIN
+        start_time := CURRENT_TIMESTAMP;
+
+        FOR i IN 1 .. num_of_rows LOOP
+                t_regions.EXTEND;
+                t_regions(t_regions.COUNT).region_name := generate_Region_name();
+                t_regions(t_regions.COUNT).population := PKG_SAMEN_REGIMENTS.generate_random_number(2000, 100000);
+                t_regions(t_regions.COUNT).landscape_type := generate_Landscape_type();
+            END LOOP;
+
+        FORALL i IN t_regions.FIRST .. t_regions.LAST
+            INSERT INTO REGION(region_name, population, landscape_type)
+            VALUES (t_regions(i).region_name, t_regions(i).population, t_regions(i).landscape_type);
+
+        end_time := CURRENT_TIMESTAMP;
+        duration := timestamp_diff(end_time, start_time);
+        DBMS_OUTPUT.PUT_LINE('generateRegion_bulk(' || num_of_rows || ') completed in ' || duration || ' seconds.');
+    END generateRegion_bulk;
+
+
+    PROCEDURE generateLocation_bulk(num_of_rows IN NUMBER) AS
+        TYPE location_table IS TABLE OF LOCATION%ROWTYPE;
+        t_locations location_table := location_table();
+        TYPE region_id_table IS TABLE OF REGION.REGION_ID%TYPE;
+        t_region_ids region_id_table;
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
+    BEGIN
+        start_time := CURRENT_TIMESTAMP;
+
+        SELECT REGION_ID BULK COLLECT INTO t_region_ids FROM REGION;
+
+        FOR i IN 1 .. num_of_rows LOOP
+                t_locations.EXTEND;
+                t_locations(t_locations.COUNT).location_name := generate_Location_name();
+                t_locations(t_locations.COUNT).region_id := t_region_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_region_ids.COUNT));
+            END LOOP;
+
+        FORALL i IN t_locations.FIRST .. t_locations.LAST
+            INSERT INTO LOCATION(location_name, region_id)
+            VALUES (t_locations(i).location_name, t_locations(i).region_id);
+
+        end_time := CURRENT_TIMESTAMP;
+        duration := timestamp_diff(end_time, start_time);
+        DBMS_OUTPUT.PUT_LINE('generateLocation_bulk(' || num_of_rows || ') completed in ' || duration || ' seconds.');
+    END generateLocation_bulk;
+
+
+
+    PROCEDURE generateKingdoms_bulk(num_of_rows IN NUMBER) AS
+        TYPE kingdom_table IS TABLE OF KINGDOM%ROWTYPE;
+        t_kingdoms kingdom_table := kingdom_table();
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
+    BEGIN
+        start_time := CURRENT_TIMESTAMP;
+
+        FOR i IN 1 .. num_of_rows LOOP
+                t_kingdoms.EXTEND;
+                t_kingdoms(t_kingdoms.COUNT).kingdom_name := generate_Kingdom_name();
+                t_kingdoms(t_kingdoms.COUNT).ruler := PKG_SAMEN_REGIMENTS.generate_name();
+                t_kingdoms(t_kingdoms.COUNT).capital_city := generate_capital_city();
+                t_kingdoms(t_kingdoms.COUNT).established_date := PKG_SAMEN_REGIMENTS.generate_random_date(TO_DATE('950-01-01', 'YYYY-MM-DD'), TO_DATE('1299-12-31', 'YYYY-MM-DD'));
+            END LOOP;
+
+        FORALL i IN t_kingdoms.FIRST .. t_kingdoms.LAST
+            INSERT INTO KINGDOM(kingdom_name, ruler, capital_city, established_date)
+            VALUES (t_kingdoms(i).kingdom_name, t_kingdoms(i).ruler, t_kingdoms(i).capital_city, t_kingdoms(i).established_date);
+
+        end_time := CURRENT_TIMESTAMP;
+        duration := timestamp_diff(end_time, start_time);
+        DBMS_OUTPUT.PUT_LINE('generateKingdoms_bulk(' || num_of_rows || ') completed in ' || duration || ' seconds.');
+    END generateKingdoms_bulk;
+
+
+
+    PROCEDURE generateBattles_bulk(num_of_rows IN NUMBER) AS
+        TYPE battle_table IS TABLE OF BATTLE%ROWTYPE;
+        t_battles battle_table := battle_table();
+        TYPE location_id_table IS TABLE OF LOCATION.LOCATION_ID%TYPE;
+
+
+        t_location_ids location_id_table;
+        t_kingdom_names SYS.ODCIVARCHAR2LIST;
+        t_location_names SYS.ODCIVARCHAR2LIST;
+
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
+    BEGIN
+        start_time := CURRENT_TIMESTAMP;
+
+        SELECT LOCATION_ID BULK COLLECT INTO t_location_ids FROM LOCATION;
+
+        -- Collect kingdom and location names
+        SELECT kingdom_name BULK COLLECT INTO t_kingdom_names FROM Kingdom;
+        SELECT location_name BULK COLLECT INTO t_location_names FROM Location;
+
+        FOR i IN 1 .. num_of_rows LOOP
+                t_battles.EXTEND;
+                t_battles(t_battles.COUNT).battle_name := generate_Battle_name(t_kingdom_names, t_location_names);
+                t_battles(t_battles.COUNT).battle_winner := generate_Battle_result();
+                t_battles(t_battles.COUNT).battle_casualties := PKG_SAMEN_REGIMENTS.generate_random_number(500, 80000);
+                t_battles(t_battles.COUNT).location_id := t_location_ids(PKG_SAMEN_REGIMENTS.generate_random_number(1, t_location_ids.COUNT));
+            END LOOP;
+
+        FORALL i IN t_battles.FIRST .. t_battles.LAST
+            INSERT INTO BATTLE(battle_name, battle_winner, battle_casualties, location_id)
+            VALUES (t_battles(i).battle_name, t_battles(i).battle_winner, t_battles(i).battle_casualties, t_battles(i).location_id);
+
+
+        end_time := CURRENT_TIMESTAMP;
+        duration := timestamp_diff(end_time, start_time);
+        DBMS_OUTPUT.PUT_LINE('generateBattles_bulk(' || num_of_rows || ') completed in ' || duration || ' seconds.');
+    END generateBattles_bulk;
+
+
+
+    PROCEDURE generateBattle_Histories_bulk(num_of_rows IN NUMBER) AS
+        TYPE battle_history_table IS TABLE OF BATTLE_HISTORY%ROWTYPE;
+        t_battle_histories battle_history_table := battle_history_table();
+
+        TYPE battle_id_table IS TABLE OF BATTLE.BATTLE_ID%TYPE;
+        TYPE regiment_id_table IS TABLE OF REGIMENT.REGIMENT_ID%TYPE;
+        TYPE region_id_table IS TABLE OF REGION.REGION_ID%TYPE;
+        TYPE regiment_date_map IS TABLE OF REGIMENT.ESTABLISHED_DATE%TYPE INDEX BY PLS_INTEGER;
+
+        t_battle_ids battle_id_table;
+        t_regiment_ids regiment_id_table;
+        t_region_ids region_id_table;
+        regiment_dates regiment_date_map;
+
+        v_battle_date DATE;
+        v_established_date DATE;
+
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
+    BEGIN
+        start_time := CURRENT_TIMESTAMP;
+
+        SELECT BATTLE_ID BULK COLLECT INTO t_battle_ids FROM BATTLE;
+        SELECT REGIMENT_ID, ESTABLISHED_DATE BULK COLLECT INTO t_regiment_ids, regiment_dates FROM REGIMENT;
+        SELECT REGION_ID BULK COLLECT INTO t_region_ids FROM REGION;
+
+        FOR i IN 1 .. num_of_rows LOOP
+                t_battle_histories.EXTEND;
+                t_battle_histories(t_battle_histories.COUNT).battle_id := t_battle_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_battle_ids.COUNT));
+
+                DECLARE
+                    v_random_regiment_index PLS_INTEGER := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_regiment_ids.COUNT);
+                BEGIN
+                    t_battle_histories(t_battle_histories.COUNT).regiment_id := t_regiment_ids(v_random_regiment_index);
+                    v_established_date := regiment_dates(v_random_regiment_index);
+                END;
+
+                t_battle_histories(t_battle_histories.COUNT).region_id := t_region_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_region_ids.COUNT));
+
+                t_battle_histories(t_battle_histories.COUNT).battle_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(
+                        v_established_date,
+                        TO_DATE('1600-01-01', 'YYYY-MM-DD')
+                                                                            );
+            END LOOP;
+
+        -- Bulk insert into battle_history
+        FORALL i IN t_battle_histories.FIRST .. t_battle_histories.LAST
+            INSERT INTO BATTLE_HISTORY (BATTLE_ID, REGIMENT_ID, REGION_ID, BATTLE_DATE)
+            VALUES (t_battle_histories(i).battle_id, t_battle_histories(i).regiment_id, t_battle_histories(i).region_id, t_battle_histories(i).battle_date);
+
+        END generateBattle_Histories_bulk;
+
+
+
+
+
+    -- Main procedure for milestone 6
+    PROCEDURE bewijs_milestone_6_S1(
+        p_mode IN VARCHAR2,
+        p_aantalrijenBattle IN NUMBER,
+        p_aantalrijenRegiments IN NUMBER,
+        p_aantalrijenRegions IN NUMBER,
+        p_aantalrijenLocations IN NUMBER,
+        p_aantalrijenKingdoms IN NUMBER,
+        p_aantalrijenbattle_history IN NUMBER
+    ) AS
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
+        single_duration NUMBER := NULL;
+        bulk_duration NUMBER := NULL;
+    BEGIN
+        -- Empty tables
+        empty_tables_s1();
+        --         bewijs_milestone_M4_S1();
+
+        -- Log start time
+        start_time := CURRENT_TIMESTAMP;
+
+        -- Execute SINGLE mode
+        IF p_mode = 'BOTH' OR p_mode = 'SINGLE' THEN
+            start_time := CURRENT_TIMESTAMP;
+            generateRegion(p_aantalrijenRegions);
+            generateLocation(p_aantalrijenLocations);
+            generateKingdoms(p_aantalrijenKingdoms);
+            PKG_S2_REGIMENTS.generateRegiments(p_aantalrijenRegiments);
+            generateBattles(p_aantalrijenBattle);
+            generateBattle_Histories(p_aantalrijenbattle_history);
+            end_time := CURRENT_TIMESTAMP;
+            single_duration := timestamp_diff(end_time, start_time);
+        END IF;
+
+        -- Execute BULK mode
+        IF p_mode = 'BOTH' OR p_mode = 'BULK' THEN
+            start_time := CURRENT_TIMESTAMP;
+            generateRegion_bulk(p_aantalrijenRegions);
+            generateLocation_bulk(p_aantalrijenLocations);
+            generateKingdoms_bulk(p_aantalrijenKingdoms);
+            generateBattles_bulk(p_aantalrijenBattle);
+            generateBattle_Histories_bulk(p_aantalrijenbattle_history);
+            end_time := CURRENT_TIMESTAMP;
+            bulk_duration := timestamp_diff(end_time, start_time);
+        END IF;
+
+        -- Log execution details
+        IF p_mode = 'BOTH' THEN
+            DBMS_OUTPUT.PUT_LINE('SINGLE mode duration: ' || single_duration || ' seconds.');
+            DBMS_OUTPUT.PUT_LINE('BULK mode duration: ' || bulk_duration || ' seconds.');
+        END IF;
+
+        -- Log total duration
+        end_time := CURRENT_TIMESTAMP;
+        duration := timestamp_diff(end_time, start_time);
+        DBMS_OUTPUT.PUT_LINE('bewijs_milestone_6_S1 executed in mode: ' || p_mode || ' with total duration: ' || duration || ' seconds.');
+    END bewijs_milestone_6_S1;
 END PKG_S1_regiments;
 
