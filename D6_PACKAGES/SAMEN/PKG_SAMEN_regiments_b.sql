@@ -165,7 +165,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
             END LOOP;
 
         -- Generate the ordinal suffix
-        ordinal_suffix := PROJECT.PKG_S2_REGIMENTS.get_ordinal_suffix(regiment_number);
+        ordinal_suffix := 3;
 
         -- Combine the components
         selected_prefix := prefixes(prefix_index);
@@ -215,6 +215,8 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
         v_random_capital_city VARCHAR2(100);
         v_random_battle_name VARCHAR2(100);
         v_random_battle_result VARCHAR2(100);
+        t_kingdom_names SYS.ODCIVARCHAR2LIST;
+        t_location_names SYS.ODCIVARCHAR2LIST;
 
         -- S2
         -- random event functions
@@ -262,7 +264,9 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
         v_random_capital_city := PKG_S1_REGIMENTS.GENERATE_CAPITAL_CITY();
         DBMS_OUTPUT.PUT_LINE('Willekeurige hoofdstad: ' || v_random_capital_city);
         -- random battle functions
-        v_random_battle_name := PKG_S1_REGIMENTS.GENERATE_BATTLE_NAME();
+        SELECT kingdom_name BULK COLLECT INTO t_kingdom_names FROM Kingdom;
+        SELECT location_name BULK COLLECT INTO t_location_names FROM Location;
+        v_random_battle_name := PKG_S1_REGIMENTS.GENERATE_BATTLE_NAME(t_kingdom_names, t_location_names);
         DBMS_OUTPUT.PUT_LINE('Willekeurige veldslag naam: ' || v_random_battle_name);
         v_random_battle_result := PKG_S1_REGIMENTS.GENERATE_BATTLE_RESULT();
         DBMS_OUTPUT.PUT_LINE('Willekeurige veldslag resultaat: ' || v_random_battle_result);

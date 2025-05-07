@@ -33,6 +33,7 @@ DROP TABLE Region;
 DROP TABLE Battle;
 DROP TABLE Kingdom;
 DROP TABLE Battle_history;
+DROP TABLE PROCEDURE_LOG;
 
 CREATE TABLE Kingdom (
                          kingdom_id NUMBER GENERATED ALWAYS AS IDENTITY,
@@ -129,7 +130,7 @@ CREATE TABLE Deployment (
                             CONSTRAINT EVENT_TYPE_DEPLOYMENT_FK FOREIGN KEY (event_type_id) REFERENCES Event_Type (event_type_id),
                             CONSTRAINT LOCATION_DEPLOYMENT_FK FOREIGN KEY (location_id) REFERENCES location (location_id)
 );
-/*
+
 CREATE TABLE PROCEDURE_LOG (
                                LOG_ID NUMBER GENERATED AS IDENTITY,
                                PROCEDURE_NAME VARCHAR2(100),
@@ -138,8 +139,8 @@ CREATE TABLE PROCEDURE_LOG (
                                DURATION NUMBER,
                                LOGGED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                                CONSTRAINT PROCEDURE_LOG_PK PRIMARY KEY (LOG_ID)
-);*/
-/*
+);
+
 -- Trigger to ensure Unit_birth_date is before Deployment start_date
 CREATE OR REPLACE TRIGGER trg_check_unit_birth_date
     BEFORE INSERT OR UPDATE ON Deployment
@@ -167,19 +168,60 @@ END;
 
 -- Triggers
 -- check if battle_date in Battle_history is after the regiment's established_date
-CREATE OR REPLACE TRIGGER trg_check_battle_date
-    BEFORE INSERT OR UPDATE ON Battle_history
-    FOR EACH ROW
-DECLARE
-    v_established_date DATE;
-BEGIN
-    SELECT established_date INTO v_established_date FROM Regiment WHERE regiment_id = :NEW.regiment_id;
-    IF :NEW.battle_date <= v_established_date THEN
-        RAISE_APPLICATION_ERROR(-20001, 'Battle date must be after regiment established date.');
-    END IF;
-END;
-/
-*/
+-- CREATE OR REPLACE TRIGGER trg_check_battle_date
+--     BEFORE INSERT OR UPDATE ON Battle_history
+--     FOR EACH ROW
+-- DECLARE
+--     v_established_date DATE;
+-- BEGIN
+--     SELECT established_date INTO v_established_date FROM Regiment WHERE regiment_id = :NEW.regiment_id;
+--     IF :NEW.battle_date <= v_established_date THEN
+--         RAISE_APPLICATION_ERROR(-20001, 'Battle date must be after regiment established date.');
+--     END IF;
+-- END;
+-- /
+
+-- check if regiment's established_date is after the kingdom's established_year
+-- CREATE OR REPLACE TRIGGER trg_check_regiment_date
+--     BEFORE INSERT OR UPDATE ON Regiment
+--     FOR EACH ROW
+-- DECLARE
+--     v_established_date DATE;
+-- BEGIN
+--     SELECT established_date INTO v_established_date FROM Kingdom WHERE kingdom_id = :NEW.kingdom_id;
+--     IF :NEW.established_date <=  v_established_date THEN
+--         RAISE_APPLICATION_ERROR(-20002, 'Regiment established date must be after kingdom established year.');
+--     END IF;
+-- END;
+-- /
+--
+-- -- check if a regiment commander is not the same as its kingdom ruler
+-- CREATE OR REPLACE TRIGGER trg_check_commander
+--     BEFORE INSERT OR UPDATE ON Regiment
+--     FOR EACH ROW
+-- DECLARE
+--     v_ruler VARCHAR2(100);
+-- BEGIN
+--     SELECT ruler INTO v_ruler FROM Kingdom WHERE kingdom_id = :NEW.kingdom_id;
+--     IF :NEW.commander = v_ruler THEN
+--         RAISE_APPLICATION_ERROR(-20003, 'Regiment commander cannot be the same as the kingdom ruler.');
+--     END IF;
+-- END;
+-- /
+
+-- CREATE OR REPLACE TRIGGER trg_check_battle_date
+--     BEFORE INSERT OR UPDATE ON Battle_history
+--     FOR EACH ROW
+-- DECLARE
+--     v_established_date DATE;
+-- BEGIN
+--     SELECT established_date INTO v_established_date FROM Regiment WHERE regiment_id = :NEW.regiment_id;
+--     IF :NEW.battle_date <= v_established_date THEN
+--         RAISE_APPLICATION_ERROR(-20001, 'Battle date must be after regiment established date.');
+--     END IF;
+-- END;
+-- /
+
 /*-- check if regiment's established_date is after the kingdom's established_year
 CREATE OR REPLACE TRIGGER trg_check_regiment_date
     BEFORE INSERT OR UPDATE ON Regiment
