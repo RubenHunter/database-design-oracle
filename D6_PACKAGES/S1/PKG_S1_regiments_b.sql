@@ -615,7 +615,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         FOR i IN 1 .. num_of_rows LOOP
             v_battle_name := generate_Battle_name();
             v_battle_result := generate_Battle_result();
-            v_battle_casualties := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(500, 80000);
+            v_battle_casualties := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(500, 80000); -- Constant maken
 
             v_location_id_fk := t_location_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_location_ids.COUNT));
 
@@ -660,7 +660,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
     BEGIN
         -- Start timing
         start_time := CURRENT_TIMESTAMP;
-
+        -- bijhouden lijst 3 random ids.
         -- Collect all battle IDs
         SELECT battle_id BULK COLLECT INTO t_battle_ids FROM battle;
 

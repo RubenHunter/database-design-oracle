@@ -17,6 +17,11 @@ CREATE OR REPLACE PACKAGE PKG_S1_regiments AS
     FUNCTION lookup_region(p_region_name VARCHAR2) RETURN NUMBER;
     FUNCTION lookup_kingdom(p_kingdom_name VARCHAR2) RETURN NUMBER;
 
+
+    PROCEDURE generateKingdoms(num_of_rows IN NUMBER);
+    PROCEDURE generateRegion(num_of_rows IN NUMBER);
+    PROCEDURE generateLocation(num_of_rows IN NUMBER);
+
    -- alle generates public voor PKG_SAMEN_REGIMENTS.random_bewijs
     FUNCTION generate_Region_name RETURN VARCHAR2;
     FUNCTION generate_Landscape_type RETURN VARCHAR2;
