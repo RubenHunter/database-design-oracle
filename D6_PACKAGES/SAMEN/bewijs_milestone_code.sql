@@ -90,15 +90,15 @@ FROM DEPLOYMENT D
 ORDER BY DBMS_RANDOM.VALUE()
     FETCH FIRST 10 ROWS ONLY;
 
-DROP INDEX idx_regiment_kingdom;
-ALTER TRIGGER TRG_CHECK_DEPLOYMENT_OUTCOME DISABLE;
+-- DROP INDEX idx_regiment_kingdom;
+-- ALTER TRIGGER TRG_CHECK_DEPLOYMENT_OUTCOME DISABLE;
 BEGIN
     PKG_S2_REGIMENTS.BEWIJS_MILESTONE_6_S2(30, 30, 30, 600, 'BOTH');
     COMMIT;
 END;
 /
 -- Re-enable trigger
-ALTER TRIGGER TRG_CHECK_DEPLOYMENT_OUTCOME ENABLE;
+-- ALTER TRIGGER TRG_CHECK_DEPLOYMENT_OUTCOME ENABLE;
 
 
 SELECT * FROM DEPLOYMENT ORDER BY UNIT_ID;
@@ -120,3 +120,25 @@ FROM REGIMENT
 GROUP BY REGIMENT_NAME
 HAVING COUNT(*) > 1
 ORDER BY occurrences DESC;
+
+SELECT segment_name,segment_type, SUM(bytes/1024/1024) MB ,
+       (select   COUNT(*) FROM DEPLOYMENT) as table_count
+FROM dba_segments
+WHERE segment_name='DEPLOYMENT'
+GROUP BY segment_name,segment_type;
+SELECT segment_name,segment_type, SUM(bytes/1024/1024) MB ,
+       (select   COUNT(*) FROM UNIT) as table_count
+FROM dba_segments
+WHERE segment_name='UNIT'
+GROUP BY segment_name,segment_type;
+SELECT segment_name,segment_type, SUM(bytes/1024/1024) MB ,
+       (select   COUNT(*) FROM EVENT_TYPE) as table_count
+FROM dba_segments
+WHERE segment_name='EVENT_TYPE'
+GROUP BY segment_name,segment_type;
+SELECT segment_name,segment_type, SUM(bytes/1024/1024) MB ,
+       (select   COUNT(*) FROM REGIMENT) as table_count
+FROM dba_segments
+WHERE segment_name='REGIMENT'
+GROUP BY segment_name,segment_type;
+

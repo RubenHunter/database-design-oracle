@@ -417,7 +417,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         end_time := CURRENT_TIMESTAMP;
         duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
         -- Log the number of rows inserted
-        DBMS_OUTPUT.PUT_LINE('generateEvents(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
+        DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateEvents(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
     END generateEvents;
 
 -- REGIMENT TABLE GENERATES
@@ -581,7 +581,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         end_time := CURRENT_TIMESTAMP;
         duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
         -- Log the number of rows inserted
-        DBMS_OUTPUT.PUT_LINE('generateRegiments(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
+        DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateRegiments(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
 
     END generateRegiments;
 
@@ -752,7 +752,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         end_time := CURRENT_TIMESTAMP;
         duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
         -- Log the number of rows inserted
-        DBMS_OUTPUT.PUT_LINE('generateUnits(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
+        DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateUnits(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
     END generateUnits;
 
 
@@ -900,7 +900,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
 
         -- Log the procedure execution
-        DBMS_OUTPUT.PUT_LINE('generateDeployments(' || num_of_rows_per_unit || ') generated ' || v_total_rows || ' rows in ' || duration || ' seconds.');
+        DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateDeployments(' || num_of_rows_per_unit || ') generated ' || v_total_rows || ' rows in ' || duration || ' seconds.');
     END generateDeployments;
 
     PROCEDURE bewijs_milestone_M5_S2(
@@ -1007,7 +1007,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
 
         -- Log the results
-        DBMS_OUTPUT.PUT_LINE('generateEvents_bulk(' || num_of_rows || ') completed in ' || duration || ' seconds.');
+        DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateEvents_bulk(' || num_of_rows || ') completed in ' || duration || ' seconds.');
         COMMIT;
     END generateEvents_bulk;
 
@@ -1020,6 +1020,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         start_time TIMESTAMP;
         end_time   TIMESTAMP;
         duration   NUMBER;
+        v_rows_affected NUMBER := 0;  -- Variable to hold the number of rows affected
     BEGIN
         -- Bulk fetch kingdom IDs
         SELECT kingdom_id BULK COLLECT INTO t_kingdom_ids FROM Kingdom;
@@ -1059,11 +1060,11 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
                          regiments(i).established_date,
                          regiments(i).kingdom_id
                      );
-
+        v_rows_affected := SQL%ROWCOUNT;
         end_time := SYSTIMESTAMP;
         duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
 
-        DBMS_OUTPUT.PUT_LINE('generateRegiments_bulk('||num_of_rows||') = '||duration||'s');
+        DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateRegiment_bulk(' || num_of_rows || ') generated ' || v_rows_affected || ' rows in ' || duration || ' seconds.');
         COMMIT;
     END generateRegiments_bulk;
 
@@ -1138,94 +1139,138 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
 
         -- Log the results
-        DBMS_OUTPUT.PUT_LINE('generateUnits_bulk(' || num_of_rows_per_regiment || ') completed in ' || duration || ' seconds.');
-        DBMS_OUTPUT.PUT_LINE('Total rows inserted: ' || v_rows_affected);
-
+        DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateUnits_bulk(' || num_of_rows_per_regiment || ') generated ' || v_rows_affected || ' rows in ' || duration || ' seconds.');
         COMMIT;
     END generateUnits_bulk;
 
-    PROCEDURE generateDeployments_bulk(num_of_rows_per_unit IN NUMBER) AS
-        TYPE deployment_table_type IS TABLE OF Deployment%ROWTYPE;
-        deployments deployment_table_type;
+    PROCEDURE generateDeployments_bulk(
+        num_of_rows_per_unit IN NUMBER
+    ) AS
+        -- Associative array to store unit data
+        TYPE unit_array_type IS TABLE OF Unit%ROWTYPE INDEX BY PLS_INTEGER;
+        unit_array unit_array_type;
 
-        TYPE unit_table_type IS TABLE OF Unit%ROWTYPE;
-        units unit_table_type;
+        -- Regiment size storage
+        TYPE regiment_size_type IS TABLE OF NUMBER INDEX BY PLS_INTEGER; -- Key: regiment_id, Value: unit_count
+        regiment_sizes regiment_size_type;
 
-        TYPE event_type_array_type IS TABLE OF Event_Type.event_type_id%TYPE;
+        -- Event type and location arrays
+        TYPE event_type_array_type IS TABLE OF Event_Type.EVENT_TYPE_ID%TYPE;
         t_event_type_ids event_type_array_type;
 
-        TYPE location_table_type IS TABLE OF Location.location_id%TYPE;
-        locations location_table_type;
+        TYPE location_array_type IS TABLE OF LOCATION.LOCATION_ID%TYPE;
+        t_location_ids location_array_type;
 
+        -- Bulk collection for deployments
+        TYPE deployment_table_type IS TABLE OF Deployment%ROWTYPE;
+        deployment_table deployment_table_type;
+
+        -- Variables for deployment attributes
+        v_event_type_id NUMBER;
+        v_location_id NUMBER;
+        v_start_date DATE;
+        v_end_date DATE;
+        v_casualties NUMBER;
+        v_supply_status VARCHAR2(100);
+        v_deployment_outcome VARCHAR2(100);
+
+        -- Variables for logging
         start_time TIMESTAMP;
         end_time TIMESTAMP;
         duration NUMBER;
-        v_rows_affected NUMBER := 0;  -- Variable to hold the number of rows affected
+        v_total_rows NUMBER := 0;
+        v_regiment_size NUMBER;
+        v_percentage NUMBER;
+
+        start_date_min DATE;
+        start_date_max DATE;
     BEGIN
         -- Start timing
         start_time := CURRENT_TIMESTAMP;
 
-        -- Load all required data in bulk
-        SELECT * BULK COLLECT INTO units FROM Unit;
-        SELECT event_type_id BULK COLLECT INTO t_event_type_ids FROM Event_Type;
-        SELECT location_id BULK COLLECT INTO locations FROM Location;
+        -- Load all units into the associative array
+        SELECT * BULK COLLECT INTO unit_array FROM Unit;
 
-        -- Pre-allocate the collection size
-        deployments := deployment_table_type();
-        deployments.EXTEND(units.COUNT * num_of_rows_per_unit);
+        -- Pre-calculate regiment sizes
+        FOR rec IN (
+            SELECT regiment_id, COUNT(*) AS unit_count
+            FROM Unit
+            GROUP BY regiment_id
+            ) LOOP
+                regiment_sizes(rec.regiment_id) := rec.unit_count;
+            END LOOP;
 
-        -- Populate the collection with random data
-        FOR i IN 1 .. units.COUNT LOOP
+        -- Load event type and location IDs
+        SELECT EVENT_TYPE_ID BULK COLLECT INTO t_event_type_ids FROM EVENT_TYPE;
+        SELECT LOCATION_ID BULK COLLECT INTO t_location_ids FROM LOCATION;
+        deployment_table := deployment_table_type();
+        -- Loop through each unit in the array
+        FOR i IN 1 .. unit_array.COUNT LOOP
+                -- Generate the specified number of deployments for the current unit
+                start_date_min := ADD_MONTHS(unit_array(i).unit_birth_date, MIN_DEPLOYMENT_AGE * 12); -- +16 years
+                start_date_max := ADD_MONTHS(unit_array(i).unit_birth_date, MAX_DEPLOYMENT_AGE * 12);
+
+                -- Get regiment size for the current unit's regiment
+                v_regiment_size := NVL(regiment_sizes(unit_array(i).regiment_id), 0);
+
                 FOR j IN 1 .. num_of_rows_per_unit LOOP
-                        -- Calculate the index for the current deployment
-                        DECLARE
-                            deployment_index PLS_INTEGER := (i - 1) * num_of_rows_per_unit + j;
-                        BEGIN
-                            -- Populate the fields of the pre-allocated record
-                            deployments(deployment_index).event_type_id := t_event_type_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_event_type_ids.COUNT));
-                            deployments(deployment_index).unit_id := units(i).unit_id;
-                            deployments(deployment_index).start_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(units(i).unit_birth_date, SYSDATE);
-                            deployments(deployment_index).end_date := NULL;
-                            deployments(deployment_index).casualties := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(0, 100);
-                            deployments(deployment_index).supply_status := generate_supply_status();
-                            deployments(deployment_index).deployment_outcome := NULL;
-                            deployments(deployment_index).location_id := locations(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, locations.COUNT));
-                        END;
+                        -- Initialize variables
+                        v_event_type_id := t_event_type_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_event_type_ids.COUNT));
+                        v_location_id := t_location_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_location_ids.COUNT));
+
+                        v_start_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(start_date_min, start_date_max);
+
+                        -- 5% chance for `v_end_date` to be NULL
+                        IF PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 100) <= 5 THEN
+                            v_end_date := NULL;
+                            v_deployment_outcome := NULL; -- Ensure outcome is NULL if end date is NULL
+                        ELSE
+                            v_end_date := v_start_date + PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 365);
+                            v_deployment_outcome := generate_deployment_outcome();
+                        END IF;
+
+                        -- Calculate casualties
+                        v_percentage := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(0, 100);
+                        v_casualties := LEAST(ROUND(v_regiment_size * (v_percentage / 100)), v_regiment_size);
+
+                        v_supply_status := generate_supply_status();
+
+                        -- Add the deployment to the bulk collection
+                        deployment_table.EXTEND;
+                        deployment_table(deployment_table.COUNT).event_type_id := v_event_type_id;
+                        deployment_table(deployment_table.COUNT).unit_id := unit_array(i).unit_id;
+                        deployment_table(deployment_table.COUNT).start_date := v_start_date;
+                        deployment_table(deployment_table.COUNT).end_date := v_end_date;
+                        deployment_table(deployment_table.COUNT).casualties := v_casualties;
+                        deployment_table(deployment_table.COUNT).supply_status := v_supply_status;
+                        deployment_table(deployment_table.COUNT).deployment_outcome := v_deployment_outcome;
+                        deployment_table(deployment_table.COUNT).location_id := v_location_id;
+
+                        v_total_rows := v_total_rows + 1;
                     END LOOP;
             END LOOP;
 
         -- Perform bulk insert
-        FORALL i IN deployments.FIRST .. deployments.LAST
+        FORALL idx IN deployment_table.FIRST .. deployment_table.LAST
             INSERT INTO Deployment (
-                event_type_id,
-                unit_id,
-                start_date,
-                end_date,
-                casualties,
-                supply_status,
-                deployment_outcome,
-                location_id
+                event_type_id, unit_id, start_date, end_date, casualties, supply_status, deployment_outcome, location_id
             ) VALUES (
-                         deployments(i).event_type_id,
-                         deployments(i).unit_id,
-                         deployments(i).start_date,
-                         deployments(i).end_date,
-                         deployments(i).casualties,
-                         deployments(i).supply_status,
-                         deployments(i).deployment_outcome,
-                         deployments(i).location_id
+                         deployment_table(idx).event_type_id,
+                         deployment_table(idx).unit_id,
+                         deployment_table(idx).start_date,
+                         deployment_table(idx).end_date,
+                         deployment_table(idx).casualties,
+                         deployment_table(idx).supply_status,
+                         deployment_table(idx).deployment_outcome,
+                         deployment_table(idx).location_id
                      );
-        v_rows_affected := SQL%ROWCOUNT;
 
         -- End timing
         end_time := CURRENT_TIMESTAMP;
         duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
 
-        -- Log the results
-        DBMS_OUTPUT.PUT_LINE('generateDeployments_bulk(' || num_of_rows_per_unit || ') completed in ' || duration || ' seconds.');
-        DBMS_OUTPUT.PUT_LINE('Total rows inserted: ' || v_rows_affected);
-
-        COMMIT;
+        -- Log the procedure execution
+        DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateDeployments_bulk(' || num_of_rows_per_unit || ') generated ' || v_total_rows || ' rows in ' || duration || ' seconds.');
     END generateDeployments_bulk;
 
 
@@ -1254,7 +1299,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         duration_bulk NUMBER;
         v_total_rows NUMBER;
     BEGIN
-        DBMS_OUTPUT.PUT_LINE('PROJECT> BEGIN');
         DBMS_OUTPUT.PUT_LINE('DBMS_OUTPUT.PUT_LINE(''COMPARISON SINGLE BULK - bewijs_milestone_6_S2'');');
 
         -- Clear tables and populate with M4 data
@@ -1264,6 +1308,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
 
         -- Execute single insert logic if mode is 'SINGLE' or 'BOTH'
         IF p_mode IN ('SINGLE', 'BOTH') THEN
+            DBMS_OUTPUT.PUT_LINE(' ');
             DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' Starting SINGLE insert logic...');
             start_time := SYSTIMESTAMP;
 
@@ -1284,10 +1329,10 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
             empty_tables_s2;
             PKG_S1_REGIMENTS.EMPTY_TABLES_S1();
             generateBaseDataS1(30, 40, 100);
-
+            DBMS_OUTPUT.PUT_LINE(' ');
             DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' Starting BULK insert logic...');
             start_time := SYSTIMESTAMP;
-            EXECUTE IMMEDIATE 'CREATE INDEX idx_regiment_kingdom ON Regiment (kingdom_id)';
+            --EXECUTE IMMEDIATE 'CREATE INDEX idx_regiment_kingdom ON Regiment (kingdom_id)';
             -- Call bulk insert methods
             generateEvents_bulk(p_aantalrijenEvents);
             generateRegiments_bulk(p_aantalrijenRegiments);
@@ -1302,6 +1347,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
 
         -- Log comparison results
         IF p_mode = 'BOTH' THEN
+            DBMS_OUTPUT.PUT_LINE(' ');
             DBMS_OUTPUT.PUT_LINE('COMPARISON SINGLE BULK - bewijs_milestone_6_S2');
             DBMS_OUTPUT.PUT_LINE('SINGLE insert duration: ' || duration_single || ' seconds.');
             DBMS_OUTPUT.PUT_LINE('BULK insert duration: ' || duration_bulk || ' seconds.');
@@ -1312,8 +1358,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
                          (p_aantalrijenRegiments * p_aantalrijenUnits) +
                          ((p_aantalrijenRegiments * p_aantalrijenUnits) * p_aantalrijenDeployments));
         DBMS_OUTPUT.PUT_LINE('Total rows generated: ' || v_total_rows);
-
-        DBMS_OUTPUT.PUT_LINE('PROJECT> END;');
     END bewijs_milestone_6_S2;
 
     PROCEDURE TEST123(test IN NUMBER) AS
