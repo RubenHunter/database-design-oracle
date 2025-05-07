@@ -129,7 +129,7 @@ CREATE TABLE Deployment (
                             CONSTRAINT EVENT_TYPE_DEPLOYMENT_FK FOREIGN KEY (event_type_id) REFERENCES Event_Type (event_type_id),
                             CONSTRAINT LOCATION_DEPLOYMENT_FK FOREIGN KEY (location_id) REFERENCES location (location_id)
 );
-
+/*
 CREATE TABLE PROCEDURE_LOG (
                                LOG_ID NUMBER GENERATED AS IDENTITY,
                                PROCEDURE_NAME VARCHAR2(100),
@@ -138,8 +138,8 @@ CREATE TABLE PROCEDURE_LOG (
                                DURATION NUMBER,
                                LOGGED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                                CONSTRAINT PROCEDURE_LOG_PK PRIMARY KEY (LOG_ID)
-);
-
+);*/
+/*
 -- Trigger to ensure Unit_birth_date is before Deployment start_date
 CREATE OR REPLACE TRIGGER trg_check_unit_birth_date
     BEFORE INSERT OR UPDATE ON Deployment
@@ -179,8 +179,8 @@ BEGIN
     END IF;
 END;
 /
-
--- check if regiment's established_date is after the kingdom's established_year
+*/
+/*-- check if regiment's established_date is after the kingdom's established_year
 CREATE OR REPLACE TRIGGER trg_check_regiment_date
     BEFORE INSERT OR UPDATE ON Regiment
     FOR EACH ROW
@@ -193,7 +193,8 @@ BEGIN
     END IF;
 END;
 /
-
+*/
+    /*
 -- check if a regiment commander is not the same as its kingdom ruler
 CREATE OR REPLACE TRIGGER trg_check_commander
     BEFORE INSERT OR UPDATE ON Regiment
@@ -207,3 +208,4 @@ BEGIN
     END IF;
 END;
 /
+*/

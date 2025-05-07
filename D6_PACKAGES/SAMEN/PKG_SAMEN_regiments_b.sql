@@ -29,6 +29,8 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
         RETURN random_date;
     END;
 
+
+
     FUNCTION generate_name RETURN VARCHAR2 IS
         TYPE name_list IS TABLE OF VARCHAR2(100);
         first_names name_list := name_list(
@@ -39,8 +41,12 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
                 'Eustace', 'Ambrose', 'Clement', 'Baldwin', 'Oswald', 'Alfred', 'Cedric', 'Harold', 'Godfrey', 'Anselm',
                 'Bertram', 'Randolph', 'Hubert', 'Miles', 'Ralph', 'Elias', 'Ferdinand', 'Victor', 'Adrian', 'Basil',
                 'Conrad', 'Ernest', 'Hector', 'Julian', 'Laurence', 'Martin', 'Nigel', 'Oliver', 'Quentin', 'Roland',
-                'Sebastian', 'Theodore', 'Vincent', 'Wilfred', 'Xavier', 'Zachary', 'Arnold', 'Bernard', 'Clive', 'Duncan'
+                'Sebastian', 'Theodore', 'Vincent', 'Wilfred', 'Xavier', 'Zachary', 'Arnold', 'Bernard', 'Clive', 'Duncan',
+                'Eugene', 'Malcolm', 'Percy', 'Alistair', 'Trevor', 'Neville', 'Cyril', 'Desmond', 'Edgar',
+                'Fitzroy', 'Giles', 'Harvey', 'Ivor', 'Jasper', 'Kelvin', 'Leonard', 'Maurice', 'Orlando',
+                'Reginald', 'Stanley', 'Terrence', 'Ulysses', 'Wesley', 'Yves', 'Zebedee'
                                  );
+
         last_names name_list := name_list(
                 'Smith', 'Johnson', 'Brown', 'Taylor', 'Anderson', 'Thomas', 'Jackson', 'White', 'Harris', 'Martin',
                 'Thompson', 'Garcia', 'Martinez', 'Robinson', 'Clark', 'Rodriguez', 'Lewis', 'Lee', 'Walker', 'Hall',
@@ -51,19 +57,43 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
                 'Torres', 'Peterson', 'Gray', 'Ramirez', 'James', 'Watson', 'Brooks', 'Kelly', 'Sanders', 'Price',
                 'Bennett', 'Wood', 'Barnes', 'Ross', 'Henderson', 'Coleman', 'Jenkins', 'Perry', 'Powell', 'Long',
                 'Patterson', 'Hughes', 'Flores', 'Washington', 'Butler', 'Simmons', 'Foster', 'Gonzales', 'Bryant', 'Alexander',
-                'Black', 'Fletcher', 'Carpenter', 'Mason', 'Cooper', 'Chandler', 'Weaver', 'Tanner', 'Cartwright', 'Shepherd',
-                'Baker', 'Brewer', 'Miller', 'Potter', 'Sawyer', 'Skinner', 'Thatcher', 'Wainwright', 'Wheeler', 'Wright'
+                'Black', 'Fletcher', 'Carpenter', 'Mason', 'Chandler', 'Weaver', 'Tanner', 'Cartwright', 'Shepherd', 'Brewer',
+                'Miller', 'Potter', 'Sawyer', 'Skinner', 'Thatcher', 'Wainwright', 'Wheeler', 'Abbott', 'Ashworth', 'Barclay',
+                'Bates', 'Beaumont', 'Bishop', 'Bradshaw', 'Chester', 'Crawford', 'Dalton', 'Davenport', 'Ellis', 'Fairchild',
+                'Fleming', 'Goddard', 'Hawthorne', 'Ingram', 'Jefferson', 'Kendall', 'Lancaster', 'Mansfield', 'Norwood', 'Oakley',
+                'Pemberton', 'Quincy', 'Radcliffe', 'Seymour', 'Thornton', 'Underwood', 'Vaughn', 'Weston', 'Yardley', 'Zimmerman'
                                 );
-        selected_first_name VARCHAR2(100);
-        selected_last_name VARCHAR2(100);
+        first_name_index NUMBER;
+        last_name_index NUMBER;
+        is_unique BOOLEAN := FALSE;
     BEGIN
-        -- Select a random first name and last name
-        selected_first_name := first_names(GENERATE_RANDOM_NUMBER(1, first_names.COUNT));
-        selected_last_name := last_names(GENERATE_RANDOM_NUMBER(1, last_names.COUNT));
+        -- Generate a unique name
+        WHILE NOT is_unique LOOP
+                -- Select random indexes for first and last names
+                first_name_index := generate_random_number(1, first_names.COUNT);
+                last_name_index := generate_random_number(1, last_names.COUNT);
 
-        -- Combine the first and last name
-        RETURN selected_first_name || ' ' || selected_last_name;
+                -- Check if the index pair already exists
+                is_unique := TRUE;
+                FOR i IN 1 .. generated_name_indexes.COUNT LOOP
+                        IF generated_name_indexes(i).first_name_index = first_name_index AND
+                           generated_name_indexes(i).last_name_index = last_name_index THEN
+                            is_unique := FALSE;
+                            EXIT;
+                        END IF;
+                    END LOOP;
+
+                -- If unique, add the index pair to the collection
+                IF is_unique THEN
+                    generated_name_indexes.EXTEND;
+                    generated_name_indexes(generated_name_indexes.COUNT) := index_pair(first_name_index, last_name_index);
+                END IF;
+            END LOOP;
+
+        -- Return the generated name
+        RETURN first_names(first_name_index) || ' ' || last_names(last_name_index);
     END generate_name;
+
 
     -- Function to generate regiment name
     FUNCTION generate_regiment_name RETURN VARCHAR2 IS
@@ -72,15 +102,32 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
         TYPE name_list IS TABLE OF VARCHAR2(100);
 
         -- Lists for prefixes and regiment names
+        -- Expanded lists for prefixes and regiment names
         prefixes prefix_list := prefix_list(
                 'Black', 'Golden', 'Iron', 'Royal', 'Crimson', 'Silver', 'Emerald', 'Sapphire',
-                'Shadow', 'Storm', 'Fire', 'Frost', 'Thunder', 'Scarlet', 'Azure', 'Obsidian', 'Ivory', 'Verdant'
+                'Shadow', 'Storm', 'Fire', 'Frost', 'Thunder', 'Scarlet', 'Azure', 'Obsidian', 'Ivory', 'Verdant',
+                'Steel', 'Bronze', 'Ruby', 'Diamond', 'Onyx', 'Amber', 'Cobalt', 'Titan', 'Platinum', 'Gilded',
+                'Ebon', 'Blazing', 'Frozen', 'Mystic', 'Radiant', 'Dread', 'Violet', 'Celestial', 'Infernal', 'Solar',
+                'Lunar', 'Ethereal', 'Phantom', 'Spectral', 'Arcane', 'Majestic', 'Regal', 'Noble', 'Vanguard', 'Crimson',
+                'Shining', 'Brilliant', 'Dusky', 'Midnight', 'Dawn', 'Dusk', 'Twilight', 'Aurora', 'Tempest', 'Hallowed',
+                'Sacred', 'Divine', 'Feral', 'Savage', 'Wild', 'Valiant', 'Heroic', 'Gallant', 'Fearless', 'Resolute',
+                'Grim', 'Merciless', 'Relentless', 'Unyielding', 'Eternal', 'Immortal', 'Ancient', 'Primeval', 'Runic', 'Chimeric',
+                'Draconic', 'Mythic', 'Legendary', 'Fabled', 'Glorious', 'Proud', 'Bold', 'Courageous', 'Stalwart', 'Unbroken'
                                 );
 
         names name_list := name_list(
                 'Wolves', 'Eagles', 'Bungaloos', 'Legion', 'Brigade', 'Royal Guard', 'Sentinels',
-                'Lancers', 'Archers', 'Cannoneers', 'Knights', 'Shields', 'Riders', 'Paladins', 'Hawks', 'Dragons'
+                'Lancers', 'Archers', 'Cannoneers', 'Knights', 'Shields', 'Riders', 'Paladins', 'Hawks', 'Dragons',
+                'Falcons', 'Griffins', 'Phoenixes', 'Bears', 'Lions', 'Tigers', 'Panthers', 'Cobras', 'Vipers', 'Scorpions',
+                'Spartans', 'Gladiators', 'Warriors', 'Defenders', 'Guardians', 'Crusaders', 'Avengers', 'Champions', 'Hunters', 'Trackers',
+                'Stalkers', 'Predators', 'Reapers', 'Destroyers', 'Conquerors', 'Invaders', 'Marauders', 'Raiders', 'Corsairs', 'Buccaneers',
+                'Pirates', 'Corsairs', 'Vikings', 'Berserkers', 'Nomads', 'Outriders', 'Pathfinders', 'Explorers', 'Pioneers', 'Trailblazers',
+                'Seafarers', 'Navigators', 'Voyagers', 'Pilgrims', 'Wanderers', 'Rangers', 'Foresters', 'Trackers', 'Scouts', 'Watchers',
+                'Sentinels', 'Wardens', 'Keepers', 'Protectors', 'Avengers', 'Vindicators', 'Retributors', 'Enforcers', 'Executors', 'Judicators',
+                'Inquisitors', 'Templars', 'Zealots', 'Fanatics', 'Crusaders', 'Purifiers', 'Exorcists', 'Redeemers', 'Liberators', 'Saviors',
+                'Messengers', 'Heralds', 'Harbingers', 'Prophets', 'Seers', 'Oracles', 'Visionaries', 'Dreamers', 'Creators', 'Builders'
                            );
+
 
         -- Variables for the generated name
         regiment_number NUMBER;
@@ -88,17 +135,43 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
         selected_prefix VARCHAR2(100);
         selected_name VARCHAR2(100);
         full_name VARCHAR2(255);
+        prefix_index NUMBER;
+        name_index NUMBER;
+        is_unique BOOLEAN := FALSE;
     BEGIN
-        -- Generate a random regiment number between 1 and 999
-        regiment_number := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 99);
+        -- Generate a unique regiment name
+        WHILE NOT is_unique LOOP
+                -- Generate random indexes and regiment number
+                prefix_index := generate_random_number(1, prefixes.COUNT);
+                name_index := generate_random_number(1, names.COUNT);
+                regiment_number := generate_random_number(1, 99);
+
+                -- Check if the combination already exists
+                is_unique := TRUE;
+                FOR i IN 1 .. generated_regiment_indexes.COUNT LOOP
+                        IF generated_regiment_indexes(i).prefix_index = prefix_index AND
+                           generated_regiment_indexes(i).name_index = name_index AND
+                           generated_regiment_indexes(i).regiment_number = regiment_number THEN
+                            is_unique := FALSE;
+                            EXIT;
+                        END IF;
+                    END LOOP;
+
+                -- If unique, add the combination to the collection
+                IF is_unique THEN
+                    generated_regiment_indexes.EXTEND;
+                    generated_regiment_indexes(generated_regiment_indexes.COUNT) := regiment_index(prefix_index, name_index, regiment_number);
+                END IF;
+            END LOOP;
+
+        -- Generate the ordinal suffix
         ordinal_suffix := PROJECT.PKG_S2_REGIMENTS.get_ordinal_suffix(regiment_number);
 
-        -- Select a random prefix and name
-        selected_prefix := prefixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT));
-        selected_name := names(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, names.COUNT));
-
         -- Combine the components
-        IF PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 10) = 1 THEN
+        selected_prefix := prefixes(prefix_index);
+        selected_name := names(name_index);
+
+        IF generate_random_number(1, 10) = 1 THEN
             -- 10% chance to generate a name with only two components
             full_name := TO_CHAR(regiment_number) || ordinal_suffix || ' ' || selected_name;
         ELSE
@@ -106,7 +179,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
             full_name := TO_CHAR(regiment_number) || ordinal_suffix || ' ' || selected_prefix;
 
             -- 10% chance to insert "Cross" between prefix and name
-            IF PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, 10) = 1 THEN
+            IF generate_random_number(1, 10) = 1 THEN
                 full_name := full_name || ' Cross';
             END IF;
 
@@ -115,6 +188,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
 
         RETURN full_name;
     END generate_regiment_name;
+
 
     FUNCTION timestamp_diff(a timestamp, b timestamp)
         RETURN NUMBER IS

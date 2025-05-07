@@ -1,5 +1,20 @@
 CREATE OR REPLACE PACKAGE PKG_S2_regiments AS
 
+    MAX_UNIT_AGE_YEARS CONSTANT PLS_INTEGER := 80;
+    MIN_DEPLOYMENT_AGE CONSTANT PLS_INTEGER := 16;
+    MAX_DEPLOYMENT_AGE CONSTANT PLS_INTEGER := 65;
+    -- Record type to store unique combinations
+    TYPE regiment_index IS RECORD (
+                                      prefix_index NUMBER,
+                                      name_index NUMBER,
+                                      regiment_number NUMBER
+                                  );
+
+    -- Table type to store all generated combinations
+    TYPE regiment_index_table IS TABLE OF regiment_index;
+
+    -- Global collection to store generated regiment indexes
+    generated_regiment_indexes regiment_index_table := regiment_index_table();
     -- Publieke functies/procedures voor S2
     PROCEDURE empty_tables_s2;
 

@@ -31,11 +31,11 @@ END;
 /
 
 BEGIN
-    PKG_SAMEN_REGIMENTS.bewijs_Random_M5();
-    PKG_S1_REGIMENTS.bewijs_milestone_M5_S1();
-    PKG_S2_REGIMENTS.bewijs_milestone_M5_S2();
-end;
-
+    -- PKG_SAMEN_REGIMENTS.bewijs_Random_M5();
+    PKG_S1_REGIMENTS.bewijs_milestone_M5_S1(10,10,10,10,10,10);
+    PKG_S2_REGIMENTS.bewijs_milestone_M5_S2(30, 30, 30, 30);
+END;
+/
 
 --testing
     ALTER PACKAGE PROJECT.PKG_S2_regiments COMPILE BODY;
@@ -99,7 +99,9 @@ END;
 /
 -- Re-enable trigger
 ALTER TRIGGER TRG_CHECK_DEPLOYMENT_OUTCOME ENABLE;
-SELECT * FROM UNIT;
+
+
+SELECT * FROM DEPLOYMENT ORDER BY UNIT_ID;
 
 
 BEGIN
@@ -107,3 +109,14 @@ BEGIN
 END;
 /
 
+SELECT unit_name, COUNT(*) AS occurrences
+FROM Unit
+GROUP BY unit_name
+HAVING COUNT(*) > 1
+ORDER BY occurrences DESC;
+
+SELECT regiment_name, COUNT(*) AS occurrences
+FROM REGIMENT
+GROUP BY REGIMENT_NAME
+HAVING COUNT(*) > 1
+ORDER BY occurrences DESC;
