@@ -903,6 +903,17 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateDeployments(' || num_of_rows_per_unit || ') generated ' || v_total_rows || ' rows in ' || duration || ' seconds.');
     END generateDeployments;
 
+    PROCEDURE generateBaseDataS1(
+        p_num_kingdoms IN NUMBER,
+        p_num_regions IN NUMBER,
+        p_num_locations IN NUMBER
+    ) IS
+    BEGIN
+        PKG_S1_REGIMENTS.generateKingdoms(p_num_kingdoms);
+        PKG_S1_REGIMENTS.generateRegion(p_num_regions);
+        PKG_S1_REGIMENTS.generateLocation(p_num_locations);
+    END generateBaseDataS1;
+
     PROCEDURE bewijs_milestone_M5_S2(
         p_aantalrijenEvents IN NUMBER,
         p_aantalrijenRegiments IN NUMBER,
@@ -916,6 +927,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
     BEGIN
         start_time := CURRENT_TIMESTAMP;
         -- generates hier
+        generateBaseDataS1(30,30,30);
         generateEvents(p_aantalrijenEvents);
         generateRegiments(p_aantalrijenRegiments);
         generateUnits(p_aantalrijenUnits);
@@ -1274,16 +1286,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
     END generateDeployments_bulk;
 
 
-    PROCEDURE generateBaseDataS1(
-        p_num_kingdoms IN NUMBER,
-        p_num_regions IN NUMBER,
-        p_num_locations IN NUMBER
-    ) IS
-    BEGIN
-        PKG_S1_REGIMENTS.generateKingdoms(p_num_kingdoms);
-        PKG_S1_REGIMENTS.generateRegion(p_num_regions);
-        PKG_S1_REGIMENTS.generateLocation(p_num_locations);
-    END generateBaseDataS1;
+
 
     PROCEDURE bewijs_milestone_6_S2(
         p_aantalrijenEvents IN NUMBER,

@@ -31,7 +31,7 @@ CREATE OR REPLACE PACKAGE PKG_SAMEN_regiments AS
 
     FUNCTION generate_regiment_name RETURN VARCHAR2;
 
---     PROCEDURE bewijs_Random_M5;
+    PROCEDURE bewijs_Random_M5;
 
 END PKG_SAMEN_regiments;
 /

@@ -828,12 +828,12 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
 
         v_effected_rows := p_aantalrijenBattle + p_aantalrijenRegiments + p_aantalrijenRegions + p_aantalrijenLocations + p_aantalrijenKingdoms + p_aantalrijenbattle_history;
 
-        INSERT INTO PROCEDURE_LOG (PROCEDURE_NAME, PARAMETERS, ROWS_ADDED, DURATION)
+        /*INSERT INTO PROCEDURE_LOG (PROCEDURE_NAME, PARAMETERS, ROWS_ADDED, DURATION)
         VALUES ('bewijs_milestone_M5_S1',
                 'num_Battles=' || p_aantalrijenBattle || ', num_Regions=' || p_aantalrijenRegions || ', num_Locations=' || p_aantalrijenLocations,
                 ', num_Kingdoms=' || p_aantalrijenKingdoms || ', num_Battle_Histories=' || p_aantalrijenbattle_history ||
                 v_effected_rows, duration);
-
+*/
         COMMIT;
 
     END bewijs_milestone_M5_S1;
