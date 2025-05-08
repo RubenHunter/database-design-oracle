@@ -6,6 +6,7 @@ CREATE OR REPLACE PACKAGE PKG_S1_regiments AS
     KINGDOM_ESTABLISHED_END_DATE CONSTANT DATE := TO_DATE('1299-12-31', 'YYYY-MM-DD');
     MIN_BATTLE_CASUALTIES CONSTANT NUMBER := 100;
     MAX_BATTLE_CASUALTIES CONSTANT NUMBER := 80000;
+    BATTLE_DATE_END_DATE CONSTANT DATE := TO_DATE('1600-01-01', 'YYYY-MM-DD');
 
     PROCEDURE empty_tables_s1;
 
@@ -18,7 +19,6 @@ CREATE OR REPLACE PACKAGE PKG_S1_regiments AS
         p_aantalrijenLocations IN NUMBER,
         p_aantalrijenKingdoms IN NUMBER,
         p_aantalrijenbattle_history IN NUMBER
-        --etc
     );
 
     PROCEDURE bewijs_milestone_6_S1(
