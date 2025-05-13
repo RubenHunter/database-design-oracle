@@ -141,29 +141,29 @@ CREATE TABLE PROCEDURE_LOG (
                                CONSTRAINT PROCEDURE_LOG_PK PRIMARY KEY (LOG_ID)
 );
 
--- Trigger to ensure Unit_birth_date is before Deployment start_date
-CREATE OR REPLACE TRIGGER trg_check_unit_birth_date
-    BEFORE INSERT OR UPDATE ON Deployment
-    FOR EACH ROW
-DECLARE
-    unit_birth_date DATE;
-BEGIN
-    SELECT unit_birth_date INTO unit_birth_date FROM Unit WHERE unit_id = :NEW.unit_id;
-    IF :NEW.start_date < unit_birth_date THEN
-        RAISE_APPLICATION_ERROR(-20001, 'Deployment start_date must be after Unit_birth_date');
-    END IF;
-END;
-/
--- Trigger to ensure deployment_outcome is empty if end_date is empty (ongoing deployment)
-CREATE OR REPLACE TRIGGER trg_check_deployment_outcome
-    BEFORE INSERT OR UPDATE ON Deployment
-    FOR EACH ROW
-BEGIN
-    IF :NEW.end_date IS NULL AND :NEW.deployment_outcome IS NOT NULL THEN
-        RAISE_APPLICATION_ERROR(-20002, 'Deployment outcome must be empty if end_date is empty');
-    END IF;
-END;
-/
+-- -- Trigger to ensure Unit_birth_date is before Deployment start_date
+-- CREATE OR REPLACE TRIGGER trg_check_unit_birth_date
+--     BEFORE INSERT OR UPDATE ON Deployment
+--     FOR EACH ROW
+-- DECLARE
+--     unit_birth_date DATE;
+-- BEGIN
+--     SELECT unit_birth_date INTO unit_birth_date FROM Unit WHERE unit_id = :NEW.unit_id;
+--     IF :NEW.start_date < unit_birth_date THEN
+--         RAISE_APPLICATION_ERROR(-20001, 'Deployment start_date must be after Unit_birth_date');
+--     END IF;
+-- END;
+-- /
+-- -- Trigger to ensure deployment_outcome is empty if end_date is empty (ongoing deployment)
+-- CREATE OR REPLACE TRIGGER trg_check_deployment_outcome
+--     BEFORE INSERT OR UPDATE ON Deployment
+--     FOR EACH ROW
+-- BEGIN
+--     IF :NEW.end_date IS NULL AND :NEW.deployment_outcome IS NOT NULL THEN
+--         RAISE_APPLICATION_ERROR(-20002, 'Deployment outcome must be empty if end_date is empty');
+--     END IF;
+-- END;
+-- /
 
 
 -- Triggers

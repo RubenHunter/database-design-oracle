@@ -44,7 +44,12 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
                 'Sebastian', 'Theodore', 'Vincent', 'Wilfred', 'Xavier', 'Zachary', 'Arnold', 'Bernard', 'Clive', 'Duncan',
                 'Eugene', 'Malcolm', 'Percy', 'Alistair', 'Trevor', 'Neville', 'Cyril', 'Desmond', 'Edgar',
                 'Fitzroy', 'Giles', 'Harvey', 'Ivor', 'Jasper', 'Kelvin', 'Leonard', 'Maurice', 'Orlando',
-                'Reginald', 'Stanley', 'Terrence', 'Ulysses', 'Wesley', 'Yves', 'Zebedee'
+                'Reginald', 'Stanley', 'Terrence', 'Ulysses', 'Wesley', 'Yves', 'Zebedee',
+                'Abel', 'Alaric', 'Aldric', 'Ambrosius', 'Augustine', 'Barnaby', 'Bartholomew', 'Benedictus', 'Casimir', 'Clarence',
+                'Cornelius', 'Cuthbert', 'Damian', 'Digory', 'Dorian', 'Eamon', 'Eldred', 'Emery', 'Ethan', 'Ezekiel',
+                'Fabian', 'Florian', 'Gideon', 'Hadrian', 'Hawthorne', 'Ignatius', 'Isidore', 'Ivan', 'Julius', 'Kenelm',
+                'Leander', 'Llewellyn', 'Lucian', 'Manfred', 'Matthias', 'Maximilian', 'Merrick', 'Nathaniel', 'Nestor', 'Octavius',
+                'Pascal', 'Phineas', 'Quintus', 'Raphael', 'Rupert', 'Seraphim', 'Sylvester', 'Tobias', 'Urban', 'Winston'
                                  );
 
         last_names name_list := name_list(
@@ -61,7 +66,15 @@ CREATE OR REPLACE PACKAGE BODY PKG_SAMEN_regiments AS
                 'Miller', 'Potter', 'Sawyer', 'Skinner', 'Thatcher', 'Wainwright', 'Wheeler', 'Abbott', 'Ashworth', 'Barclay',
                 'Bates', 'Beaumont', 'Bishop', 'Bradshaw', 'Chester', 'Crawford', 'Dalton', 'Davenport', 'Ellis', 'Fairchild',
                 'Fleming', 'Goddard', 'Hawthorne', 'Ingram', 'Jefferson', 'Kendall', 'Lancaster', 'Mansfield', 'Norwood', 'Oakley',
-                'Pemberton', 'Quincy', 'Radcliffe', 'Seymour', 'Thornton', 'Underwood', 'Vaughn', 'Weston', 'Yardley', 'Zimmerman'
+                'Pemberton', 'Quincy', 'Radcliffe', 'Seymour', 'Thornton', 'Underwood', 'Vaughn', 'Weston', 'Yardley', 'Zimmerman',
+                'Armstrong', 'Atkinson', 'Baldwin', 'Benson', 'Blair', 'Booth', 'Boyd', 'Brady', 'Briggs', 'Brock',
+                'Buckley', 'Burke', 'Burnett', 'Caldwell', 'Calhoun', 'Carver', 'Chambers', 'Clarke', 'Clayton', 'Conway',
+                'Corbett', 'Cunningham', 'Daley', 'Dawson', 'Delaney', 'Dickson', 'Dodson', 'Donovan', 'Doyle', 'Drake',
+                'Dudley', 'Duke', 'Dunbar', 'Eaton', 'Finch', 'Foley', 'Forbes', 'Franklin', 'Fraser', 'Gaines',
+                'Gallagher', 'Garland', 'Gentry', 'Granger', 'Griffin', 'Groves', 'Harding', 'Harmon', 'Heath', 'Hobbs',
+                'Hogan', 'Holmes', 'Hooper', 'Horne', 'Jarvis', 'Joyce', 'Kirk', 'Knox', 'Langley', 'Lawson',
+                'Lloyd', 'Maddox', 'Marsh', 'McBride', 'McKinley', 'Melton', 'Merrill', 'Monroe', 'Montgomery', 'Nash',
+                'Norton', 'Oakes', 'Page', 'Pennington', 'Pratt', 'Quinton', 'Raleigh', 'Randall', 'Reeves', 'Riggs'
                                 );
         first_name_index NUMBER;
         last_name_index NUMBER;
