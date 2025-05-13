@@ -41,6 +41,9 @@ CREATE OR REPLACE PACKAGE PKG_S1_regiments AS
 
     PROCEDURE generateRegion(num_of_rows IN NUMBER);
     PROCEDURE generateLocation(num_of_rows IN NUMBER);
+    PROCEDURE generateKingdoms_bulk(num_of_rows IN NUMBER);
+    PROCEDURE generateLocation_bulk(num_of_rows IN NUMBER);
+    PROCEDURE generateRegion_bulk(num_of_rows IN NUMBER);
 
     -- alle generates public voor PKG_SAMEN_REGIMENTS.random_bewijs
     FUNCTION generate_Region_name RETURN VARCHAR2;
@@ -48,6 +51,7 @@ CREATE OR REPLACE PACKAGE PKG_S1_regiments AS
     FUNCTION generate_Location_name RETURN VARCHAR2;
     FUNCTION generate_Kingdom_name RETURN VARCHAR2;
     FUNCTION generate_capital_city RETURN VARCHAR2;
+
 
     FUNCTION generate_Battle_name(
         t_kingdom_names IN SYS.ODCIVARCHAR2LIST,

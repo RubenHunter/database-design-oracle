@@ -1067,6 +1067,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
     BEGIN
         -- Empty tables
         empty_tables_s1();
+        PKG_S2_REGIMENTS.empty_tables_s2();
         --         bewijs_milestone_M4_S1();
 
 
@@ -1085,6 +1086,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
 
         IF p_mode = 'BOTH' THEN
             empty_tables_s1();
+            PKG_S2_REGIMENTS.empty_tables_s2();
         END IF;
 
         -- Execute BULK mode
@@ -1093,7 +1095,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
             generateRegion_bulk(p_aantalrijenRegions);
             generateLocation_bulk(p_aantalrijenLocations);
             generateKingdoms_bulk(p_aantalrijenKingdoms);
-            PKG_S2_REGIMENTS.generateRegiments(p_aantalrijenRegiments);
+            PKG_S2_REGIMENTS.GENERATEREGIMENTS_BULK(p_aantalrijenRegiments);
             generateBattles_bulk(p_aantalrijenBattle);
             generateBattle_Histories_bulk(p_aantalrijenbattle_history);
             end_time := CURRENT_TIMESTAMP;
@@ -1117,4 +1119,5 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         DBMS_OUTPUT.PUT_LINE('bewijs_milestone_6_S1 executed in mode: ' || p_mode || ' with total duration: ' || duration || ' seconds.');
     END bewijs_milestone_6_S1;
 END PKG_S1_regiments;
+/
 
