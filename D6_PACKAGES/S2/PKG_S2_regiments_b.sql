@@ -1,5 +1,6 @@
 CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
-
+    PRAGMA SERIALLY_REUSABLE;
+    -- EMPTY TABLES S2
     PROCEDURE empty_tables_s2 AS
     BEGIN
         -- Disable foreign key constraints
@@ -40,8 +41,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         generated_regiment_indexes.DELETE;
     END empty_tables_s2;
 
-
-    -- Lookup function for regiment
+    -- Lookup functions
     FUNCTION lookup_regiment(
         p_regiment_name VARCHAR2
     ) RETURN NUMBER AS
@@ -59,7 +59,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
             RETURN NULL;
     END lookup_regiment;
 
-    -- Lookup function for unit
     FUNCTION lookup_unit(
         p_unit_name VARCHAR2
     ) RETURN NUMBER AS
@@ -77,7 +76,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
             RETURN NULL;
     END lookup_unit;
 
-    -- Lookup function for event type
     FUNCTION lookup_event_type(
         p_event_type_name VARCHAR2
     ) RETURN NUMBER AS
@@ -95,7 +93,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
             RETURN NULL;
     END lookup_event_type;
 
-    -- Lookup function for location
     FUNCTION lookup_location(
         p_location_name VARCHAR2
     ) RETURN NUMBER AS
@@ -113,7 +110,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
             RETURN NULL;
     END lookup_location;
 
--- Procedure to add a regiment
+    -- Add procedures
     PROCEDURE add_regiment(
         p_regiment_name VARCHAR2,
         p_regiment_role VARCHAR2,
@@ -141,7 +138,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         END IF;
     END add_regiment;
 
-    -- Procedure to add a unit
     PROCEDURE add_unit(
         p_unit_name VARCHAR2,
         p_unit_role VARCHAR2,
@@ -160,7 +156,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         COMMIT;
     END add_unit;
 
-    -- Procedure to add an event type
     PROCEDURE add_event_type(
         p_event_type_name VARCHAR2,
         p_starting_position VARCHAR2,
@@ -187,7 +182,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         END IF;
     END add_event_type;
 
-    -- Procedure to add a location
     PROCEDURE add_location(
         p_location_name VARCHAR2,
         p_region_name VARCHAR2
@@ -212,7 +206,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         END IF;
     END add_location;
 
-    -- Procedure to add a deployment
     PROCEDURE add_deployment(
         p_event_type_name VARCHAR2,
         p_unit_name VARCHAR2,
@@ -238,7 +231,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         COMMIT;
     END add_deployment;
 
-
+    -- M4
     PROCEDURE bewijs_milestone_M4_S2 AS
     BEGIN
         -- Insert records into Regiment
@@ -296,7 +289,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
     END bewijs_milestone_M4_S2;
 
 
--- EVENT TYPE TABLE GENERATES
+    -- EVENT TYPE TABLE GENERATES
     FUNCTION generate_Event_type_name RETURN VARCHAR2 IS
         TYPE event_type_list_type IS TABLE OF VARCHAR2(100);
         event_types event_type_list_type := event_type_list_type('Battle', 'Skirmish', 'Ambush', 'Siege', 'Reconnaissance', 'Infiltration', 'Evacuation', 'Counterattack');
@@ -382,46 +375,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         RETURN selected_prefix || ' ' || selected_suffix;
     END generate_Event_tactical_objective;
 
-    PROCEDURE generateEvents(num_of_rows IN NUMBER) AS
-        v_event_type_name VARCHAR2(100);
-        v_starting_position VARCHAR2(100);
-        v_formation_used VARCHAR2(100);
-        v_strategic_importance VARCHAR2(100);
-        v_weather_conditions VARCHAR2(100);
-        v_tactical_objective VARCHAR2(100);
-        v_count     NUMBER := 0;  -- Variable to track the number of rows inserted
-        start_time TIMESTAMP;
-        end_time TIMESTAMP;
-        duration NUMBER;
-    BEGIN
-        -- Start timing
-        start_time := CURRENT_TIMESTAMP;
-        FOR i IN 1 .. num_of_rows LOOP
-            v_event_type_name := generate_Event_Type_name();
-            v_starting_position := generate_Event_starting_position();
-            v_formation_used := generate_Event_formation_used();
-            v_strategic_importance := generate_Event_strategic_importance();
-            v_weather_conditions := generate_Event_weather_conditions();
-            v_tactical_objective := generate_Event_tactical_objective();
-
-            INSERT INTO Event_Type (event_type_name, starting_position, formation_used, strategic_importance, weather_conditions, tactical_objective)
-            VALUES (v_event_type_name, v_starting_position, v_formation_used, v_strategic_importance, v_weather_conditions, v_tactical_objective);
-
-            -- Use SQL%ROWCOUNT to confirm the row was inserted
-            IF SQL%ROWCOUNT = 1 THEN
-                v_count := v_count + 1;  -- Increment the counter for each successful insert
-            END IF;
-        END LOOP;
-        COMMIT;  -- Commit the transaction
-        -- End timing
-        end_time := CURRENT_TIMESTAMP;
-        duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
-        -- Log the number of rows inserted
-        DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateEvents(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
-    END generateEvents;
-
--- REGIMENT TABLE GENERATES
-    -- Function to get ordinal suffix
+    -- REGIMENT TABLE GENERATES
     FUNCTION get_ordinal_suffix(num NUMBER) RETURN VARCHAR2 IS
     BEGIN
         IF MOD(num, 100) IN (11, 12, 13) THEN
@@ -436,8 +390,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
             RETURN 'th';
         END IF;
     END get_ordinal_suffix;
-
--- Function to generate regiment name
     FUNCTION generate_regiment_name RETURN VARCHAR2 IS
         -- Declare local types
         TYPE prefix_list IS TABLE OF VARCHAR2(100);
@@ -527,7 +479,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
 
         RETURN full_name;
     END generate_regiment_name;
-
     FUNCTION generate_regiment_role RETURN VARCHAR2 IS
         TYPE regiment_role_list IS TABLE OF VARCHAR2(100);
         regiment_roles regiment_role_list := regiment_role_list(
@@ -544,49 +495,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         RETURN selected_role;
     END generate_regiment_role;
 
-    PROCEDURE generateRegiments(num_of_rows IN NUMBER) AS
-        TYPE type_tab_kingdom_id is TABLE OF KINGDOM.KINGDOM_ID%TYPE;
-        t_kingdom_ids type_tab_kingdom_id;
-
-        v_regiment_name VARCHAR2(100);
-        v_regiment_role VARCHAR2(100);
-        v_commander VARCHAR2(100);
-        v_established_date DATE;
-        v_kingdom_id NUMBER;
-        v_count NUMBER := 0;  -- Variable to track the number of rows inserted
-        start_time TIMESTAMP;
-        end_time TIMESTAMP;
-        duration NUMBER;
-    BEGIN
-        -- Start timing
-        start_time := CURRENT_TIMESTAMP;
-        SELECT KINGDOM_ID BULK COLLECT INTO t_kingdom_ids FROM KINGDOM;
-        FOR i IN 1 .. num_of_rows LOOP
-                v_regiment_name := generate_regiment_name();
-                v_regiment_role := generate_regiment_role();
-                v_commander := PKG_SAMEN_REGIMENTS.generate_name();
-                v_established_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(TO_DATE('1300-01-01', 'YYYY-MM-DD'), TO_DATE('1500-12-31', 'YYYY-MM-DD'));
-                v_kingdom_id := t_kingdom_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_kingdom_ids.COUNT));
-
-                INSERT INTO Regiment (regiment_name, regiment_role, commander, established_date, kingdom_id)
-                VALUES (v_regiment_name, v_regiment_role, v_commander, v_established_date, v_kingdom_id);
-
-                -- Use SQL%ROWCOUNT to confirm the row was inserted
-                IF SQL%ROWCOUNT = 1 THEN
-                    v_count := v_count + 1;  -- Increment the counter for each successful insert
-                END IF;
-            END LOOP;
-        COMMIT;  -- Commit the transaction
-        -- End timing
-        end_time := CURRENT_TIMESTAMP;
-        duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
-        -- Log the number of rows inserted
-        DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateRegiments(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
-
-    END generateRegiments;
-
-
--- UNIT TABLE GENERATES
+    -- UNIT TABLE GENERATES
     FUNCTION generate_unit_role RETURN VARCHAR2 IS
         TYPE unit_role_list IS TABLE OF VARCHAR2(100);
         unit_roles unit_role_list := unit_role_list(
@@ -640,13 +549,12 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
                 'Strategist',
                 'Tactician'
                                      );
-            selected_role VARCHAR2(255);
+        selected_role VARCHAR2(255);
 
     BEGIN
         selected_role := unit_roles(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, unit_roles.COUNT));
         RETURN selected_role;
     END generate_unit_role;
-
     FUNCTION generate_unit_equipment(p_unit_role VARCHAR2) RETURN VARCHAR2 IS
         TYPE equipment_list IS TABLE OF VARCHAR2(100);
         melee_weapons equipment_list := equipment_list('Longsword', 'Shortsword', 'Dagger', 'Mace', 'Axe', 'Spear', 'Halberd');
@@ -681,6 +589,106 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
 
         RETURN selected_equipment;
     END generate_unit_equipment;
+
+    -- DEPLOYMENT TABLE GENERATES
+
+    FUNCTION generate_supply_status RETURN VARCHAR2 IS
+        TYPE supply_status_list IS TABLE OF VARCHAR2(100);
+        supply_statuses supply_status_list := supply_status_list('Adequate', 'Low', 'Critical', 'High', 'Sufficient', 'Insufficient', 'Abundant', 'Scarce', 'Depleted', 'Excessive');
+        selected_supply_status VARCHAR2(255);
+    BEGIN
+        selected_supply_status := supply_statuses(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, supply_statuses.COUNT));
+        RETURN selected_supply_status;
+    END generate_supply_status;
+    FUNCTION generate_deployment_outcome RETURN VARCHAR2 IS
+        TYPE deployment_outcome_list IS TABLE OF VARCHAR2(100);
+        deployment_outcomes deployment_outcome_list := deployment_outcome_list('Victory', 'Defeat', 'Draw', 'Retreat', 'Success', 'Failure', 'Stalemate', 'Surrender', 'Capture', 'Evacuation');
+        selected_deployment_outcome VARCHAR2(255);
+    BEGIN
+        selected_deployment_outcome := deployment_outcomes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, deployment_outcomes.COUNT));
+        RETURN selected_deployment_outcome;
+    END generate_deployment_outcome;
+
+
+    -- DATA GENERATION PROCEDURES SINGLE-INSERTS
+    PROCEDURE generateEvents(num_of_rows IN NUMBER) AS
+        v_event_type_name VARCHAR2(100);
+        v_starting_position VARCHAR2(100);
+        v_formation_used VARCHAR2(100);
+        v_strategic_importance VARCHAR2(100);
+        v_weather_conditions VARCHAR2(100);
+        v_tactical_objective VARCHAR2(100);
+        v_count     NUMBER := 0;  -- Variable to track the number of rows inserted
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
+    BEGIN
+        -- Start timing
+        start_time := CURRENT_TIMESTAMP;
+        FOR i IN 1 .. num_of_rows LOOP
+            v_event_type_name := generate_Event_Type_name();
+            v_starting_position := generate_Event_starting_position();
+            v_formation_used := generate_Event_formation_used();
+            v_strategic_importance := generate_Event_strategic_importance();
+            v_weather_conditions := generate_Event_weather_conditions();
+            v_tactical_objective := generate_Event_tactical_objective();
+
+            INSERT INTO Event_Type (event_type_name, starting_position, formation_used, strategic_importance, weather_conditions, tactical_objective)
+            VALUES (v_event_type_name, v_starting_position, v_formation_used, v_strategic_importance, v_weather_conditions, v_tactical_objective);
+
+            -- Use SQL%ROWCOUNT to confirm the row was inserted
+            IF SQL%ROWCOUNT = 1 THEN
+                v_count := v_count + 1;  -- Increment the counter for each successful insert
+            END IF;
+        END LOOP;
+        COMMIT;  -- Commit the transaction
+        -- End timing
+        end_time := CURRENT_TIMESTAMP;
+        duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
+        -- Log the number of rows inserted
+        DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateEvents(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
+    END generateEvents;
+
+    PROCEDURE generateRegiments(num_of_rows IN NUMBER) AS
+        TYPE type_tab_kingdom_id is TABLE OF KINGDOM.KINGDOM_ID%TYPE;
+        t_kingdom_ids type_tab_kingdom_id;
+
+        v_regiment_name VARCHAR2(100);
+        v_regiment_role VARCHAR2(100);
+        v_commander VARCHAR2(100);
+        v_established_date DATE;
+        v_kingdom_id NUMBER;
+        v_count NUMBER := 0;  -- Variable to track the number of rows inserted
+        start_time TIMESTAMP;
+        end_time TIMESTAMP;
+        duration NUMBER;
+    BEGIN
+        -- Start timing
+        start_time := CURRENT_TIMESTAMP;
+        SELECT KINGDOM_ID BULK COLLECT INTO t_kingdom_ids FROM KINGDOM;
+        FOR i IN 1 .. num_of_rows LOOP
+                v_regiment_name := generate_regiment_name();
+                v_regiment_role := generate_regiment_role();
+                v_commander := PKG_SAMEN_REGIMENTS.generate_name();
+                v_established_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(TO_DATE('1300-01-01', 'YYYY-MM-DD'), TO_DATE('1500-12-31', 'YYYY-MM-DD'));
+                v_kingdom_id := t_kingdom_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_kingdom_ids.COUNT));
+
+                INSERT INTO Regiment (regiment_name, regiment_role, commander, established_date, kingdom_id)
+                VALUES (v_regiment_name, v_regiment_role, v_commander, v_established_date, v_kingdom_id);
+
+                -- Use SQL%ROWCOUNT to confirm the row was inserted
+                IF SQL%ROWCOUNT = 1 THEN
+                    v_count := v_count + 1;  -- Increment the counter for each successful insert
+                END IF;
+            END LOOP;
+        COMMIT;  -- Commit the transaction
+        -- End timing
+        end_time := CURRENT_TIMESTAMP;
+        duration := PKG_SAMEN_REGIMENTS.TIMESTAMP_DIFF(end_time, start_time);
+        -- Log the number of rows inserted
+        DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateRegiments(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
+
+    END generateRegiments;
 
     PROCEDURE generateUnits(num_of_rows IN NUMBER) AS
         -- Cursor to fetch regiments
@@ -754,26 +762,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         -- Log the number of rows inserted
         DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateUnits(' || num_of_rows || ') generated ' || v_count || ' rows in ' || duration || ' seconds.');
     END generateUnits;
-
-
--- DEPLOYMENT TABLE GENERATES
-
-    FUNCTION generate_supply_status RETURN VARCHAR2 IS
-        TYPE supply_status_list IS TABLE OF VARCHAR2(100);
-        supply_statuses supply_status_list := supply_status_list('Adequate', 'Low', 'Critical', 'High', 'Sufficient', 'Insufficient', 'Abundant', 'Scarce', 'Depleted', 'Excessive');
-        selected_supply_status VARCHAR2(255);
-    BEGIN
-        selected_supply_status := supply_statuses(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, supply_statuses.COUNT));
-        RETURN selected_supply_status;
-    END generate_supply_status;
-    FUNCTION generate_deployment_outcome RETURN VARCHAR2 IS
-        TYPE deployment_outcome_list IS TABLE OF VARCHAR2(100);
-        deployment_outcomes deployment_outcome_list := deployment_outcome_list('Victory', 'Defeat', 'Draw', 'Retreat', 'Success', 'Failure', 'Stalemate', 'Surrender', 'Capture', 'Evacuation');
-        selected_deployment_outcome VARCHAR2(255);
-    BEGIN
-        selected_deployment_outcome := deployment_outcomes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, deployment_outcomes.COUNT));
-        RETURN selected_deployment_outcome;
-    END generate_deployment_outcome;
 
     PROCEDURE generateDeployments(
         num_of_rows_per_unit IN NUMBER
@@ -903,6 +891,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateDeployments(' || num_of_rows_per_unit || ') generated ' || v_total_rows || ' rows in ' || duration || ' seconds.');
     END generateDeployments;
 
+    -- M5
     PROCEDURE generateBaseDataS1(
         p_num_kingdoms IN NUMBER,
         p_num_regions IN NUMBER,
@@ -913,7 +902,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         PKG_S1_REGIMENTS.generateRegion(p_num_regions);
         PKG_S1_REGIMENTS.generateLocation(p_num_locations);
     END generateBaseDataS1;
-
     PROCEDURE bewijs_milestone_M5_S2(
         p_aantalrijenEvents IN NUMBER,
         p_aantalrijenRegiments IN NUMBER,
@@ -955,8 +943,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
     END bewijs_milestone_M5_S2;
 
 
-
-    -- M7 Bulk generation
+    -- DATA GENERATION PROCEDURES BULK OPERATIONS
     PROCEDURE generateEvents_bulk(num_of_rows IN NUMBER) AS
         TYPE event_type_table IS TABLE OF Event_Type%ROWTYPE;
         event_data event_type_table;
@@ -1023,7 +1010,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         COMMIT;
     END generateEvents_bulk;
 
-
     PROCEDURE generateRegiments_bulk(num_of_rows IN PLS_INTEGER) AS
         TYPE reg_tab_t IS TABLE OF Regiment%ROWTYPE;
         regiments reg_tab_t;
@@ -1079,7 +1065,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateRegiment_bulk(' || num_of_rows || ') generated ' || v_rows_affected || ' rows in ' || duration || ' seconds.');
         COMMIT;
     END generateRegiments_bulk;
-
 
     PROCEDURE generateUnits_bulk(num_of_rows_per_regiment IN NUMBER) AS
         TYPE unit_table_type IS TABLE OF Unit%ROWTYPE;
@@ -1285,9 +1270,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' generateDeployments_bulk(' || num_of_rows_per_unit || ') generated ' || v_total_rows || ' rows in ' || duration || ' seconds.');
     END generateDeployments_bulk;
 
-
-
-
+    -- M6
     PROCEDURE bewijs_milestone_6_S2(
         p_aantalrijenEvents IN NUMBER,
         p_aantalrijenRegiments IN NUMBER,
@@ -1305,12 +1288,13 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
         DBMS_OUTPUT.PUT_LINE('DBMS_OUTPUT.PUT_LINE(''COMPARISON SINGLE BULK - bewijs_milestone_6_S2'');');
 
         -- Clear tables and populate with M4 data
-        empty_tables_s2;
-        PKG_S1_REGIMENTS.EMPTY_TABLES_S1();
-        generateBaseDataS1(30, 40, 100);
+
 
         -- Execute single insert logic if mode is 'SINGLE' or 'BOTH'
         IF p_mode IN ('SINGLE', 'BOTH') THEN
+            empty_tables_s2;
+            PKG_S1_REGIMENTS.EMPTY_TABLES_S1();
+            generateBaseDataS1(30, 40, 100);
             DBMS_OUTPUT.PUT_LINE(' ');
             DBMS_OUTPUT.PUT_LINE(TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF3') || ' Starting SINGLE insert logic...');
             start_time := SYSTIMESTAMP;
@@ -1402,3 +1386,4 @@ CREATE OR REPLACE PACKAGE BODY PKG_S2_regiments AS
 
     END TEST123;
 END PKG_S2_regiments;
+/
