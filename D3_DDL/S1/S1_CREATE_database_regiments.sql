@@ -78,6 +78,7 @@ CREATE TABLE Battle_history (
                                 regiment_id NUMBER NOT NULL,
                                 region_id NUMBER NOT NULL,
                                 battle_date DATE NOT NULL,
+                                battle_summary CLOB,
                                 CONSTRAINT BATTLE_HISTORY_MERGED_PK_ID PRIMARY KEY (battle_id, regiment_id, region_id),
                                 CONSTRAINT BATTLE_BATTLE_HISTORY_FK FOREIGN KEY (battle_id) REFERENCES Battle (battle_id),
                                 CONSTRAINT REGION_BATTLE_HISTORY_FK FOREIGN KEY (region_id) REFERENCES Region (region_id),

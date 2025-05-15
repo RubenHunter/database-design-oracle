@@ -320,21 +320,25 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
     FUNCTION generate_Region_name RETURN VARCHAR2 IS
         TYPE prefix_list IS TABLE OF VARCHAR2(100);
         TYPE suffix_list IS TABLE OF VARCHAR2(100);
+        TYPE infix_list IS TABLE OF VARCHAR2(100);
         prefixes prefix_list := prefix_list (
                 'Avalon', 'Frozen', 'Carpathian', 'Sunfire', 'Highland',
                 'Emerald', 'Crimson', 'Golden', 'Silver', 'Shadow',
                 'Mystic', 'Eternal', 'Ancient', 'Sacred', 'Hidden',
-                'Stormy', 'Blazing', 'Whispering', 'Shimmering', 'Radiant',
+                'Stormy', 'Blaze', 'Whisper', 'Shimmer', 'Radiant',
                 'Dark', 'Bright', 'Lush', 'Verdant', 'Majestic',
                 'Celestial', 'Infernal', 'Glacial', 'Arid', 'Serene',
                 'Ironwood', 'Obsidian', 'Sapphire', 'Thunder', 'Hollow',
-                'Celadon', 'Ember', 'Duskwind', 'Bramble', 'Ashen',
-                'Quartz', 'Runestone', 'Wildheart', 'Dreadmoor', 'Winterborne',
-                'Starfall', 'Dreaming', 'Wolfshade', 'Deepveil', 'Snowveil',
-                'Thornspire', 'Cinder', 'Grimhollow', 'Moonlit', 'Dawnsreach',
-                'Skystone', 'Fallow', 'Ironvale', 'Ghostpine', 'Redleaf',
-                'Azure', 'Starborne', 'Frostfire', 'Stormwatch', 'Sunshadow', 'Nightshade'
+                'Celadon', 'Ember', 'Dusk', 'Bramble', 'Ashen',
+                'Quartz', 'Rune', 'Wildheart', 'Dread', 'Winter',
+                'Starfall', 'Dream', 'Wolfshade', 'Deep', 'Snow',
+                'Thorn', 'Cinder', 'Grim', 'Moonlit', 'Dawns',
+                'Sky', 'Fallow', 'Iron', 'Ghost', 'Redleaf',
+                'Azure', 'Star', 'Frost', 'Storm', 'Sun', 'Night'
                                 );
+        infixes infix_list := infix_list(
+                'stone', 'borne', 'watch', 'vale', 'shade', 'shadow', 'wood', 'moor', 'reach', 'fall', 'pine', 'spire', 'veil', 'bloom', 'fire'
+                              );
         suffixes suffix_list := suffix_list(
                 'Plains', 'Fjords', 'Forest', 'Dunes', 'Steppes',
                 'Valley', 'Hills', 'Peaks', 'Canyon',
@@ -355,13 +359,15 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
                                 );
         selected_prefix_id NUMBER;
         selected_suffix_id NUMBER;
+        selected_infix_id NUMBER;
         combination_key VARCHAR2(200);
     BEGIN
         LOOP
             selected_prefix_id := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT);
             selected_suffix_id := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, suffixes.COUNT);
+            selected_infix_id := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, infixes.COUNT);
 
-            combination_key := TO_CHAR(selected_prefix_id) || '-' || TO_CHAR(selected_suffix_id);
+            combination_key := TO_CHAR(selected_prefix_id) || '-' || TO_CHAR(selected_infix_id) || '-' || TO_CHAR(selected_suffix_id);
 
             IF g_used_region_name_combos.EXISTS(combination_key) THEN
                 -- If the combination is used, retry
@@ -369,7 +375,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
             ELSE
                 -- If the combination is unique, add it to the list and return the name
                 g_used_region_name_combos(combination_key) := TRUE;
-                RETURN prefixes(selected_prefix_id) || ' ' || suffixes(selected_suffix_id);
+                RETURN prefixes(selected_prefix_id) || infixes(selected_infix_id) || ' ' || suffixes(selected_suffix_id);
             END IF;
 
         end loop;
@@ -393,24 +399,47 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
     FUNCTION generate_Location_name RETURN VARCHAR2 IS
         TYPE prefix_list IS TABLE OF VARCHAR2(100);
         TYPE suffix_list IS TABLE OF VARCHAR2(100);
+        TYPE infix_list IS TABLE OF VARCHAR2(100);
         prefixes prefix_list := prefix_list(
                 'Fort', 'Castle', 'Camp', 'Outpost', 'Village',
                 'Town', 'City', 'Harbor', 'Sanctuary', 'Temple',
                 'Ruins', 'Cavern', 'Mine', 'Tower', 'Keep',
-                'Stronghold', 'Citadel', 'Encampment', 'Haven', 'Refuge'
+                'Stronghold', 'Citadel', 'Encampment', 'Haven', 'Refuge',
+                'Bastion', 'Watchtower', 'Crossroads', 'Shrine', 'Chapel',
+                'Monastery', 'Barracks', 'Garrison', 'Bridge', 'Lookout',
+                'Dock', 'Port', 'Hall', 'Grove', 'Cove',
+                'Gate', 'Lighthouse', 'Manor', 'Altar', 'Retreat'
+                                );
+        infixes infix_list := infix_list(
+                'of',
+                'under the',
+                'within the',
+                'beyond the',
+                'beneath the',
+                'among the',
+                'at the',
+                'before the',
+                'near the',
+                'behind the'
                                 );
         suffixes suffix_list := suffix_list(
                 'Echoes', 'Whispers', 'Horizons', 'Shadows', 'Unknown',
                 'Beyond', 'Depths', 'Heights', 'Veil', 'Abyss',
                 'Mist', 'Void', 'Realm', 'Passage', 'Shroud',
-                'Rift', 'Haven', 'Expanse', 'Edge', 'Obscure'
+                'Rift', 'Haven', 'Expanse', 'Edge', 'Obscure',
+                'Ashes', 'Frost', 'Dawn', 'Silence', 'Secrets',
+                'Thorns', 'Glimmer', 'Cinders', 'Twilight', 'Embers',
+                'Storm', 'Gloom', 'Light', 'Reckoning', 'Hope',
+                'Ruins', 'Hollows', 'Graves', 'Omen', 'Embrace'
                                 );
         selected_prefix VARCHAR2(100);
         selected_suffix VARCHAR2(100);
+        selected_infix VARCHAR2(100);
     BEGIN
         selected_prefix := prefixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, prefixes.COUNT));
         selected_suffix := suffixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, suffixes.COUNT));
-        RETURN selected_prefix || ' ' || selected_suffix;
+        selected_infix := infixes(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, infixes.COUNT));
+        RETURN selected_prefix || ' ' || selected_infix || ' ' || selected_suffix;
     END;
 
     FUNCTION generate_Kingdom_name RETURN VARCHAR2 IS
@@ -425,7 +454,20 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
                 'Glacial', 'Arid', 'Serene', 'Luminous', 'Obsidian',
                 'Twilight', 'Ethereal', 'Hidden', 'Dark', 'Bright',
                 'Flaming', 'Thundering', 'Silent', 'Roaring', 'Gilded',
-                'Vivid', 'Dusky', 'Brilliant', 'Hallowed', 'Fabled'
+                'Vivid', 'Dusky', 'Brilliant', 'Hallowed', 'Fabled',
+                'Stormrider', 'Shattered', 'Blazingfire', 'Moonlit', 'Starfallen',
+                'Iron', 'Titan', 'Frozenwind', 'Fireborn', 'Sunlit',
+                'Deepwood', 'Dawnstar', 'Nightfall', 'Cinder', 'Ironclad',
+                'Sunfire', 'Winterborne', 'Ravenwing', 'Crystal', 'Bloodstone',
+                'Stormwatch', 'Skyreach', 'Thunderpeak', 'Bloodmoon', 'Wraithborn',
+                'Silverstone', 'Goldencrest', 'Mysticvale', 'Twilightshade', 'Redwood',
+                'Ashen', 'Stoneheart', 'Dreadspire', 'Frostveil', 'Starstone',
+                'Glimmering', 'Duskwood', 'Obsidianheart', 'Windrider', 'Iceborn',
+                'Frostmarch', 'Moonstone', 'Whisperwind', 'Brightspire', 'Dragoncrest',
+                'Eclipsed', 'Shadowthorn', 'Sunspire', 'Wolfsbane', 'Ironshade',
+                'Ashfall', 'Starlight', 'Crystalvale', 'Bloodfire', 'Stormveil',
+                'Froststone', 'Emberfire', 'Seaborn', 'Seabreeze', 'Sunfall',
+                'Stormfang', 'Frostwhisper', 'Ravencrest', 'Snowflame', 'Firestorm'
                                 );
         suffixes suffix_list := suffix_list(
                 'Kingdom', 'Empire', 'Dynasty', 'Realm', 'Federation',
@@ -435,10 +477,24 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
                 'Ash', 'Frost', 'Twilight', 'Flame', 'Stars', 'Thorns',
                 'Storms', 'Winds', 'Echoes', 'Shadows', 'Hearts', 'Waves',
                 'the North', 'the East', 'the South', 'the West',
-                'the Rising Sun', 'the Setting Sun', 'the Storm',
-                'the Shadows', 'the Dawn', 'the Dusk',
-                'the Flame', 'the Frost', 'the Wilds',
-                'the Depths', 'the Heights'
+                'the Rising Sun', 'the Setting Sun', 'the Storm', 'the Shadows',
+                'the Dawn', 'the Dusk', 'the Flame', 'the Frost', 'the Wilds',
+                'the Depths', 'the Heights', 'the Vale', 'the Isles', 'the Haven',
+                'the Reach', 'the Blaze', 'the Wastes', 'the Expanse', 'the Abyss',
+                'the Hollow', 'the Peaks', 'the Runes', 'the Sands', 'the Waters',
+                'the Wilds', 'the Depths', 'the Glade', 'the Kingdom', 'the Realm',
+                'the Passage', 'the Coast', 'the Rise', 'the Shadowlands', 'the Twilight',
+                'the Mist', 'the Grims', 'the Ice', 'the Sea', 'the Moon',
+                'the Shroud', 'the Crest', 'the Stormbringers', 'the Barrens', 'the Ruins',
+                'the Path', 'the Heart', 'the Flameborn', 'the Mistborn', 'the Windswept',
+                'the Frostlands', 'the Seafoam', 'the Hollowed', 'the Iron', 'the Shattered',
+                'the Darkened', 'the Ember', 'the Roaring', 'the Ironclad', 'the Shatteredmoon',
+                'the Eternal', 'the Fallen', 'the Undying', 'the Forsaken', 'the Faded',
+                'the Burning', 'the Frozen', 'the Ancient', 'the Silent', 'the Boundless',
+                'the Infinite', 'the Roaringfire', 'the Echoing', 'the Evermist', 'the Glimmering',
+                'the Eldritch', 'the Thundering', 'the Bloodfrost', 'the Ashborn', 'the Serene',
+                'the Forgotten', 'the Eternalflame', 'the Roaming', 'the Silentmist', 'the Ironspire',
+                'the Darkwater', 'the Silentflame', 'the Blackened', 'the Shatteredrealm', 'the Lost'
                                                  );
         selected_prefix_id NUMBER;
         selected_suffix_id NUMBER;
@@ -468,33 +524,40 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         TYPE prefix_list IS TABLE OF VARCHAR2(100);
         TYPE suffix_list IS TABLE OF VARCHAR2(100);
         prefixes prefix_list := prefix_list(
-                'Kings', 'Raven', 'Iron', 'Storm', 'Bright',
-                'Winter', 'Dusk', 'Eagle', 'Frost', 'Sun',
-                'Shadow', 'Gold', 'Silver', 'Dragon', 'Thorn',
-                'Star', 'Moon', 'Crystal', 'Oak', 'Wind',
-                'Stone', 'High', 'Sea', 'Ashen', 'Glory',
-                'Ever', 'Dawn', 'Falcon', 'Blight', 'River',
-                'Mountain', 'Forest', 'Willow', 'Hallowed',
-                'Flame', 'Marble', 'Silent', 'Wolf', 'Azure',
-                'Cinder', 'Mist', 'Deep', 'Ash', 'Granite',
-                'Drift', 'Ironwood', 'Brightwater', 'Swift', 'Night',
-                'Ember', 'Ice', 'Glow', 'Wraith', 'Howl',
-                'Quill', 'Snow', 'Whale', 'Lion', 'Vulture',
-                'Vale', 'Crown', 'Tranquil', 'Ghost', 'Tide'
+                'Kings', 'Raven', 'Iron', 'Storm', 'Bright', 'Winter', 'Dusk', 'Eagle', 'Frost', 'Sun',
+                'Shadow', 'Gold', 'Silver', 'Dragon', 'Thorn', 'Star', 'Moon', 'Crystal', 'Oak', 'Wind',
+                'Stone', 'High', 'Sea', 'Ashen', 'Glory', 'Ever', 'Dawn', 'Falcon', 'Blight', 'River',
+                'Mountain', 'Forest', 'Willow', 'Hallowed', 'Flame', 'Marble', 'Silent', 'Wolf', 'Azure',
+                'Cinder', 'Mist', 'Deep', 'Ash', 'Granite', 'Drift', 'Ironwood', 'Brightwater', 'Swift',
+                'Night', 'Ember', 'Ice', 'Glow', 'Wraith', 'Howl', 'Quill', 'Snow', 'Whale', 'Lion',
+                'Vulture', 'Vale', 'Crown', 'Tranquil', 'Ghost', 'Tide', 'Dawnfire', 'Windswept', 'Misty',
+                'Silverlight', 'Thornwood', 'Redwood', 'Blackstone', 'Silverbrook', 'Stormcloud', 'Goldenvale',
+                'Brightstone', 'Whisperwind', 'Darkwater', 'Cloudshade', 'Frostveil', 'Ashfall', 'Ebonwood',
+                'Nightfall', 'Skyward', 'Emberstone', 'Grimstone', 'Darkwind', 'Snowfall', 'Wildcrest',
+                'Flamepeak', 'Moonshade', 'Glimmerwind', 'Ashwood', 'Dreadstone', 'Brightbrook', 'Iceshade',
+                'Crystalfall', 'Falconcrest', 'Redstone', 'Stormspire', 'Whisperstone', 'Oakhaven', 'Frostvale',
+                'Firecrest', 'Dewfall', 'Violetbrook', 'Thundermist', 'Goldmist', 'Sunridge', 'Thornvale',
+                'Wolfsong', 'Drakefield', 'Grimspire', 'Sunstone', 'Ravenshade', 'Dawnshade', 'Frostgrip',
+                'Stonemoor', 'Graveshade', 'Cloudfall', 'Brightspire', 'Moonfall', 'Windspire', 'Ironcrest',
+                'Frostfield', 'Ashspire', 'Dewshade', 'Wildwind', 'Starfire', 'Shadowvale', 'Mistvale',
+                'Mooncrest', 'Stonevale', 'Ashcreek', 'Ebonspire', 'Wolfbrook', 'Goldcrest', 'Dreadcrest',
+                'Silvermist', 'Stormfall', 'Duskfall', 'Shadewood', 'Stonepeak', 'Glimmerstone', 'Sunmist',
+                'Emberfall', 'Flamefall', 'Deepcrest', 'Windfall', 'Glitterbrook', 'Breezevale', 'Moonriver'
                                 );
         suffixes suffix_list := suffix_list(
-                'port', 'hold', 'haven', 'watch', 'water',
-                'gate', 'spire', 'crest', 'reach', 'mere',
-                'keep', 'fall', 'shade', 'cliff', 'heart',
-                'breeze', 'fort', 'peak', 'stone', 'grove',
-                'vale', 'ridge', 'field', 'bridge', 'harbor',
-                'bay', 'deep', 'moor', 'view', 'arch',
-                'rise', 'forge', 'well', 'glow', 'crag',
-                'den', 'fen', 'bluff', 'path', 'glade',
-                'hollow', 'strand', 'range', 'vault', 'circle',
-                'spirelight', 'reachhold', 'moorwatch', 'run', 'shore',
-                'shard', 'grip', 'mark', 'veil', 'edge',
-                'grovewatch', 'light', 'cairn', 'pinn', 'cove'
+                'port', 'hold', 'haven', 'watch', 'gate', 'spire', 'crest', 'reach', 'mere', 'keep',
+                'fall', 'shade', 'cliff', 'heart', 'breeze', 'fort', 'peak', 'stone', 'grove', 'vale',
+                'ridge', 'field', 'bridge', 'bay', 'deep', 'moor', 'view', 'arch', 'rise', 'forge',
+                'well', 'crag', 'den', 'fen', 'bluff', 'path', 'glade', 'hollow', 'strand', 'range',
+                'vault', 'circle', 'mark', 'blaze', 'grip', 'shore', 'shard', 'crest', 'light', 'cairn',
+                'pinn', 'cove', 'reachhold', 'spirelight', 'run', 'moore', 'frost', 'wild', 'crestfall',
+                'hill', 'cliffside', 'oak', 'stonefield', 'leaf', 'wood', 'glen', 'falling', 'fire',
+                'mist', 'lore', 'tide', 'misty', 'stream', 'pond', 'glow', 'dawn', 'sands', 'spark',
+                'wind', 'storm', 'frostfield', 'snow', 'flame', 'glimmer', 'lightfall', 'bayview', 'dark',
+                'arc', 'woodfall', 'bluffshore', 'lodge', 'havenwood', 'dust', 'holloway', 'forgehold',
+                'lightspire', 'cairnfall', 'crestwood', 'drift', 'branch', 'twilight', 'moonstone', 'sundown',
+                'hollowridge', 'sunfall', 'highmark', 'stout', 'glimmerbay', 'suncrest', 'dusk', 'wildwater',
+                'snowfall', 'cold', 'silent', 'longview', 'riverfall', 'hightower', 'fallstone', 'stoneview'
                                 );
         selected_prefix_id NUMBER;
         selected_suffix_id NUMBER;
@@ -555,6 +618,67 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
     BEGIN
         selected_result := results(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, results.COUNT));
         RETURN selected_result;
+    END;
+
+    FUNCTION generate_battle_summary(
+        p_battle_name IN VARCHAR2,
+        p_battle_result IN VARCHAR2
+    ) RETURN CLOB IS
+        TYPE str_list IS TABLE OF VARCHAR2(200);
+
+        v_openings      str_list := str_list(
+                'The conflict known as',
+                'The engagement titled',
+                'The infamous',
+                'The decisive event called'
+                                    );
+
+        v_conditions    str_list := str_list(
+                'took place under stormy skies',
+                'was fought amidst dense fog and limited visibility',
+                'occurred during an unexpected snowfall',
+                'began under the scorching desert sun',
+                'was marked by relentless rain and mud',
+                'saw fierce winds complicate maneuvering'
+                                    );
+
+        v_actions       str_list := str_list(
+                'the vanguard made a daring push through enemy lines',
+                'a surprise flank caught the opposition off guard',
+                'archers rained down a deadly barrage from the cliffs',
+                'the cavalry charge turned the tide of the fight',
+                'infantry forces held the ridge with unyielding resolve',
+                'a last-minute ambush shifted the balance'
+                                    );
+
+        v_outcomes      str_list := str_list(
+                'resulting in heavy losses on both sides',
+                'leaving the battlefield soaked in blood',
+                'ending in a dramatic shift of power in the region',
+                'securing a legendary place in kingdom history',
+                'forever altering regional alliances',
+                'marking a turning point in the campaign'
+                                    );
+
+        v_opening_idx   NUMBER;
+        v_condition_idx NUMBER;
+        v_action_idx    NUMBER;
+        v_outcome_idx   NUMBER;
+        v_summary       CLOB;
+
+    BEGIN
+        v_opening_idx   := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, v_openings.COUNT);
+        v_condition_idx := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, v_conditions.COUNT);
+        v_action_idx    := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, v_actions.COUNT);
+        v_outcome_idx   := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, v_outcomes.COUNT);
+
+        v_summary :=
+                v_openings(v_opening_idx) || ' "' || p_battle_name || '" ' ||
+                v_conditions(v_condition_idx) || '. During the confrontation, ' ||
+                v_actions(v_action_idx) || ', ' || v_outcomes(v_outcome_idx) ||
+                '. The battle concluded in a result classified as "' || p_battle_result || '" for the regiment.';
+
+        RETURN v_summary;
     END;
 
 
@@ -727,6 +851,9 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         TYPE type_tab_region_id IS TABLE OF region.region_id%TYPE;
         TYPE type_tab_regiment_date IS TABLE OF regiment.established_date%TYPE INDEX BY PLS_INTEGER;
 
+        TYPE battle_name_map IS TABLE OF BATTLE.BATTLE_NAME%TYPE INDEX BY PLS_INTEGER;
+        TYPE battle_result_map IS TABLE OF BATTLE.BATTLE_WINNER%TYPE INDEX BY PLS_INTEGER;
+
         TYPE type_tab_combination_key_table IS TABLE OF BOOLEAN INDEX BY VARCHAR2(200);
         t_used_combination_keys type_tab_combination_key_table;
 
@@ -735,6 +862,9 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         t_regiment_ids type_tab_regiment_id;
         t_regiment_dates type_tab_regiment_date;
 
+        battle_names battle_name_map;
+        battle_results battle_result_map;
+
         v_battle_id    battle.battle_id%TYPE;
         v_regiment_id  regiment.regiment_id%TYPE;
         v_region_id    region.region_id%TYPE;
@@ -742,6 +872,9 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
 
         v_battle_date  DATE;
         v_established_date DATE;
+        v_battle_name  VARCHAR2(100);
+        v_battle_result VARCHAR2(100);
+        v_battle_summary CLOB;
 
         start_time TIMESTAMP;
         end_time TIMESTAMP;
@@ -752,9 +885,9 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         start_time := CURRENT_TIMESTAMP;
 
         -- Collect all battle IDs, regiment IDs, and region IDs
-        SELECT battle_id BULK COLLECT INTO t_battle_ids FROM battle;
+        SELECT BATTLE_ID, BATTLE_NAME, BATTLE_WINNER BULK COLLECT INTO t_battle_ids, battle_names, battle_results FROM battle;
         SELECT REGIMENT_ID, ESTABLISHED_DATE BULK COLLECT INTO t_regiment_ids, t_regiment_dates FROM REGIMENT;
-        SELECT region_id BULK COLLECT INTO t_region_ids FROM region;
+        SELECT REGION_ID BULK COLLECT INTO t_region_ids FROM region;
 
         FOR i IN 1 .. num_of_rows LOOP
                 LOOP
@@ -765,7 +898,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
 
                     -- Create a combination key
                     v_combination_key := v_battle_id || '-' || v_regiment_id || '-' || v_region_id;
-
                     -- Check if the combination key already exists
                     IF NOT t_used_combination_keys.EXISTS(v_combination_key) THEN
                         -- Mark the combination as used
@@ -774,9 +906,12 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
                         -- Generate a random battle date
                         v_established_date := t_regiment_dates(v_regiment_id);
                         v_battle_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(v_established_date, BATTLE_DATE_END_DATE);
+                        v_battle_name := battle_names(v_battle_id);
+                        v_battle_result := battle_results(v_battle_id);
+                        V_battle_summary := generate_battle_summary(v_battle_name, v_battle_result);
                         -- Insert the row
-                        INSERT INTO BATTLE_HISTORY (BATTLE_ID, REGIMENT_ID, REGION_ID, BATTLE_DATE)
-                        VALUES (v_battle_id, v_regiment_id, v_region_id, v_battle_date);
+                        INSERT INTO BATTLE_HISTORY (BATTLE_ID, REGIMENT_ID, REGION_ID, BATTLE_DATE, BATTLE_SUMMARY)
+                        VALUES (v_battle_id, v_regiment_id, v_region_id, v_battle_date, v_battle_summary);
 
                         -- Increment the count and exit the loop
                         v_count := v_count + 1;
@@ -979,6 +1114,9 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         TYPE region_id_table IS TABLE OF REGION.REGION_ID%TYPE;
         TYPE regiment_date_map IS TABLE OF REGIMENT.ESTABLISHED_DATE%TYPE INDEX BY PLS_INTEGER;
 
+        TYPE battle_name_map IS TABLE OF BATTLE.BATTLE_NAME%TYPE INDEX BY PLS_INTEGER;
+        TYPE battle_result_map IS TABLE OF BATTLE.BATTLE_WINNER%TYPE INDEX BY PLS_INTEGER;
+
         TYPE type_tab_combination_key_table IS TABLE OF BOOLEAN INDEX BY VARCHAR2(200);
         t_used_combination_keys type_tab_combination_key_table;
 
@@ -987,9 +1125,15 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         t_region_ids region_id_table;
         regiment_dates regiment_date_map;
 
+        battle_names battle_name_map;
+        battle_results battle_result_map;
+
         v_combination_key VARCHAR2(200);
         v_regiment_index NUMBER;
         v_established_date DATE;
+
+        v_battle_index NUMBER;
+
 
         start_time TIMESTAMP;
         end_time TIMESTAMP;
@@ -997,48 +1141,74 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
     BEGIN
         start_time := CURRENT_TIMESTAMP;
 
-        -- Collect all battle IDs, regiment IDs, and region IDs
-        SELECT BATTLE_ID BULK COLLECT INTO t_battle_ids FROM BATTLE;
-        SELECT REGIMENT_ID, ESTABLISHED_DATE BULK COLLECT INTO t_regiment_ids, regiment_dates FROM REGIMENT;
-        SELECT REGION_ID BULK COLLECT INTO t_region_ids FROM REGION;
+        -- Collect all battle IDs, names, and results
+        SELECT BATTLE_ID, BATTLE_NAME, BATTLE_WINNER
+                BULK COLLECT INTO t_battle_ids, battle_names, battle_results
+        FROM BATTLE;
+
+        -- Collect all regiment IDs and their established dates
+        SELECT REGIMENT_ID, ESTABLISHED_DATE
+                BULK COLLECT INTO t_regiment_ids, regiment_dates
+        FROM REGIMENT;
+
+        -- Collect all region IDs
+        SELECT REGION_ID
+                BULK COLLECT INTO t_region_ids
+        FROM REGION;
 
         FOR i IN 1 .. num_of_rows LOOP
                 LOOP
-                    -- Pick random IDs for battle, regiment, and region
                     BEGIN
                         v_regiment_index := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_regiment_ids.COUNT);
+                        v_battle_index := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_battle_ids.COUNT);
+
 
                         t_battle_histories.EXTEND;
-                        t_battle_histories(t_battle_histories.COUNT).battle_id := t_battle_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_battle_ids.COUNT));
-                        t_battle_histories(t_battle_histories.COUNT).regiment_id := t_regiment_ids(v_regiment_index);
-                        t_battle_histories(t_battle_histories.COUNT).region_id := t_region_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_region_ids.COUNT));
+                        BEGIN
+                            t_battle_histories(t_battle_histories.COUNT).battle_id := t_battle_ids(v_battle_index);
+                            t_battle_histories(t_battle_histories.COUNT).regiment_id := t_regiment_ids(v_regiment_index);
+                            t_battle_histories(t_battle_histories.COUNT).region_id := t_region_ids(PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_NUMBER(1, t_region_ids.COUNT));
 
-                        -- Generate a random battle date
-                        v_established_date := regiment_dates(v_regiment_index);
-                        t_battle_histories(t_battle_histories.COUNT).battle_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(
-                                v_established_date,
-                                BATTLE_DATE_END_DATE
-                                                                                    );
+                            -- Generate battle date
+                            v_established_date := regiment_dates(v_regiment_index);
+                            t_battle_histories(t_battle_histories.COUNT).battle_date := PKG_SAMEN_REGIMENTS.GENERATE_RANDOM_DATE(
+                                    v_established_date,
+                                    BATTLE_DATE_END_DATE
+                                                                                        );
 
-                        -- Create a combination key
-                        v_combination_key := t_battle_histories(t_battle_histories.COUNT).battle_id || '-' ||
-                                             t_battle_histories(t_battle_histories.COUNT).regiment_id || '-' ||
-                                             t_battle_histories(t_battle_histories.COUNT).region_id;
+                            -- Create combination key
+                            v_combination_key := t_battle_histories(t_battle_histories.COUNT).battle_id || '-' ||
+                                                 t_battle_histories(t_battle_histories.COUNT).regiment_id || '-' ||
+                                                 t_battle_histories(t_battle_histories.COUNT).region_id;
 
-                        -- Check if the combination key already exists
-                        IF NOT t_used_combination_keys.EXISTS(v_combination_key) THEN
-                            t_used_combination_keys(v_combination_key) := TRUE;
-                            EXIT;
+                            IF NOT t_used_combination_keys.EXISTS(v_combination_key) THEN
+                                t_used_combination_keys(v_combination_key) := TRUE;
 
-                        END IF;
+                                -- Generate battle summary using preloaded name/result
+                                t_battle_histories(t_battle_histories.COUNT).battle_summary :=
+                                        generate_battle_summary(
+                                                battle_names(v_battle_index),
+                                                battle_results(v_battle_index)
+                                        );
+
+                                EXIT;
+                            END IF;
+                        END;
                     END;
                 END LOOP;
             END LOOP;
 
-        -- Bulk insert into battle_history
+        -- Bulk insert
         FORALL i IN t_battle_histories.FIRST .. t_battle_histories.LAST
-            INSERT INTO BATTLE_HISTORY (BATTLE_ID, REGIMENT_ID, REGION_ID, BATTLE_DATE)
-            VALUES (t_battle_histories(i).battle_id, t_battle_histories(i).regiment_id, t_battle_histories(i).region_id, t_battle_histories(i).battle_date);
+            INSERT INTO BATTLE_HISTORY (
+                BATTLE_ID, REGIMENT_ID, REGION_ID, BATTLE_DATE, BATTLE_SUMMARY
+            ) VALUES (
+                         t_battle_histories(i).battle_id,
+                         t_battle_histories(i).regiment_id,
+                         t_battle_histories(i).region_id,
+                         t_battle_histories(i).battle_date,
+                         t_battle_histories(i).battle_summary
+                     );
 
         -- End timing
         end_time := CURRENT_TIMESTAMP;
@@ -1047,7 +1217,6 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         DBMS_OUTPUT.PUT_LINE('generateBattle_Histories_bulk(' || num_of_rows || ') generated ' || t_battle_histories.COUNT || ' rows in ' || duration || ' seconds.');
         COMMIT;
     END generateBattle_Histories_bulk;
-
 
     -- Milestone 6
     PROCEDURE bewijs_milestone_6_S1(
