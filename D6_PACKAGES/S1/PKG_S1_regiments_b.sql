@@ -42,6 +42,9 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
         g_used_region_name_combos.DELETE;
         g_used_kingdom_name_combos.DELETE;
         g_used_capital_city_name_combos.DELETE;
+        PKG_SAMEN_REGIMENTS.generated_name_indexes.DELETE;
+        PKG_SAMEN_REGIMENTS.generated_regiment_indexes.DELETE;
+        generated_regiment_indexes.DELETE;
     END empty_tables_s1;
 
 
