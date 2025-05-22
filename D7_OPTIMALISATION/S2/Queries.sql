@@ -80,7 +80,7 @@ SELECT * FROM MV_DEPLOYMENT_ANALYSIS;
 
 ALTER PACKAGE PROJECT.PKG_S2_regiments COMPILE BODY;
 BEGIN
-    PKG_S2_REGIMENTS.BEWIJS_MILESTONE_6_S2(100, 100, 110, 80, 'BULK');
+    --PKG_S2_REGIMENTS.BEWIJS_MILESTONE_6_S2(100, 100, 110, 80, 'BULK');
     COMMIT;
     DBMS_MVIEW.REFRESH('MV_DEPLOYMENT_ANALYSIS', 'C'); -- 'C' stands for COMPLETE refresh
 END;
@@ -138,41 +138,3 @@ ORDER BY weather_conditions, formation_used, outcome_count DESC;
 SELECT * FROM V_DEPLOYMENT_ANALYSIS;
 */
 
-
-
-/*
- 3. Negative Consequences of a Materialized View
-Staleness: The materialized view may not reflect the latest data changes unless refreshed.
-Storage Overhead: Materialized views consume additional storage space.
-Maintenance Overhead: Refreshing the materialized view can be resource-intensive.
-
- 4. Keep the Materialized View Up-to-Date
-To ensure the materialized view is updated with data changes,
- use the REFRESH FAST ON COMMIT option (as shown above). This ensures the view
- is refreshed automatically whenever the underlying tables are modified.
-
- 5. Repopulate the Database with Similar Data
-Repopulate the database with similar data using the existing procedures:
- BEGIN
-    PKG_S2_REGIMENTS.BEWIJS_MILESTONE_6_S2(100, 100, 110, 80, 'BULK');
-    COMMIT;
-END;
-
- 6. Recalculate Statistics
-Gather statistics for the materialized view and the underlying tables:
- BEGIN
-    DBMS_STATS.GATHER_TABLE_STATS(ownname => 'PROJECT', tabname => 'DEPLOYMENT');
-    DBMS_STATS.GATHER_TABLE_STATS(ownname => 'PROJECT', tabname => 'EVENT_TYPE');
-    DBMS_STATS.GATHER_TABLE_STATS(ownname => 'PROJECT', tabname => 'MV_DEPLOYMENT_ANALYSIS');
-END;
-
- 7. Query the Materialized View
-Execute the query using the materialized view:
- SELECT * FROM MV_DEPLOYMENT_ANALYSIS;
-
- 8. Conclusion
-Each student should analyze the results and discuss:
-Performance Improvements: Compare the execution time of the original query vs. the materialized view.
-Trade-offs: Discuss the storage and maintenance overhead of the materialized view.
-Data Freshness: Evaluate the impact of using REFRESH FAST ON COMMIT on performance and data accuracy.
- */
