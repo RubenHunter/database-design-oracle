@@ -86,7 +86,7 @@ BEGIN
 END;
 
 
-/*
+
 -- Drop the regular view
 DROP VIEW V_DEPLOYMENT_ANALYSIS;
 
@@ -136,5 +136,5 @@ WHERE outcome_count = (
 ORDER BY weather_conditions, formation_used, outcome_count DESC;
 
 SELECT * FROM V_DEPLOYMENT_ANALYSIS;
-*/
+
 

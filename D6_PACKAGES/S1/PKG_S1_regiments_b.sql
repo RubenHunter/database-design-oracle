@@ -1239,7 +1239,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
     BEGIN
         -- Empty tables
         empty_tables_s1();
-        PKG_S2_REGIMENTS.empty_tables_s2();
+        --PKG_S2_REGIMENTS.empty_tables_s2();
         --         bewijs_milestone_M4_S1();
 
 
@@ -1258,7 +1258,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
 
         IF p_mode = 'BOTH' THEN
             empty_tables_s1();
-            PKG_S2_REGIMENTS.empty_tables_s2();
+            --PKG_S2_REGIMENTS.empty_tables_s2();
         END IF;
 
         -- Execute BULK mode
@@ -1274,7 +1274,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_S1_regiments AS
             bulk_duration := timestamp_diff(end_time, start_time);
         END IF;
 
-        -- Log execution details
+               -- Log execution details
         IF p_mode = 'BOTH' THEN
             DBMS_OUTPUT.PUT_LINE('SINGLE mode duration: ' || single_duration || ' seconds.');
             DBMS_OUTPUT.PUT_LINE('BULK mode duration: ' || bulk_duration || ' seconds.');
