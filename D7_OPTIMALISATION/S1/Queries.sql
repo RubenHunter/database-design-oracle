@@ -8,7 +8,8 @@ SELECT 'S2_: Location', (SELECT count(*) FROM Location) FROM dual;
 
 
 -- Query to analyze battle casualties grouped by region
-SELECT
+
+SELECT /*+ NOPARALLEL(bh) */
     r.region_name,
     r.LANDSCAPE_TYPE,
     r.population,
